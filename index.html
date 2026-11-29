@@ -89,7 +89,10 @@
 <script>
 window.addEventListener('error',function(e){window.__LASTERR=(e.message+' L'+e.lineno+':'+e.colno);});
 // ============ 布局 ============
-const VERSION = 'v14.49';
+const VERSION = 'v14.50';
+// v14.50 远程风筝参数（可调）：近战贴到射程 KITE_TRIGGER 比例内才后撤；后撤时攻速惩罚 KITE_ATK_MULT 倍
+const KITE_TRIGGER = 0.30;
+const KITE_ATK_MULT = 3;
 const UPDATE_TIME = new Date().toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
 
 // ============ 调试开关 ============
@@ -477,7 +480,7 @@ const UNIT_TYPES = {
   paladin:  { name:'圣骑士', armor:8, shape:'circle', size:11, hp:500, atk:12, atkSpeed:1.0, range:15, speed:70, cost:100, color:'#FFD700', atkType:'melee', armorType:'heavy', ult:'holyUlt',
     skill1:{k:'holyHeal',v:1}, skill2:null, skill3:{k:'strikeStun',v:0.10}, desc:'低血回血25%CD15s+高护甲+10%攻击晕1秒+死亡给最低血友方回满血 | 大招回血100%CD60s（中期强）' },
   fighter:  { name:'格斗家', armor:1, shape:'circle', size:10, hp:400, atk:20, atkSpeed:1.3, range:15, speed:80, cost:115, color:'#FF6B9D', atkType:'melee', armorType:'medium', ult:'dodgeUlt',
-    skill1:{k:'dodge',v:0.15}, skill2:{k:'charge',v:200}, desc:'15%闪避(每级+5%)+闪避后贴身反击CD1s+瞬影步冲锋CD5s | 大招躲闪后无敌2秒+周围120范围100%伤害CD25s（后期强）' },
+    skill1:{k:'dodge',v:0.15}, skill2:{k:'charge',v:200}, desc:'40%封顶的物理闪避(每级+5%,法术/攻城不可闪)+闪避后贴身反击CD1s+瞬影步冲锋CD5s | 大招躲闪后无敌2秒+周围120范围100%伤害CD25s（后期强）' },
 
   // 弓手升级（大招=穿透箭）
   musketeer:{ name:'火枪手', armor:3, shape:'triangle', size:9, hp:200, atk:10, atkSpeed:0.9, range:150, speed:70, cost:108, color:'#B8860B', atkType:'pierce', armorType:'medium', ult:'pierceShot',
@@ -1726,8 +1729,10 @@ function applyDmg(att, tgt, dmg, def) {
       pushCombatLog(`🛡️${tgtName} 招架了 ${attName} 的穿刺攻击！`);
       return;
     }
-    // 眩晕时无法闪避
-    if (tgt.dodge && tgt.st.stun<=0 && !tgt._beingCountered && Math.random()<tgt.dodge) {
+    // 眩晕时无法闪避；v14.50 只有物理类攻击(近战/普通/穿刺)能闪避，法术/攻城爆炸无法闪避
+    const dodgeable = (att.atkType==='melee'||att.atkType==='normal'||att.atkType==='pierce');
+    const dodgeChance = Math.min(0.40, tgt.dodge || 0); // v14.50 闪避封顶40%，防止后期无敌
+    if (dodgeable && dodgeChance>0 && tgt.st.stun<=0 && !tgt._beingCountered && Math.random()<dodgeChance) {
       const tgtName = UNIT_TYPES[tgt.type] ? UNIT_TYPES[tgt.type].name : (tgt.name||'单位');
       const attName = UNIT_TYPES[att.type] ? UNIT_TYPES[att.type].name : (att.name||'单位');
       // 闪避反击：格斗家闪避后立刻反击，每秒最多一次
@@ -3042,10 +3047,20 @@ function duelTick(u, dt, moveSpeed, atkSpd, game) {
   }
   if (!foe) return;
   const inRange = u.range + (u.size || 10) + (foe.size || 10);
+  // v14.50 远程风筝：近战兵贴到自身射程45%以内就边退边打（攻速减半）
+  const canKite = !!(UNIT_TYPES[u.type] && UNIT_TYPES[u.type].range >= 100 && u.atkType !== 'siege');
+  const kiting = canKite && foe.atkType === 'melee' && fd < u.range * KITE_TRIGGER;
+  if (kiting) {
+    const kdx = (u.x - foe.x) / (fd || 1), kdy = (u.y - foe.y) / (fd || 1);
+    const kSpeed = moveSpeed * 0.85;
+    u.x += kdx * kSpeed * dt;
+    u.y += kdy * kSpeed * dt;
+    u.animState = 'walk';
+  }
   if (fd <= inRange) {
     if (u.atkTimer <= 0 && (u.st.stun || 0) <= 0 && (u.st.polymorphed || 0) <= 0) {
       doAttack(u, foe, UNIT_TYPES[u.type] || {});
-      u.atkTimer = 1 / Math.max(0.05, atkSpd);
+      u.atkTimer = 1 / Math.max(0.05, atkSpd) * (kiting ? KITE_ATK_MULT : 1);
       u.animState = u.atkType === 'magic' ? 'cast' : 'attack';
     }
   } else {
@@ -3111,6 +3126,24 @@ function simpleCombatMove(u, dt, moveSpeed, atkSpd) {
   if (bestT && bestT!==u.currentTarget){ u.currentTarget=bestT; u.targetSwitchTimer=0.5; }
   if (!bestT) u.currentTarget=null;
   if (bestT && bestD<=u.range+(bestT.type===undefined?20:0)) {
+    // v14.50 远程风筝：近战兵贴到自身射程45%以内 → 边退边打（攻速减半；moveSpeed 已含减速debuff）
+    const kiteDef = UNIT_TYPES[u.type];
+    if (kiteDef && kiteDef.range >= 100 && u.atkType !== 'siege'
+        && UNIT_TYPES[bestT.type] && bestT.atkType === 'melee'
+        && Math.hypot(bestT.x-u.x, bestT.y-u.y) < u.range*KITE_TRIGGER) {
+      const kd = Math.hypot(bestT.x-u.x, bestT.y-u.y) || 1;
+      u.x += ((u.x-bestT.x)/kd) * moveSpeed*0.85 * dt;
+      u.y += ((u.y-bestT.y)/kd) * moveSpeed*0.85 * dt;
+      const lcK = getRoadY(u.lane, u.x);
+      if (Math.abs(lcK-u.y) > 3) u.y += Math.sign(lcK-u.y)*moveSpeed*dt*0.2;
+      u.animState='walk';
+      if (u.atkTimer<=0 && u.targetSwitchTimer<=0) {
+        doAttack(u,bestT,def);
+        u.atkTimer = KITE_ATK_MULT/Math.max(0.05,atkSpd);
+        u.animState = u.atkType==='magic'?'cast':'attack';
+      }
+      return;
+    }
     if (!u.firstAttackDone){ u.firstAttackDone=true; u.atkTimer=Math.min(u.atkTimer,0.3); }
     if (u.targetSwitchTimer<=0 && u.atkTimer<=0 && (u.whirlwindActive||0)<=0 && (u.arrowRainWaves||0)<=0) {
       if (u.burnStack && bestT.st) {
