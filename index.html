@@ -89,7 +89,7 @@
 <script>
 window.addEventListener('error',function(e){window.__LASTERR=(e.message+' L'+e.lineno+':'+e.colno);});
 // ============ 布局 ============
-const VERSION = 'v14.53';
+const VERSION = 'v14.54';
 // v14.50 远程风筝参数（可调）：近战贴到射程 KITE_TRIGGER 比例内才后撤；后撤时攻速惩罚 KITE_ATK_MULT 倍
 const KITE_TRIGGER = 0.30;
 const KITE_ATK_MULT = 3;
@@ -1793,6 +1793,8 @@ function applyDmg(att, tgt, dmg, def) {
       pushCombatLog(`✨${tgtName} 魔法反射！将 ${attName} 的 ${Math.round(fd)} 魔法伤害全部反弹！`);
       fd = 0; // 自己不受伤害
     }
+    // v14.54 野蛮人对残血目标增伤：血量<35%时伤害×1.8（主目标与群杀副目标同享，让成片砍真正收得掉）
+    if (att.type==='barbarian' && !tgt.isTower && tgt.maxHp>0 && tgt.hp/tgt.maxHp < 0.35) fd *= 1.8;
     // 护盾吸收伤害
     if (tgt.shield>0) {
       absorbed = Math.min(tgt.shield, fd);
