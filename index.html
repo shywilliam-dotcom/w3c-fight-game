@@ -89,7 +89,7 @@
 <script>
 window.addEventListener('error',function(e){window.__LASTERR=(e.message+' L'+e.lineno+':'+e.colno);});
 // ============ 布局 ============
-const VERSION = 'v14.61';
+const VERSION = 'v14.62';
 // v14.50 远程风筝参数（可调）：近战贴到射程 KITE_TRIGGER 比例内才后撤；后撤时攻速惩罚 KITE_ATK_MULT 倍
 const KITE_TRIGGER = 0.30;
 const KITE_ATK_MULT = 3;
@@ -524,6 +524,7 @@ const ADV_TO_ROUTE = {
   arcane:'mage', ice:'mage', fire:'mage',
   rocket:'cannon', tesla:'cannon', siege:'cannon'
 };
+const SPLASH_MAX_EXTRA = 3;   // v14.62 溅射目标上限（与 aoe 同口径：额外最多 3 个），防止小兵越多伤害越爆炸
 const MAX_TRANSFORMS = 2;        // 基础→高级→同路线另一支
 const TRANSFORM_2ND_LEVEL = 5;   // 第二次转职需 Lv6（避免早期连转滚雪球）
 const HERO_SLOT_LEVEL = 6;       // v14.61 名额成长：英雄满 6 级即 +1（原 10 级，实测无人达到→名额永久锁 4）
@@ -1489,10 +1490,11 @@ function doAttack(att, tgt, def) {
   }
   if (att.splash && Math.random()<att.splash) {
     let splashHit = 0;
-    game.units.forEach(o => {
+    for (const o of game.units) {
+      if (splashHit >= SPLASH_MAX_EXTRA) break;
       if (o.lane===att.lane && o.side!==att.side && o.hp>0 && o!==tgt &&
           Math.hypot(o.x-tgt.x, o.y-tgt.y)<50*SCALE) { applyDmg(att,o,dmg*0.5,def); splashHit++; }
-    });
+    }
     if (splashHit>0) {
       const attName = UNIT_TYPES[att.type] ? UNIT_TYPES[att.type].name : (att.name||'单位');
       pushCombatLog(`💥${attName} 溅射命中${splashHit}个目标！`);
@@ -1500,10 +1502,11 @@ function doAttack(att, tgt, def) {
   }
   if (att.splashRange>0 && tgt.type!==undefined) {
     let splashHit = 0;
-    game.units.forEach(o => {
+    for (const o of game.units) {
+      if (splashHit >= SPLASH_MAX_EXTRA) break;
       if (o.lane===att.lane && o.side!==att.side && o.hp>0 && o!==tgt &&
           Math.hypot(o.x-tgt.x, o.y-tgt.y)<att.splashRange) { applyDmg(att,o,dmg*0.6,def); splashHit++; }
-    });
+    }
     if (splashHit>0) {
       const attName = UNIT_TYPES[att.type] ? UNIT_TYPES[att.type].name : (att.name||'单位');
       pushCombatLog(`🌊${attName} 大范围溅射命中${splashHit}个目标！`);
