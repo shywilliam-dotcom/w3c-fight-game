@@ -89,7 +89,7 @@
 <script>
 window.addEventListener('error',function(e){window.__LASTERR=(e.message+' L'+e.lineno+':'+e.colno);});
 // ============ 布局 ============
-const VERSION = 'v14.54';
+const VERSION = 'v14.55';
 // v14.50 远程风筝参数（可调）：近战贴到射程 KITE_TRIGGER 比例内才后撤；后撤时攻速惩罚 KITE_ATK_MULT 倍
 const KITE_TRIGGER = 0.30;
 const KITE_ATK_MULT = 3;
@@ -477,7 +477,7 @@ const UNIT_TYPES = {
 
   // 近战升级（大招=旋风斩）
   barbarian:{ name:'斧头野蛮人', armor:3, shape:'circle', size:13, hp:550, atk:18, atkSpeed:0.9, range:15, speed:70, cost:105, color:'#8B4513', atkType:'melee', armorType:'heavy', ult:'whirlwind',
-    skill1:{k:'aoe',v:2}, skill2:{k:'execute',v:0.05}, skill3:{k:'parryArcher',v:0.30}, desc:'击杀后狂暴3秒(攻速+70%、移速+25%、回10%血)+群伤2目标+斩杀5%血+30%招架弓手 | 大招旋风斩:每秒120%攻击范围伤害持续6秒CD60s（早期强）' },
+    skill1:{k:'aoe',v:4}, skill2:{k:'execute',v:0.05}, skill3:{k:'parryArcher',v:0.30}, desc:'击杀后狂暴3秒(攻速+70%、移速+25%、回10%血)+群伤2目标+斩杀5%血+30%招架弓手 | 大招旋风斩:每秒120%攻击范围伤害持续6秒CD60s（早期强）' },
   paladin:  { name:'圣骑士', armor:8, shape:'circle', size:11, hp:500, atk:12, atkSpeed:1.0, range:15, speed:70, cost:100, color:'#FFD700', atkType:'melee', armorType:'heavy', ult:'holyUlt',
     skill1:{k:'holyHeal',v:1}, skill2:null, skill3:{k:'strikeStun',v:0.10}, desc:'低血回血25%CD15s+高护甲+10%攻击晕1秒+死亡给最低血友方回满血 | 大招回血100%CD60s（中期强）' },
   fighter:  { name:'格斗家', armor:1, shape:'circle', size:10, hp:400, atk:20, atkSpeed:1.3, range:15, speed:80, cost:115, color:'#FF6B9D', atkType:'melee', armorType:'medium', ult:'dodgeUlt',
@@ -2858,6 +2858,24 @@ function applyHeroBehavior(u, dt, moveSpeed) {
   }
   // 非回城行为时取消回城状态（行为切走即中断回城/逃跑）
   if (beh!=='RETREAT_BASE') { u._recallTime = undefined; u._recallHp = undefined; u._recallPhase = undefined; u._recallRunT = 0; }
+  // v14.55 野蛮人「找兵」：身边没敌人就主动去最近的敌方小兵堆，别跟着塔位空转
+  if (u.type==='barbarian' && beh!=='RETREAT_BASE') {
+    let nearEnemy=Infinity;
+    for (const o of game.units) {
+      if (o.side===u.side || o.hp<=0 || o.isTower) continue;
+      const d=Math.hypot(o.x-u.x,o.y-u.y);
+      if (d<nearEnemy) nearEnemy=d;
+    }
+    if (nearEnemy > 300) {
+      let best=null, bd=Infinity;
+      for (const o of game.units) {
+        if (o.side===u.side || o.hp<=0 || o.type!=='minion') continue;
+        const d=Math.hypot(o.x-u.x,o.y-u.y);
+        if (d<bd && d<1600) { bd=d; best=o; }
+      }
+      if (best) { gx=best.x; gy=best.y; spd=Math.max(spd, moveSpeed*1.1); }
+    }
+  }
   // 朝期望位置移动
   const dx = gx-u.x, dy = gy-u.y;
   const dist = Math.hypot(dx,dy);
