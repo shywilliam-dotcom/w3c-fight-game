@@ -89,7 +89,7 @@
 <script>
 window.addEventListener('error',function(e){window.__LASTERR=(e.message+' L'+e.lineno+':'+e.colno);});
 // ============ 布局 ============
-const VERSION = 'v14.58';
+const VERSION = 'v14.60';
 // v14.50 远程风筝参数（可调）：近战贴到射程 KITE_TRIGGER 比例内才后撤；后撤时攻速惩罚 KITE_ATK_MULT 倍
 const KITE_TRIGGER = 0.30;
 const KITE_ATK_MULT = 3;
@@ -3350,7 +3350,7 @@ function aiPickBasicType(aliveTypes, side, lane) {
       melee:  meleeN < 2 ? 1.0 : (meleeN >= 3 ? 0.15 : 0.45),
       archer: rangedN < 2 ? 1.0 : (rangedN >= 3 ? 0.25 : 0.55),
       mage:   rangedN < 2 ? 1.0 : (rangedN >= 3 ? 0.3 : 0.6),
-      cannon: cannonN < 2 ? 0.85 : 0.1
+      cannon: cannonN === 0 ? 1.35 : (cannonN < 2 ? 0.7 : 0.1)  // v14.60 全队没有攻城基底时明显提高权重，攻城线才有机会进转职池
     };
     const foeNext = enemyLikelyAtk(side);
     let best = 'melee', bestS = -1;
@@ -3433,7 +3433,9 @@ function aiPickTransform(altars) {
     const d = UNIT_TYPES[k]; if (!d) continue;
     let s = -rosterTypes.filter(t=>t===k).length * 3.0;      // 同型重复惩罚：三条路线轮着用
     if (k==='paladin' && tankCount2 < 2) s += 1.2;            // 缺坦补圣骑士
-    if (k==='siege' && siegeCount < 2) s += 3.0;              // 攻城保底
+    // v14.59 去掉「攻城炮硬保底」：攻城系只在全队完全没有攻城伤害时给一点点加分，
+    // 让特斯拉（魔法+连锁闪电）凭自身强度/克制去竞争，而不是被保底挤掉
+    if (['siege','rocket','tesla'].includes(k) && siegeCount === 0) s += 0.8;
     if (k==='barbarian' && aliveTypes2.filter(t=>['barbarian','fighter'].includes(t)).length===0) s += 1.5;
     if (foeT.n >= COUNTER_P.minReadable) {
       s += 0.7 * COPPER_CLAMP(counterScore(d.atkType, foeT.mix, foeT.n)) + 0.7 * COPPER_CLAMP(robustScore(d.armorType, foeNextT));
