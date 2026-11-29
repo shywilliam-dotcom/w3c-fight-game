@@ -89,7 +89,7 @@
 <script>
 window.addEventListener('error',function(e){window.__LASTERR=(e.message+' L'+e.lineno+':'+e.colno);});
 // ============ 布局 ============
-const VERSION = 'v14.55';
+const VERSION = 'v14.58';
 // v14.50 远程风筝参数（可调）：近战贴到射程 KITE_TRIGGER 比例内才后撤；后撤时攻速惩罚 KITE_ATK_MULT 倍
 const KITE_TRIGGER = 0.30;
 const KITE_ATK_MULT = 3;
@@ -3383,6 +3383,7 @@ function aiPickRevive(altars) {
   }));
   return best;
 }
+function COPPER_CLAMP(v){ return Math.max(0, Math.min(2, v||0)); }
 function aiPickTransform(altars) {
   const candidates = [];
   altars.forEach((altar)=>altar.slots.forEach((slot,si)=>{
@@ -3418,16 +3419,28 @@ function aiPickTransform(altars) {
   }
   const c = chosen;
   c.countered = (foeT.n >= COUNTER_P.minReadable) && (counterScore(UNIT_TYPES[c.base].atkType, foeT.mix, foeT.n) >= 0.75);
-  const teamTypes = game.units.filter(u=>u.isHero&&u.side===c.unit.side).map(u=>u.type);
-  const has = t => teamTypes.includes(t);
-  // 重构B攻城保底：buildingDamage攻城英雄<2时优先把cannon转为siege/rocket
-  const siegeCount = teamTypes.filter(t=>['siege','rocket'].includes(t)).length;
-  let key;
-  if (c.base==='cannon' && siegeCount<2) key = 'siege';
-  else if (c.base==='melee') key = has('barbarian') ? (has('paladin')?'fighter':'paladin') : 'barbarian';
-  else if (c.base==='archer') key = has('ranger') ? (has('crossbow')?'musketeer':'crossbow') : 'ranger';
-  else if (c.base==='mage') key = has('ice') ? (has('fire')?'arcane':'fire') : 'ice';
-  else key = has('tesla') ? (has('siege')?'rocket':'siege') : 'tesla';
+  // v14.57 转职选型：按全队（含阵亡槽位）的兵种稀有度轮转 + 克制 + 角色缺口打分
+  const sideT = c.unit.side;
+  const rosterTypes = altars.filter(a=>a.side===sideT)
+    .flatMap(a=>a.slots.map(sl=>sl.unitType))
+    .filter(t=>!!t);
+  const aliveTypes2 = game.units.filter(u=>u.isHero&&u.side===sideT&&u.hp>0).map(u=>u.type);
+  const opts = (UPGRADE_PATHS[c.base]||[]).map(p=>p.key);
+  const siegeCount = rosterTypes.filter(t=>['siege','rocket','tesla'].includes(t)).length;
+  const tankCount2 = rosterTypes.filter(t=>['melee','barbarian','paladin','fighter'].includes(t)).length;
+  let key = opts[0] || 'barbarian', bestKeyS = -Infinity;
+  for (const k of opts) {
+    const d = UNIT_TYPES[k]; if (!d) continue;
+    let s = -rosterTypes.filter(t=>t===k).length * 3.0;      // 同型重复惩罚：三条路线轮着用
+    if (k==='paladin' && tankCount2 < 2) s += 1.2;            // 缺坦补圣骑士
+    if (k==='siege' && siegeCount < 2) s += 3.0;              // 攻城保底
+    if (k==='barbarian' && aliveTypes2.filter(t=>['barbarian','fighter'].includes(t)).length===0) s += 1.5;
+    if (foeT.n >= COUNTER_P.minReadable) {
+      s += 0.7 * COPPER_CLAMP(counterScore(d.atkType, foeT.mix, foeT.n)) + 0.7 * COPPER_CLAMP(robustScore(d.armorType, foeNextT));
+    }
+    s += Math.random() * 1.6;                                 // 同分档随机化：三条路线都有机会，不锁死一条
+    if (s > bestKeyS) { bestKeyS = s; key = k; }
+  }
   return {unit:c.unit, key, countered:!!c.countered};
 }
 function aiDoTransform(u, key) {
