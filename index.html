@@ -89,7 +89,7 @@
 <script>
 window.addEventListener('error',function(e){window.__LASTERR=(e.message+' L'+e.lineno+':'+e.colno);});
 // ============ 布局 ============
-const VERSION = 'v14.51';
+const VERSION = 'v14.52';
 // v14.50 远程风筝参数（可调）：近战贴到射程 KITE_TRIGGER 比例内才后撤；后撤时攻速惩罚 KITE_ATK_MULT 倍
 const KITE_TRIGGER = 0.30;
 const KITE_ATK_MULT = 3;
@@ -2117,6 +2117,24 @@ function scoreTarget(u, tgt, behavior) {
 // 按行为选目标
 function chooseTarget(u, ctx, behavior) {
   if (behavior==='RETREAT_BASE') return null;
+  // v14.52 野蛮人英雄「转身补刀」：附近有可斩杀/低血目标就优先补掉 → 立刻触发狂暴
+  // 原来英雄走的是 chooseTarget/applyHeroBehavior，simpleCombatMove 里那段
+  // "野蛮人优先<15%血目标"对英雄完全无效，导致野蛮人在场也不打小兵、0 击杀 0 狂暴。
+  if (u.type==='barbarian' && u.execute) {
+    let bestE=null, bestPri=-1, bestHp=Infinity;
+    for (const o of game.units) {
+      if (o.side===u.side || o.hp<=0) continue;
+      if (o.isTower) continue;
+      const d = Math.hypot(o.x-u.x, o.y-u.y);
+      if (d > u.range*3.5) continue;
+      const f = o.hp/(o.maxHp||1);
+      if (f > 0.25) continue;                       // 25% 血以下才算"可补刀"
+      let pri = (o.type==='minion' ? 2 : 0);        // 优先小兵（小兵就是它的狂暴燃料）
+      if (f < (u.execute||0.05)) pri += 1;          // 已进斩杀线最高优先
+      if (pri > bestPri || (pri===bestPri && o.hp < bestHp)) { bestPri=pri; bestHp=o.hp; bestE=o; }
+    }
+    if (bestE) return bestE;
+  }
   // v14.42 打野：只挑野怪，全图取最近的（不能沿用 maxSearchRange=900 的敌人池，
   // 否则"打分说可打(2400内)"但"目标池说没有(900外)"→ 英雄站在兵线上发呆、永远打不到野）
   if (behavior==='JUNGLE') {
