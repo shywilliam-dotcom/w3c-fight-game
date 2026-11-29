@@ -89,10 +89,11 @@
 <script>
 window.addEventListener('error',function(e){window.__LASTERR=(e.message+' L'+e.lineno+':'+e.colno);});
 // ============ 布局 ============
-const VERSION = 'v14.50';
+const VERSION = 'v14.51';
 // v14.50 远程风筝参数（可调）：近战贴到射程 KITE_TRIGGER 比例内才后撤；后撤时攻速惩罚 KITE_ATK_MULT 倍
 const KITE_TRIGGER = 0.30;
 const KITE_ATK_MULT = 3;
+const RAMPAGE_SPEED = 1.25;   // v14.51 野蛮人狂暴期间移速倍率
 const UPDATE_TIME = new Date().toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
 
 // ============ 调试开关 ============
@@ -476,7 +477,7 @@ const UNIT_TYPES = {
 
   // 近战升级（大招=旋风斩）
   barbarian:{ name:'斧头野蛮人', armor:3, shape:'circle', size:13, hp:550, atk:18, atkSpeed:0.9, range:15, speed:70, cost:105, color:'#8B4513', atkType:'melee', armorType:'heavy', ult:'whirlwind',
-    skill1:{k:'aoe',v:2}, skill2:{k:'execute',v:0.05}, skill3:{k:'parryArcher',v:0.30}, desc:'群伤2目标+斩杀5%血+30%招架弓手+斩杀后回10%血攻+10% | 大招旋风斩:每秒120%攻击范围伤害持续6秒CD60s（早期强）' },
+    skill1:{k:'aoe',v:2}, skill2:{k:'execute',v:0.05}, skill3:{k:'parryArcher',v:0.30}, desc:'击杀后狂暴3秒(攻速+70%、移速+25%、回10%血)+群伤2目标+斩杀5%血+30%招架弓手 | 大招旋风斩:每秒120%攻击范围伤害持续6秒CD60s（早期强）' },
   paladin:  { name:'圣骑士', armor:8, shape:'circle', size:11, hp:500, atk:12, atkSpeed:1.0, range:15, speed:70, cost:100, color:'#FFD700', atkType:'melee', armorType:'heavy', ult:'holyUlt',
     skill1:{k:'holyHeal',v:1}, skill2:null, skill3:{k:'strikeStun',v:0.10}, desc:'低血回血25%CD15s+高护甲+10%攻击晕1秒+死亡给最低血友方回满血 | 大招回血100%CD60s（中期强）' },
   fighter:  { name:'格斗家', armor:1, shape:'circle', size:10, hp:400, atk:20, atkSpeed:1.3, range:15, speed:80, cost:115, color:'#FF6B9D', atkType:'melee', armorType:'medium', ult:'dodgeUlt',
@@ -1322,7 +1323,7 @@ function doAttack(att, tgt, def) {
   } else { att._isCrit = false; }
   if (att.holyStrike && Math.random()<att.holyStrike) dmg*=1.5;
   if (att.instantKill && Math.random()<att.instantKill && tgt.type!==undefined) {
-    tgt.hp = 0; spawnProj(att,tgt,'#FFD700');
+    tgt._lastHitBy = att; tgt.hp = 0; barbarianRampage(att); spawnProj(att,tgt,'#FFD700');
     const attName = UNIT_TYPES[att.type] ? UNIT_TYPES[att.type].name : (att.name||'单位');
     const tgtName = UNIT_TYPES[tgt.type] ? UNIT_TYPES[tgt.type].name : (tgt.name||'单位');
     pushCombatLog(`💀${attName} 即死秒杀了 ${tgtName}！`);
@@ -1330,7 +1331,7 @@ function doAttack(att, tgt, def) {
   }
   // 斩杀：目标血量<5%时直接击杀
   if (att.execute && tgt.type!==undefined && tgt.hp < tgt.maxHp*att.execute) {
-    tgt.hp = 0; spawnProj(att,tgt,'#FF4500');
+    tgt._lastHitBy = att; tgt.hp = 0; barbarianRampage(att); spawnProj(att,tgt,'#FF4500');
     const attName = UNIT_TYPES[att.type] ? UNIT_TYPES[att.type].name : (att.name||'单位');
     const tgtName = UNIT_TYPES[tgt.type] ? UNIT_TYPES[tgt.type].name : (tgt.name||'单位');
     pushCombatLog(`⚔️${attName} 斩杀了 ${tgtName}！回血+攻+攻速`);
@@ -1687,6 +1688,15 @@ function doAttack(att, tgt, def) {
   spawnProj(att,tgt,def.color||'#fff');
 }
 
+function barbarianRampage(att) {
+  // v14.51 野蛮人击杀后狂暴：攻速+70%/移速+25%/回10%血，持续3秒（只有野蛮人有 execute 斩杀）
+  if (!att || att.type !== 'barbarian' || att.hp <= 0) return;
+  const wasRaging = (att.rampageCD || 0) > 0.2;
+  att.hp = Math.min(att.maxHp, att.hp + att.maxHp*0.1);
+  att.atkBuff = 0.1; att.atkBuffT = 15;
+  att.rampageCD = 3;
+  if (!wasRaging) pushCombatLog(`🔥野蛮人 击杀触发狂暴！攻速+70%、移速+25%、回血10%`);
+}
 function applyDmg(att, tgt, dmg, def) {
   currentLogSide = att.side || 'neutral';
   // v14.25 塔仇恨：英雄只要在塔范围内对塔方单位发起攻击，塔立刻把它列为第一目标（标准 MOBA 塔仇恨）
@@ -1789,7 +1799,9 @@ function applyDmg(att, tgt, dmg, def) {
       tgt.shield -= absorbed;
       fd -= absorbed;
     }
+    tgt._lastHitBy = att; // v14.51 记录击杀者
     tgt.hp -= fd;
+    if (tgt.hp <= 0) barbarianRampage(att);
     // v12.10: 单位受击伤害数字 + 命中火花
     // v13.17: 受击闪白 + 暴击震屏（打击感）
     if (fd > 0.5 && tgt.x !== undefined && tgt.y !== undefined) {
@@ -3681,6 +3693,8 @@ function updateUnits(game, dt) {
     // 移动速度：基础速度 × SPEED_MUL（大地图赶路补偿），再受减速debuff影响（-50%）
     let moveSpeed = u.speed * (u.isMonster ? 1 : SPEED_MUL);
     if (u.st.slow>0) moveSpeed *= 0.5;
+    // v14.51 野蛮人狂暴追击：击杀后狂暴期间移速 +25%（其余近战不加，保持原设计）
+    if (u.rampageCD && u.rampageCD>0) moveSpeed *= RAMPAGE_SPEED;
 
     // 狂暴：血越少攻速越快（最多+60%攻速）
     let atkSpd = u.atkSpeed;
