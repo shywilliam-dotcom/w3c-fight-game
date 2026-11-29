@@ -89,7 +89,7 @@
 <script>
 window.addEventListener('error',function(e){window.__LASTERR=(e.message+' L'+e.lineno+':'+e.colno);});
 // ============ 布局 ============
-const VERSION = 'v14.52';
+const VERSION = 'v14.53';
 // v14.50 远程风筝参数（可调）：近战贴到射程 KITE_TRIGGER 比例内才后撤；后撤时攻速惩罚 KITE_ATK_MULT 倍
 const KITE_TRIGGER = 0.30;
 const KITE_ATK_MULT = 3;
@@ -797,7 +797,7 @@ function aiDecide(side, dt) {
       const cost = Math.round(UNIT_TYPES[xf.unit.type].cost * AI_PARAMS.transformCostMul);
       // 全员存活且金币>300 才转职；并保留复活储备
       const allAlive = altars.every(a=>a.slots.every(s=>!s.unlocked || s.state==='alive'));
-      if (gold >= cost && gold - cost >= reserve && (allAlive || gold > 300)) {
+      if (gold >= cost && gold - cost >= reserve && (allAlive || gold > 200)) {
         game.aiGold[key] -= cost;
         aiDoTransform(xf.unit, xf.key);
         aiStat(side, 'upgrade');
@@ -1950,8 +1950,8 @@ const AI_PARAMS = {
   // —— 宏观AI ——
   earlyPhaseEnd: 60, midPhaseEnd: 180,
   earlyTargetHeroes: 7,
-  transformCostMul: 2.0,
-  transformMinLevel: 4,
+  transformCostMul: 1.2,
+  transformMinLevel: 3,
   aiBuildInterval: 6,
   aiReviveInterval: 1.5,
   reserveReviveCount: 1       // 至少保留N个英雄的复活费
@@ -2123,16 +2123,22 @@ function chooseTarget(u, ctx, behavior) {
   if (u.type==='barbarian' && u.execute) {
     let bestE=null, bestPri=-1, bestHp=Infinity;
     for (const o of game.units) {
-      if (o.side===u.side || o.hp<=0) continue;
-      if (o.isTower) continue;
+      if (o.side===u.side || o.hp<=0 || o.isTower) continue;
       const d = Math.hypot(o.x-u.x, o.y-u.y);
-      if (d > u.range*3.5) continue;
       const f = o.hp/(o.maxHp||1);
-      if (f > 0.25) continue;                       // 25% 血以下才算"可补刀"
-      let pri = (o.type==='minion' ? 2 : 0);        // 优先小兵（小兵就是它的狂暴燃料）
-      if (f < (u.execute||0.05)) pri += 1;          // 已进斩杀线最高优先
+      const isMin = o.type==='minion';
+      let pri = -1;
+      if (f < (u.execute||0.05) && d <= 600) pri = 4;          // 斩杀线：最优先
+      else if (isMin && d <= 700) pri = 3;                      // 视野内小兵：就吃兵
+      else if (f <= 0.25 && d <= 500) pri = 2;                  // 残血目标：可补刀
+      if (pri < 0) continue;
       if (pri > bestPri || (pri===bestPri && o.hp < bestHp)) { bestPri=pri; bestHp=o.hp; bestE=o; }
     }
+    // 粘性目标：已经在打的小兵/残血别被 0.5s 重选甩掉（原来刚逼近射程就被换成远处目标，永远差最后 20px）
+    const curT = u._aiTarget;
+    if (bestPri < 4 && curT && curT.hp>0 && curT.side!==u.side && !curT.isTower
+        && Math.hypot(curT.x-u.x, curT.y-u.y) <= 700
+        && (curT.type==='minion' || curT.hp/(curT.maxHp||1) <= 0.25)) return curT;
     if (bestE) return bestE;
   }
   // v14.42 打野：只挑野怪，全图取最近的（不能沿用 maxSearchRange=900 的敌人池，
@@ -2921,8 +2927,19 @@ function heroAIUpdate(u, dt, moveSpeed, atkSpd) {
   if (tgt && tgt!==u.currentTarget) { u.currentTarget=tgt; u.targetSwitchTimer=0.5; }
   if (!tgt) u.currentTarget=null;
   const tgtDist = tgt ? Math.hypot(tgt.x-u.x, tgt.y-u.y) : Infinity;
-  const tgtRange = u.range + (tgt && tgt.type===undefined?20:0);
-  if (tgt && tgtDist<=tgtRange) {
+  const tgtRange = u.range + (tgt && tgt.type===undefined?20:0) + (u.type==='barbarian'?18:0);
+  // v14.53 野蛮人攻击移动：主目标还在射程外时，先砍贴身的敌人（近战重甲不该从兵堆里穿过去）
+  let _t = tgt, _tD = tgtDist, _tR = tgtRange;
+  if (u.type==='barbarian' && tgt && _tD > _tR) {
+    let near=null, nd=Infinity;
+    for (const o of game.units) {
+      if (o.side===u.side || o.hp<=0 || o.isTower) continue;
+      const d = Math.hypot(o.x-u.x, o.y-u.y);
+      if (d<=_tR && d<nd) { nd=d; near=o; }
+    }
+    if (near) { _t = near; _tD = nd; }
+  }
+  if (_t && _tD<=_tR) {
     if (!u.firstAttackDone) { u.firstAttackDone=true; u.atkTimer=Math.min(u.atkTimer,0.3); }
     if (u.targetSwitchTimer<=0 && u.atkTimer<=0 && (u.whirlwindActive||0)<=0 && (u.arrowRainWaves||0)<=0) {
       if (u.burnStack && tgt.st) {
@@ -2930,7 +2947,7 @@ function heroAIUpdate(u, dt, moveSpeed, atkSpd) {
         tgt.st.burnDps=Math.max(tgt.st.burnDps||0, 5*tgt.st.burnStacks);
         tgt.st.burn=3;
       }
-      doAttack(u,tgt,def);
+      doAttack(u,_t,def);
       u.atkTimer=1/atkSpd;
       u.animState = u.atkType==='magic' ? 'cast' : 'attack';
     }
@@ -3387,9 +3404,7 @@ function aiPickTransform(altars) {
   const siegeCount = teamTypes.filter(t=>['siege','rocket'].includes(t)).length;
   let key;
   if (c.base==='cannon' && siegeCount<2) key = 'siege';
-  else if (c.base==='melee') key = needTank
-      ? (has('paladin') ? 'barbarian' : 'paladin')   // v14.4: 缺肉盾时先补第二个肉盾，而不是转脆皮刺客
-      : (has('paladin') ? (has('barbarian')?'fighter':'barbarian') : 'paladin');
+  else if (c.base==='melee') key = has('barbarian') ? (has('paladin')?'fighter':'paladin') : 'barbarian';
   else if (c.base==='archer') key = has('ranger') ? (has('crossbow')?'musketeer':'crossbow') : 'ranger';
   else if (c.base==='mage') key = has('ice') ? (has('fire')?'arcane':'fire') : 'ice';
   else key = has('tesla') ? (has('siege')?'rocket':'siege') : 'tesla';
