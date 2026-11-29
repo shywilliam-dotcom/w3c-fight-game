@@ -89,7 +89,7 @@
 <script>
 window.addEventListener('error',function(e){window.__LASTERR=(e.message+' L'+e.lineno+':'+e.colno);});
 // ============ 布局 ============
-const VERSION = 'v14.60';
+const VERSION = 'v14.61';
 // v14.50 远程风筝参数（可调）：近战贴到射程 KITE_TRIGGER 比例内才后撤；后撤时攻速惩罚 KITE_ATK_MULT 倍
 const KITE_TRIGGER = 0.30;
 const KITE_ATK_MULT = 3;
@@ -371,7 +371,7 @@ function unlockedHeroCount(side) {
 }
 function heroSlotsLimit(side) {
   let maxed = 0;
-  for (const a of game.altars) if (a.side === side) for (const s of a.slots) if (s.unlocked && (s.heroLevel || 1) >= MAX_HERO_LEVEL) maxed++;
+  for (const a of game.altars) if (a.side === side) for (const s of a.slots) if (s.unlocked && (s.heroLevel || 1) >= HERO_SLOT_LEVEL) maxed++;
   return Math.min(MAX_HERO_LIMIT, BASE_HERO_LIMIT + maxed);
 }
 // 统一获取祭坛16个栏位的中心坐标（4×4排列），渲染和点击共用，避免不一致
@@ -516,6 +516,30 @@ const UPGRADE_PATHS = {
   mage:  [{key:'arcane',name:'奥法'},{key:'ice',name:'冰法'},{key:'fire',name:'火法'}],
   cannon:[{key:'rocket',name:'火箭炮'},{key:'tesla',name:'特斯拉'},{key:'siege',name:'攻城炮'}]
 };
+
+// v14.61 链式转职：高级兵可再转同路线另一支（每条命最多 2 次）
+const ADV_TO_ROUTE = {
+  barbarian:'melee', paladin:'melee', fighter:'melee',
+  musketeer:'archer', ranger:'archer', crossbow:'archer',
+  arcane:'mage', ice:'mage', fire:'mage',
+  rocket:'cannon', tesla:'cannon', siege:'cannon'
+};
+const MAX_TRANSFORMS = 2;        // 基础→高级→同路线另一支
+const TRANSFORM_2ND_LEVEL = 5;   // 第二次转职需 Lv6（避免早期连转滚雪球）
+const HERO_SLOT_LEVEL = 6;       // v14.61 名额成长：英雄满 6 级即 +1（原 10 级，实测无人达到→名额永久锁 4）
+function transformRouteOf(type) {
+  if (UPGRADE_PATHS[type]) return type;
+  return ADV_TO_ROUTE[type] || null;
+}
+function transformOptionsFor(u, firstMinLv) {
+  const route = transformRouteOf(u && u.type);
+  if (!route) return null;
+  const used = (u.transformCount || 0);
+  if (used >= MAX_TRANSFORMS) return null;
+  if ((u.level || 1) < (used === 0 ? firstMinLv : TRANSFORM_2ND_LEVEL)) return null;
+  const branches = UPGRADE_PATHS[route];
+  return used === 0 ? branches : branches.filter(p => p.key !== u.type);
+}
 
 // ============ 状态 =====
 let game = { gold:300, time:0, speed:1, selectedType:null,
@@ -1059,7 +1083,8 @@ function spawnHero(altar, slotIdx) {
   const u = {
     x:altar.x + (altar.side==='my'?60:-60), y:LANE_Y[heroLane]+yOff, yOff:yOff, lane:heroLane, side:altar.side, type:slot.unitType,
     name:slot.heroName || getUnitName(slot.unitType),
-    isHero:true, heroId:heroId, altarRef:{altarIdx:game.altars.indexOf(altar), slotIdx:slotIdx},
+    isHero:true, heroId:heroId, transformCount: slot.transformCount || 0,
+    altarRef:{altarIdx:game.altars.indexOf(altar), slotIdx:slotIdx},
     dir: altar.side==='my'?1:-1, level:lv, exp:slot.heroExp||0, expToNext:expToLevel(lv),
     atkType: def.atkType || 'normal',
     armorType: def.armorType || 'unarmored',
@@ -1193,6 +1218,7 @@ function onHeroDeath(hero) {
   slot.heroLevel = hero.level;
   slot.heroExp = hero.exp;
   slot.heroName = hero.name;
+  slot.transformCount = hero.transformCount || 0;
   slot.reviveCost = getReviveCost(hero.type, hero.level);
   slot.reviveTotal = getReviveTime(hero.level);   // v14.21 记录总罚站时长，用于限制"秒买活"
   slot.reviveTimer = getReviveTime(hero.level);
@@ -3388,10 +3414,13 @@ function aiPickTransform(altars) {
   const candidates = [];
   altars.forEach((altar)=>altar.slots.forEach((slot,si)=>{
     if (slot.state!=='alive'||(slot.heroLevel||1)<AI_PARAMS.transformMinLevel) return;
-    if (!['melee','archer','mage','cannon'].includes(slot.unitType)) return;
     const unit = game.units.find(u => u.isHero && u.hp>0 && u.altarRef
       && u.altarRef.altarIdx===game.altars.indexOf(altar) && u.altarRef.slotIdx===si);
-    if (unit) candidates.push({unit, base:slot.unitType});
+    if (!unit) return;
+    // v14.61 链式转职：高级兵也能再转同路线另一支（最多 2 次），门槛由 transformOptionsFor 统一判
+    const optsT = transformOptionsFor(unit, AI_PARAMS.transformMinLevel);
+    if (!optsT || !optsT.length) return;
+    candidates.push({unit, base:transformRouteOf(unit.type), opts:optsT});
   }));
   if (!candidates.length) return null;
   // v14.4 战况反选：肉盾不足或存活率低 → 优先 melee 基底转圣骑士；远程缺口 → 优先 archer/mage 基底
@@ -3425,7 +3454,7 @@ function aiPickTransform(altars) {
     .flatMap(a=>a.slots.map(sl=>sl.unitType))
     .filter(t=>!!t);
   const aliveTypes2 = game.units.filter(u=>u.isHero&&u.side===sideT&&u.hp>0).map(u=>u.type);
-  const opts = (UPGRADE_PATHS[c.base]||[]).map(p=>p.key);
+  const opts = (c.opts && c.opts.length ? c.opts : (UPGRADE_PATHS[c.base]||[])).map(p=>p.key);
   const siegeCount = rosterTypes.filter(t=>['siege','rocket','tesla'].includes(t)).length;
   const tankCount2 = rosterTypes.filter(t=>['melee','barbarian','paladin','fighter'].includes(t)).length;
   let key = opts[0] || 'barbarian', bestKeyS = -Infinity;
@@ -3448,6 +3477,7 @@ function aiPickTransform(altars) {
 function aiDoTransform(u, key) {
   const newDef = UNIT_TYPES[key]; if (!newDef) return;
   u.type = key;
+  u.transformCount = (u.transformCount || 0) + 1;
   const lvMult = Math.pow(1.15, (u.level||1)-1);
   u.maxHp = Math.round(newDef.hp*lvMult); u.hp = u.maxHp;
   u.atk = Math.round(newDef.atk*lvMult);
@@ -3459,7 +3489,10 @@ function aiDoTransform(u, key) {
   u.armorType = newDef.armorType; u.atkType = newDef.atkType; u.flatArmor = newDef.armor||0;
   if (u.altarRef) {
     const altar = game.altars[u.altarRef.altarIdx];
-    if (altar && altar.slots[u.altarRef.slotIdx]) altar.slots[u.altarRef.slotIdx].unitType = key;
+    if (altar && altar.slots[u.altarRef.slotIdx]) {
+      altar.slots[u.altarRef.slotIdx].unitType = key;
+      altar.slots[u.altarRef.slotIdx].transformCount = u.transformCount;
+    }
   }
   applyUnitSkills(u);
   pushCombatLog(`⭐ AI ${u.name} 转职为 ${newDef.name}！`, u.side);
@@ -5551,11 +5584,11 @@ function render() {
     }
     // 英雄转职按钮（仅我方基础兵种英雄，Lv.4+显示）
     if (u.isHero && u.side==='my') {
-      const isBase = ['melee','archer','mage','cannon'].includes(u.type);
-      const paths = UPGRADE_PATHS[u.type];
-      if (isBase && paths && u.level >= 4) {
+      const paths = transformOptionsFor(u, 4);   // v14.61 高级兵可二次转职
+      if (paths && paths.length) {
         const btnY = py + ph - 42;
-        const transformCost = Math.round(UNIT_TYPES[u.type].cost * 2);
+        const transformCost = Math.round(UNIT_TYPES[transformRouteOf(u.type)].cost * 2);
+        const isSecond = (u.transformCount || 0) > 0;
         // 如果已展开转职选项
         if (game.transformOpen && game.transformUnit === u) {
           ctx.fillStyle='rgba(0,0,0,0.95)';
@@ -5581,7 +5614,7 @@ function render() {
           ctx.fillStyle = canTransform ? '#FF9800' : '#666';
           ctx.fillRect(px+8, btnY, pw-16, 32);
           ctx.fillStyle = '#fff'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
-          ctx.fillText(`⚔ 转职为高级兵种 (${transformCost}金) ⚔`, px+pw/2, btnY+21);
+          ctx.fillText(isSecond ? `⚔ 二次转职（同路线另一支）(${transformCost}金) ⚔` : `⚔ 转职为高级兵种 (${transformCost}金) ⚔`, px+pw/2, btnY+21);
           ctx.textAlign='start';
           game.transformBtnHit = {x:px+8, y:btnY, w:pw-16, h:32};
         }
@@ -7176,6 +7209,14 @@ canvas.addEventListener('click', e => {
             u.armorType = newDef.armorType;
             u.atkType = newDef.atkType;
             u.flatArmor = newDef.armor || 0;
+            u.transformCount = (u.transformCount || 0) + 1;   // v14.61 链式转职计数
+            if (u.altarRef) {
+              const alt = game.altars[u.altarRef.altarIdx];
+              if (alt && alt.slots[u.altarRef.slotIdx]) {
+                alt.slots[u.altarRef.slotIdx].unitType = h.key;
+                alt.slots[u.altarRef.slotIdx].transformCount = u.transformCount;
+              }
+            }
             // 重新应用技能
             applyUnitSkills(u);
             pushCombatLog(`⭐ ${u.name} 转职为 ${newDef.name}！`);
