@@ -89,7 +89,7 @@
 <script>
 window.addEventListener('error',function(e){window.__LASTERR=(e.message+' L'+e.lineno+':'+e.colno);});
 // ============ 布局 ============
-const VERSION = 'v14.63';
+const VERSION = 'v14.64';
 // v14.50 远程风筝参数（可调）：近战贴到射程 KITE_TRIGGER 比例内才后撤；后撤时攻速惩罚 KITE_ATK_MULT 倍
 const KITE_TRIGGER = 0.30;
 const KITE_ATK_MULT = 3;
@@ -2499,6 +2499,37 @@ if (typeof window !== 'undefined' && window.__strat) Object.assign(STRAT_P, wind
 // 问题：v14.11 证明战略层阈值不是胜负主导（配对不显著）。真变量在"选兵是否打中对面"。
 // 原 AI 只数自己阵容（meleeN/rangedN/cannonN），不看对面 → 双方阵容趋同 → 相克互相抵消 → 次次打平。
 // 这里给 AI 加"读对面护甲构成 → 挑攻型"的能力，克制分与阵容平衡分加权融合。
+// ===== v14.64 无先验 AI 选型：权重来自自对弈数据拟合，不是人手拍脑袋 =====
+// 来源：46 局纯随机自对弈（ai-sim/selfplay-out）→ 92 条"单边队伍 vs 胜负"样本
+// 模型：logistic regression，特征=16 兵种在场数 + log(造价)，L2 正则，n=92 时准确率 0.707
+// 系数已按"同为 logit 分"的标准保留，直接进 softmax 当权重用；经济项(LOGCOST +0.585)不进选型
+// —— 它反映的是"有钱就赢"，属于结果不是选型依据，否则 AI 会拿它当选兵理由。
+const AI_LEARNED = {
+  melee:-0.127, archer: 0.412, mage:  0.011, cannon:-0.071,
+  barbarian:-0.380, paladin: 0.467, fighter:-0.351,
+  musketeer:-0.160, ranger: 0.239, crossbow: 0.153,
+  arcane:-0.035, ice: 0.373, fire: 0.074,
+  rocket: 0.065, tesla:-0.133, siege:-0.328
+};
+const AI_TEMP = 0.9;   // softmax 温度：越小越贴近"数据最优"，越大越平均
+const AI_EPS  = 0.15;  // 永久探索：15% 纯随机，保证任何兵种在任何时候都有出场机会，永不收敛成单一解
+
+function aiWeightedPick(opts) {
+  if (!opts || !opts.length) return null;
+  if (opts.length === 1) return opts[0];
+  const w = opts.map(o => (AI_LEARNED[o.key] !== undefined ? AI_LEARNED[o.key] : 0));
+  const mx = Math.max.apply(null, w);
+  const ex = w.map(v => Math.exp((v - mx) / AI_TEMP));
+  const sum = ex.reduce((a, b) => a + b, 0);
+  const u = Math.random();
+  // ε 混入：先切 15% 给"全选项等概率"，剩下 85% 按数据权重抽样
+  if (u < AI_EPS) return opts[Math.floor(Math.random() * opts.length)];
+  const r = (u - AI_EPS) / (1 - AI_EPS);
+  let acc = 0;
+  for (let i = 0; i < opts.length; i++) { acc += ex[i] / sum; if (r <= acc) return opts[i]; }
+  return opts[opts.length - 1];
+}
+
 const COUNTER_P = {
   wCounter: 0.55,   // 一阶克制：打中对面现状的权重（v14.12 验证有效，保持）
   wBalance: 0.45,   // 阵容平衡分权重（保持 v14.12 比例）
@@ -3363,42 +3394,13 @@ function cheapestReviveCost(altars) {
   return c===Infinity ? 999 : c;
 }
 function aiPickBasicType(aliveTypes, side, lane) {
-  const meleeN = aliveTypes.filter(t=>['melee','barbarian','paladin','fighter'].includes(t)).length;
-  const rangedN = aliveTypes.filter(t=>['archer','mage','musketeer','ranger','crossbow','arcane','ice','fire'].includes(t)).length;
-  const cannonN = aliveTypes.filter(t=>['cannon','rocket','tesla','siege'].includes(t)).length;
-  if (aliveTypes.length===0) return ['melee','archer','mage','cannon'][Math.floor(Math.random()*4)];
-
-  // v14.12：敌方阵容可读时，用"平衡分 + 克制分"打分，而不是纯自平衡启发式
-  let foe = side ? enemyArmorMix(side) : { mix: null, n: 0 };
-  if (side && typeof lane === 'number' && COUNTER_P.laneCounter) {
-    const lf = enemyLaneArmorMix(side, lane);
-    if (lf.n >= 1) foe = lf;   // 该路有敌人就用该路画像，克制更精准
-  }
-  if (foe.n >= COUNTER_P.minReadable) {
-    const bal = {
-      melee:  meleeN < 2 ? 1.0 : (meleeN >= 3 ? 0.15 : 0.45),
-      archer: rangedN < 2 ? 1.0 : (rangedN >= 3 ? 0.25 : 0.55),
-      mage:   rangedN < 2 ? 1.0 : (rangedN >= 3 ? 0.3 : 0.6),
-      cannon: cannonN === 0 ? 1.35 : (cannonN < 2 ? 0.7 : 0.1)  // v14.60 全队没有攻城基底时明显提高权重，攻城线才有机会进转职池
-    };
-    const foeNext = enemyLikelyAtk(side);
-    let best = 'melee', bestS = -1;
-    for (const k of ['melee','archer','mage','cannon']) {
-      const cs = counterScore(UNIT_TYPES[k].atkType, foe.mix, foe.n);
-      const rb = robustScore(UNIT_TYPES[k].armorType, foeNext);
-      const sc = COUNTER_P.wBalance * bal[k] + COUNTER_P.wCounter * cs + COUNTER_P.wRobust * rb;
-      if (sc > bestS) { bestS = sc; best = k; }
-    }
-    return best;
-  }
-
-  if (cannonN>=2) return (meleeN>=2?'archer':'melee');
-  if (meleeN>=2) return 'archer';
-  if (rangedN>=2) return 'melee';
-  if (meleeN===0) return 'melee';
-  if (rangedN===0) return 'archer';
-  if (cannonN<2 && aliveTypes.length>=2) return 'cannon';
-  return 'mage';
+  // v14.64 无先验：手调 bal 表 / 克制分全部下线，只按自对弈拟合出的权重做 softmax 抽样
+  // （克制关系仍然存在于伤害公式里，只是不再作为"选型先验"喂给 AI）
+  if (!aliveTypes || aliveTypes.length === 0)
+    return ['melee','archer','mage','cannon'][Math.floor(Math.random()*4)];
+  const opts = ['melee','archer','mage','cannon'].map(k=>({key:k}));
+  const pick = aiWeightedPick(opts);
+  return pick ? pick.key : 'melee';
 }
 function aiPickRevive(altars) {
   let best=null, bestS=-1;
@@ -3414,68 +3416,23 @@ function aiPickRevive(altars) {
 }
 function COPPER_CLAMP(v){ return Math.max(0, Math.min(2, v||0)); }
 function aiPickTransform(altars) {
-  const candidates = [];
+  // v14.64 无先验：基底选择、同型重复惩罚、缺坦/+攻城/野蛮人保底、克制加权 —— 全部下线
+  // 现在只有一条规则：把每个"合法转职选项(unit,key)"摊平，按 AI_LEARNED 权重 softmax 抽样 + 15% ε 探索
+  const pairs = [];
   altars.forEach((altar)=>altar.slots.forEach((slot,si)=>{
     if (slot.state!=='alive'||(slot.heroLevel||1)<AI_PARAMS.transformMinLevel) return;
     const unit = game.units.find(u => u.isHero && u.hp>0 && u.altarRef
       && u.altarRef.altarIdx===game.altars.indexOf(altar) && u.altarRef.slotIdx===si);
     if (!unit) return;
-    // v14.61 链式转职：高级兵也能再转同路线另一支（最多 2 次），门槛由 transformOptionsFor 统一判
     const optsT = transformOptionsFor(unit, AI_PARAMS.transformMinLevel);
     if (!optsT || !optsT.length) return;
-    candidates.push({unit, base:transformRouteOf(unit.type), opts:optsT});
+    // optsT 的元素是 {key,name} 对象，不是字符串：v14.64 首版直接把对象当 key，导致 aiDoTransform 静默失败（扣钱不升兵）
+    for (const o of optsT) pairs.push({unit, key:o.key, base:transformRouteOf(unit.type)});
   }));
-  if (!candidates.length) return null;
-  // v14.4 战况反选：肉盾不足或存活率低 → 优先 melee 基底转圣骑士；远程缺口 → 优先 archer/mage 基底
-  const side0 = candidates[0].unit.side;
-  const aliveT0 = game.units.filter(u=>u.isHero&&u.side===side0&&u.hp>0).map(u=>u.type);
-  const tankN = aliveT0.filter(t=>['melee','barbarian','paladin','fighter'].includes(t)).length;
-  const rangedN0 = aliveT0.filter(t=>['archer','musketeer','ranger','crossbow','arcane','ice','fire'].includes(t)).length;
-  const unlockedN = altars.reduce((n,a)=>n+a.slots.filter(s=>s.unlocked).length,0);
-  const aliveRatio = unlockedN>0 ? aliveT0.length/unlockedN : 1;
-  const needTank = (tankN < 2) || (aliveRatio < 0.55);
-  // v14.12：基底选择 = 阵容平衡分 + 敌方克制分（可读阵容时才计克制）
-  const foeT = enemyArmorMix(side0);
-  const foeNextT = enemyLikelyAtk(side0);
-  let chosen = candidates[0], bestScore = -Infinity;
-  for (const cd of candidates) {
-    const sc = cd.base==='melee'   ? (needTank ? 3 : 1)
-             : cd.base==='archer'  ? (rangedN0 < 2 ? 2 : 0.5)
-             : cd.base==='mage'    ? (rangedN0 < 3 ? 1.8 : 0.4)
-             : 1.2;
-    const readable = foeT.n >= COUNTER_P.minReadable;
-    const ct = readable ? COUNTER_P.wCounter * 2.2 * counterScore(UNIT_TYPES[cd.base].atkType, foeT.mix, foeT.n) : 0;
-    const rb = readable ? COUNTER_P.wRobust * 2.2 * robustScore(UNIT_TYPES[cd.base].armorType, foeNextT) : 0;
-    const total = sc + ct + rb;
-    if (total > bestScore) { bestScore = total; chosen = cd; }
-  }
-  const c = chosen;
-  c.countered = (foeT.n >= COUNTER_P.minReadable) && (counterScore(UNIT_TYPES[c.base].atkType, foeT.mix, foeT.n) >= 0.75);
-  // v14.57 转职选型：按全队（含阵亡槽位）的兵种稀有度轮转 + 克制 + 角色缺口打分
-  const sideT = c.unit.side;
-  const rosterTypes = altars.filter(a=>a.side===sideT)
-    .flatMap(a=>a.slots.map(sl=>sl.unitType))
-    .filter(t=>!!t);
-  const aliveTypes2 = game.units.filter(u=>u.isHero&&u.side===sideT&&u.hp>0).map(u=>u.type);
-  const opts = (c.opts && c.opts.length ? c.opts : (UPGRADE_PATHS[c.base]||[])).map(p=>p.key);
-  const siegeCount = rosterTypes.filter(t=>['siege','rocket','tesla'].includes(t)).length;
-  const tankCount2 = rosterTypes.filter(t=>['melee','barbarian','paladin','fighter'].includes(t)).length;
-  let key = opts[0] || 'barbarian', bestKeyS = -Infinity;
-  for (const k of opts) {
-    const d = UNIT_TYPES[k]; if (!d) continue;
-    let s = -rosterTypes.filter(t=>t===k).length * 3.0;      // 同型重复惩罚：三条路线轮着用
-    if (k==='paladin' && tankCount2 < 2) s += 1.2;            // 缺坦补圣骑士
-    // v14.59 去掉「攻城炮硬保底」：攻城系只在全队完全没有攻城伤害时给一点点加分，
-    // 让特斯拉（魔法+连锁闪电）凭自身强度/克制去竞争，而不是被保底挤掉
-    if (['siege','rocket','tesla'].includes(k) && siegeCount === 0) s += 0.8;
-    if (k==='barbarian' && aliveTypes2.filter(t=>['barbarian','fighter'].includes(t)).length===0) s += 1.5;
-    if (foeT.n >= COUNTER_P.minReadable) {
-      s += 0.7 * COPPER_CLAMP(counterScore(d.atkType, foeT.mix, foeT.n)) + 0.7 * COPPER_CLAMP(robustScore(d.armorType, foeNextT));
-    }
-    s += Math.random() * 1.6;                                 // 同分档随机化：三条路线都有机会，不锁死一条
-    if (s > bestKeyS) { bestKeyS = s; key = k; }
-  }
-  return {unit:c.unit, key, countered:!!c.countered};
+  if (!pairs.length) return null;
+  const pick = aiWeightedPick(pairs);
+  if (!pick) return null;
+  return {unit:pick.unit, key:pick.key, countered:false};
 }
 function aiDoTransform(u, key) {
   const newDef = UNIT_TYPES[key]; if (!newDef) return;
