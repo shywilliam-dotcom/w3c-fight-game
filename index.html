@@ -89,7 +89,7 @@
 <script>
 window.addEventListener('error',function(e){window.__LASTERR=(e.message+' L'+e.lineno+':'+e.colno);});
 // ============ 布局 ============
-const VERSION = 'v14.62';
+const VERSION = 'v14.63';
 // v14.50 远程风筝参数（可调）：近战贴到射程 KITE_TRIGGER 比例内才后撤；后撤时攻速惩罚 KITE_ATK_MULT 倍
 const KITE_TRIGGER = 0.30;
 const KITE_ATK_MULT = 3;
@@ -3505,9 +3505,11 @@ function aiDoTransform(u, key) {
 function updateUnits(game, dt) {
   // v14.36 帧内攻击批次：本帧的攻击先记下来，等所有单位都决策完再统一结算
   game._dmgBatch = [];
-  // 单位更新（v14.37 支持固定反序实验：只改遍历顺序，不改数组本身）
-  if (game._altFixed) { game._updFrame = ((game._updFrame || 0) + 1) % 2; }
-  const _revise = game._revFixed || (game._altFixed && game._updFrame === 1);
+  // 单位更新（v14.63：逐帧交替遍历方向，作为默认行为）
+  // 真因：数组顺序=创建顺序=我方先建，先处理的一方先锁目标/先移动，同帧内形成先手特权，
+  // 镜像同阵容实测我方 65%~76% 胜率（应 50%）。逐帧交替可把先手特权在时间轴上抹平。
+  game._updFrame = ((game._updFrame || 0) + 1) % 2;
+  const _revise = game._revFixed || game._updFrame === 1;
   let _updList = _revise ? game.units.slice().reverse() : game.units;
   if (game._hashFixed) {
     // 与阵营/创建顺序完全无关的确定序（键只依赖坐标，双方单位混排）
@@ -3841,9 +3843,13 @@ function updateUnits(game, dt) {
   if (game._dmgBatch) {
     const batch = game._dmgBatch;
     game._dmgBatch = null;
-    batch.sort((a, b) => a.order - b.order || (a.att.y - b.att.y));
+    game._dmgDir = -(game._dmgDir || 1);   // v14.63：结算方向逐帧翻转，抵消哈希序的单侧偏置
+    const _dir = game._dmgDir;
+    batch.sort((a, b) => _dir * ((a.order - b.order) || (a.att.y - b.att.y)));
     batch.forEach(e => {
-      if (!e.att || e.att.hp <= 0) return;
+      // v14.63：本帧已出手的攻击必须结算，哪怕出手者在同帧先后顺序上先被击杀
+      // （旧逻辑 hp<=0 直接跳过，等于"谁先结算谁白赚一个身位"，是镜像 65:35 的另一半真因）
+      if (!e.att) return;
       if (!e.tgt || (e.tgt.hp !== undefined && e.tgt.hp <= 0) || e.tgt.alive === false) return;
       e.att._batchResolving = true;
       doAttack(e.att, e.tgt, e.def);
