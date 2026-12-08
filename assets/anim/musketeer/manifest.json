@@ -1,0 +1,76 @@
+{
+ "name": "musketeer",
+ "frameW": 128,
+ "frameH": 128,
+ "contentH": 96,
+ "footY": 124,
+ "fps": {
+  "idle": 6,
+  "walk": 9,
+  "attack": 11,
+  "cast": 11,
+  "death": 9
+ },
+ "loop": {
+  "idle": true,
+  "walk": true,
+  "attack": false,
+  "cast": false,
+  "death": false
+ },
+ "frames": {
+  "idle": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "walk": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "attack": [
+   10,
+   11,
+   12,
+   13
+  ],
+  "cast": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "death": [
+   18,
+   19,
+   20,
+   21
+  ]
+ },
+ "order": [
+  "idle",
+  "walk",
+  "attack",
+  "cast",
+  "death"
+ ],
+ "holdLast": {
+  "death": true
+ },
+ "rawPalDelta": {
+  "idle": 7.0,
+  "walk": 7.3,
+  "attack": 2.9,
+  "cast": 5.7,
+  "death": 3.5
+ },
+ "colormatch": true,
+ "source": "img2img-ref-lock",
+ "genDate": "2026-12-04",
+ "ref": "assets/norm/musketeer.png"
+}
