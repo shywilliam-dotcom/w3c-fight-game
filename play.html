@@ -89,7 +89,7 @@
 <script>
 window.addEventListener('error',function(e){window.__LASTERR=(e.message+' L'+e.lineno+':'+e.colno);});
 // ============ 布局 ============
-const VERSION = 'v14.72c';
+const VERSION = 'v14.72d';
 // v14.50 远程风筝参数（可调）：近战贴到射程 KITE_TRIGGER 比例内才后撤；后撤时攻速惩罚 KITE_ATK_MULT 倍
 const KITE_TRIGGER = 0.30;
 const KITE_ATK_MULT = 3;
@@ -699,12 +699,20 @@ let normOk = 0, normFail = 0;
 // ==================== v14.69i 帧动画渲染层（SPEC §6） ====================
 // 只接管"有 manifest 的单位"，其余一律走原立绘/程序化路径；失败静默回退，不白屏。
 const ANIM = Object.freeze({ enable:1, scale:0.33, hurtAlpha:0.35, hurtDur:0.08 });
-// 素材未过关的单位先回退立绘（置 0 即整单位退回）。v14.72c：ice 五动作已重生成并通过 7 门验收，解禁。
+// 素材未过关的单位先回退立绘（置 0 即整单位退回）。v14.72c 解禁 ice；v14.72d 接入刀盾手/弓手（基础兵种 4/4 齐全）。
 const ANIM_BLOCK = {};
 // v14.72c：fighter 全量重生成（旧集是刀盾造型、与 norm 立绘拳师不是同一角色），idle/walk/attack/death 统一为拳师，
 //   walk 六帧 bodyLen 恒 96~97，不再出现 c1/c2 contentH 76/78 的"沉肩"。
 // manifest 内联（file:// 下 fetch 会被 CORS 拦，故不放 JSON 文件；数值与 assets/anim/<u>/manifest.json 逐字一致）
 const ANIM_MANIFEST = {
+  melee: { frameW:128, frameH:128, footY:124,
+    fps:{ idle:6, walk:9, attack:11, death:9 },
+    loop:{ idle:true, walk:true, attack:false, death:false },
+    n:{ idle:4, walk:6, attack:4, death:4 } },
+  archer: { frameW:128, frameH:128, footY:124,
+    fps:{ idle:6, walk:9, attack:11, death:9 },
+    loop:{ idle:true, walk:true, attack:false, death:false },
+    n:{ idle:4, walk:6, attack:4, death:4 } },
   fighter: { frameW:128, frameH:128, footY:124,
     fps:{ idle:6, walk:9, attack:11, death:9 },
     loop:{ idle:true, walk:true, attack:false, death:false },
