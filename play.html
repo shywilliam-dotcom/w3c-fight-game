@@ -89,7 +89,7 @@
 <script>
 window.addEventListener('error',function(e){window.__LASTERR=(e.message+' L'+e.lineno+':'+e.colno);});
 // ============ 布局 ============
-const VERSION = 'v14.72d';
+const VERSION = 'v14.72e';
 // v14.50 远程风筝参数（可调）：近战贴到射程 KITE_TRIGGER 比例内才后撤；后撤时攻速惩罚 KITE_ATK_MULT 倍
 const KITE_TRIGGER = 0.30;
 const KITE_ATK_MULT = 3;
@@ -705,6 +705,12 @@ const ANIM_BLOCK = {};
 //   walk 六帧 bodyLen 恒 96~97，不再出现 c1/c2 contentH 76/78 的"沉肩"。
 // manifest 内联（file:// 下 fetch 会被 CORS 拦，故不放 JSON 文件；数值与 assets/anim/<u>/manifest.json 逐字一致）
 const ANIM_MANIFEST = {
+  // v14.72e：小兵（场上数量最多的单位）—— 中性灰棕条带 + 渲染层敌方红染，只生成一套素材
+  minion: { frameW:128, frameH:128, footY:124,
+    fps:{ idle:6, walk:9, attack:11, death:9 },
+    loop:{ idle:true, walk:true, attack:false, death:false },
+    n:{ idle:4, walk:6, attack:4, death:4 },
+    uScale:0.72, tintEnemy:'rgb(255,165,150)' },
   melee: { frameW:128, frameH:128, footY:124,
     fps:{ idle:6, walk:9, attack:11, death:9 },
     loop:{ idle:true, walk:true, attack:false, death:false },
@@ -775,6 +781,22 @@ function hurtTintedFrame(img, fx, fy, fw, fh) {
   return _hurtCv;
 }
 
+// 阵营染色缓存（纯渲染态）：按 (帧图, 帧序号, 色调) 缓存，敌方小兵只染这一层，不碰 HUD / 血条 / 补刀白条
+function sideTintedFrame(img, sx, fw, fh, rgb) {
+  img._tint = img._tint || {};
+  const k = rgb + '@' + sx;
+  if (img._tint[k]) return img._tint[k];
+  const cv = document.createElement('canvas'); cv.width = fw; cv.height = fh;
+  const cx = cv.getContext('2d');
+  cx.drawImage(img, sx, 0, fw, fh, 0, 0, fw, fh);
+  cx.globalCompositeOperation = 'multiply';      // 只压暗偏色，保留原图明暗层次
+  cx.fillStyle = rgb; cx.fillRect(0, 0, fw, fh);
+  cx.globalCompositeOperation = 'destination-in'; // 还原 alpha 轮廓（透明区不会被填）
+  cx.drawImage(img, sx, 0, fw, fh, 0, 0, fw, fh);
+  cx.globalCompositeOperation = 'source-over';
+  img._tint[k] = cv; return cv;
+}
+
 // 帧动画绘制；返回 true 表示已接管（调用方须 return）
 function drawAnimUnit(u, doFlip, animX, animY, animScale, animRot) {
   if (!ANIM.enable) return false;
@@ -792,7 +814,7 @@ function drawAnimUnit(u, doFlip, animX, animY, animScale, animRot) {
   if (i < 0) return false;
   const fw = man.frameW, fh = man.frameH;
   const col = Math.min(i, Math.max(0, Math.floor(img.naturalWidth / fw) - 1));
-  const S = ANIM.scale;
+  const S = ANIM.scale * (man.uScale || 1);
   const my = u.side === 'my';
 
   // 脚下阵营光环（与立绘路径同口径）
@@ -809,7 +831,13 @@ function drawAnimUnit(u, doFlip, animX, animY, animScale, animRot) {
   ctx.scale(animScale*3, animScale*3);
   // 锚点：帧内脚线 footY 对齐到本地 y=+4（与立绘路径的脚底位置一致）
   const dx = -fw/2*S, dy = 4 - man.footY*S, dw = fw*S, dh = fh*S;
-  ctx.drawImage(img, col*fw, 0, fw, fh, dx, dy, dw, dh);
+  const tintRgb = (!my && man.tintEnemy) ? man.tintEnemy : null;   // 敌方阵营染：只此一格生效
+  if (tintRgb) {
+    const tc = sideTintedFrame(img, col*fw, fw, fh, tintRgb);
+    ctx.drawImage(tc, 0, 0, fw, fh, dx, dy, dw, dh);
+  } else {
+    ctx.drawImage(img, col*fw, 0, fw, fh, dx, dy, dw, dh);
+  }
   // 受击白闪（纯渲染态：靠 hp 下降沿计时，不写任何仿真字段）
   if (u._rHp !== undefined && u.hp < u._rHp) u._rHitT = game.time;
   u._rHp = u.hp;
