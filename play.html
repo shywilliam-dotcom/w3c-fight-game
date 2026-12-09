@@ -89,7 +89,7 @@
 <script>
 window.addEventListener('error',function(e){window.__LASTERR=(e.message+' L'+e.lineno+':'+e.colno);});
 // ============ 布局 ============
-const VERSION = 'v14.72e';
+const VERSION = 'v14.72f';
 // v14.50 远程风筝参数（可调）：近战贴到射程 KITE_TRIGGER 比例内才后撤；后撤时攻速惩罚 KITE_ATK_MULT 倍
 const KITE_TRIGGER = 0.30;
 const KITE_ATK_MULT = 3;
@@ -711,6 +711,17 @@ const ANIM_MANIFEST = {
     loop:{ idle:true, walk:true, attack:false, death:false },
     n:{ idle:4, walk:6, attack:4, death:4 },
     uScale:0.72, tintEnemy:'rgb(255,165,150)' },
+  // v14.72f：召唤物（石魔像 / 白骨）—— 中性骨白/岩灰条带，敌方同样交给渲染层 multiply 红染
+  golem: { frameW:128, frameH:128, footY:124,
+    fps:{ idle:6, walk:9, attack:11, death:9 },
+    loop:{ idle:true, walk:true, attack:false, death:false },
+    n:{ idle:4, walk:6, attack:4, death:4 },
+    uScale:1.0, tintEnemy:'rgb(255,165,150)' },
+  skeleton: { frameW:128, frameH:128, footY:124,
+    fps:{ idle:6, walk:9, attack:11, death:9 },
+    loop:{ idle:true, walk:true, attack:false, death:false },
+    n:{ idle:4, walk:6, attack:4, death:4 },
+    uScale:1.0, tintEnemy:'rgb(255,165,150)' },
   melee: { frameW:128, frameH:128, footY:124,
     fps:{ idle:6, walk:9, attack:11, death:9 },
     loop:{ idle:true, walk:true, attack:false, death:false },
