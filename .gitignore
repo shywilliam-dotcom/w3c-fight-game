@@ -1,0 +1,5 @@
+.tmp-tool-results/
+dist/assets/
+dist/shots/
+tools/gates/results/run-identity/
+tools/gates/results/run-matrix/

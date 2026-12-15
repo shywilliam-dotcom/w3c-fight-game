@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Crusade Corridors Conquer - 澄海征伐</title>
+<style>@@CSS@@</style>
+</head>
+<body><div id="rotate-hint">↻ 请旋转手机<br>横屏游玩</div><div id="game-container">
+
+<div id="hud" style="display:none;">
+  <div style="color:#FF4081;font-weight:bold;font-size:16px;">3C</div>
+  <div>💰 <span id="gold-display">0</span></div>
+  <div>⏱ <b id="time-display">0:00</b></div>
+  <div>🛡 我方塔:<b id="my-towers">0</b> 敌方塔:<b id="enemy-towers">0</b></div>
+  <div>⚔ 单位:<b id="unit-count">0</b></div>
+  <div>👾 小兵Lv:<b id="minion-level">1</b></div>
+</div>
+
+<button id="audio-btn" type="button" aria-label="声音开关" aria-pressed="false" title="静音 (M)">🔊</button>
+
+<canvas id="gameCanvas" width="1200" height="780"></canvas>
+
+<div id="control-panel">
+  <button class="btn btn-speed" id="speed-btn">1x</button>
+  <button class="btn btn-restart" onclick="restartGame()">重开</button>
+  <button class="btn btn-restart" onclick="startSimulation(1)" style="background:#0f0;color:#000;">模拟1局</button>
+  <button class="btn btn-restart" onclick="showCodex()" style="background:#9b59b6;color:#fff;">📖图鉴</button>
+  <span id="info">点祭坛?选择英雄，点阵亡英雄复活，AUTO自动复活</span>
+</div>
+
+</div><!-- /game-container -->
+
+<div id="game-over" style="display:none;">
+  <h2 id="go-title">胜利！</h2>
+  <p id="go-desc"></p>
+  <button class="btn btn-restart" onclick="restartGame()">再来</button>
+</div>
+
+<script>
+@@JS@@</script>
+</body>
+</html>
+ 

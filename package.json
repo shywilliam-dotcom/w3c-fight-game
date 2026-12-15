@@ -1,0 +1,16 @@
+{
+ "name": "crusade-corridors-conquer-next",
+ "version": "14.73.0",
+ "private": true,
+ "type": "module",
+ "description": "澄海·征伐 v1.0-Beta / 引擎 v14.73a：模块化源码 + 零依赖构建 + 可复现验收闸",
+ "scripts": {
+  "build": "node tools/build.mjs",
+  "check": "node tools/check.mjs",
+  "preview": "node tools/serve.mjs",
+  "gate:identity": "node tools/gates/identity.mjs",
+  "gate:matrix": "node tools/gates/matrix.mjs",
+  "gate:smoke": "node tools/gates/identity.mjs --filter=r0_ --workers=2",
+  "test": "npm run build && npm run check && npm run gate:smoke"
+ }
+}

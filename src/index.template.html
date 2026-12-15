@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>澄海·征伐 Crusade Corridors Conquer — @@PRODUCT@@</title>
+<meta name="description" content="三路推塔 × 英雄制 × 自走棋羁绊。左右完全镜像对称的单文件 HTML5 引擎：44 条恒等闸 + 91 条非对称矩阵验收。">
+<style>
+  :root{
+    --bg:#080b10; --line:rgba(255,255,255,.08);
+    --gold:#e8c37a; --gold2:#b8873c; --tx:#dfe6ee; --tx2:#8c9aab; --card:rgba(255,255,255,.035);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 620px at 50% -8%, rgba(232,195,122,.10), transparent 60%),
+      linear-gradient(180deg,#080b10 0%, #0a0e14 40%, #070a0e 100%);
+    color:var(--tx); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(8,11,16,.72);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.5px}
+  .brand i{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+  .navlinks{display:flex;gap:26px;font-size:14px;color:var(--tx2)}
+  .navlinks a:hover{color:var(--gold)}
+  .navlinks .cta{color:var(--gold);font-weight:600}
+  @media(max-width:760px){ .navlinks{display:none} }
+  header{padding:78px 0 54px;text-align:center;position:relative;overflow:hidden}
+  .axis{position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(232,195,122,.45),transparent)}
+  .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(232,195,122,.45);color:var(--gold);
+    background:rgba(232,195,122,.08);border-radius:999px;padding:6px 16px;font-size:13px;letter-spacing:1px}
+  h1{font-size:clamp(38px,7vw,68px);margin:22px 0 8px;letter-spacing:.06em;font-weight:800;
+    background:linear-gradient(180deg,#fff 10%,#e8c37a 60%,#9b7332 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .en-title{font-size:13px;letter-spacing:.42em;color:var(--tx2);text-transform:uppercase}
+  .lede{max-width:660px;margin:26px auto 0;color:#b9c5d3;font-size:17px}
+  .lede b{color:var(--gold);font-weight:600}
+  .actions{display:flex;gap:14px;justify-content:center;margin-top:34px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 30px;border-radius:10px;font-weight:700;font-size:15px;letter-spacing:.06em;
+    border:1px solid rgba(255,255,255,.14);transition:.2s;cursor:pointer}
+  .btn.primary{background:linear-gradient(180deg,#f3d79a,#c99847);color:#1a1206;border-color:transparent}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(232,195,122,.28)}
+  .btn.ghost{color:var(--tx);background:rgba(255,255,255,.03)}
+  .btn.ghost:hover{border-color:rgba(232,195,122,.5);color:var(--gold)}
+  .shot{margin:52px auto 0;max-width:1000px;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 34px 90px rgba(0,0,0,.65);position:relative}
+  .shot img{display:block;width:100%;height:auto}
+  .shot .cap{padding:12px 18px;font-size:12.5px;color:#9fb0c0;background:#0b0f15;border-top:1px solid var(--line)}
+  section{padding:76px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 10px;letter-spacing:.04em}
+  .sub{color:var(--tx2);font-size:15px;margin:0 0 34px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:900px){ .grid3,.grid4{grid-template-columns:1fr 1fr} }
+  @media(max-width:600px){ .grid3,.grid4{grid-template-columns:1fr} }
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 20px}
+  .card h3{margin:0 0 8px;font-size:16.5px;color:#fff;letter-spacing:.03em}
+  .card p{margin:0;color:#a9b6c4;font-size:14px}
+  .card .tag{display:inline-block;font-size:11.5px;color:var(--gold);letter-spacing:.14em;margin-bottom:10px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  @media(max-width:760px){ .stats{grid-template-columns:1fr 1fr} }
+  .stat{background:#0a0e14;padding:26px 18px;text-align:center}
+  .stat b{display:block;font-size:clamp(26px,4vw,38px);font-weight:800;color:var(--gold);letter-spacing:.02em}
+  .stat span{display:block;font-size:12.5px;color:var(--tx2);margin-top:4px;letter-spacing:.08em}
+  details{margin-top:22px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+  details summary{padding:16px 20px;cursor:pointer;font-weight:600;color:#e6edf5;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary:before{content:"▸";color:var(--gold);margin-right:10px}
+  details[open] summary:before{content:"▾"}
+  details .body{padding:2px 22px 22px;color:#a9b6c4;font-size:14.5px}
+  ol.laws{margin:0;padding-left:20px}
+  ol.laws li{margin:9px 0}
+  ol.laws b{color:#e6edf5}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--tx2);font-weight:600;font-size:13px;letter-spacing:.06em}
+  td code{color:var(--gold);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+  .tl{position:relative;padding-left:26px}
+  .tl:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--gold),rgba(232,195,122,.08))}
+  .tl .item{position:relative;margin-bottom:20px}
+  .tl .item:before{content:"";position:absolute;left:-24px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(232,195,122,.6)}
+  .tl .v{font-family:ui-monospace,monospace;color:var(--gold);font-size:13.5px;letter-spacing:.04em}
+  .tl .d{color:var(--tx2);font-size:12px;margin-left:10px}
+  .tl p{margin:4px 0 0;color:#a9b6c4;font-size:14px}
+  footer{padding:54px 0 70px;border-top:1px solid var(--line);text-align:center;color:var(--tx2);font-size:13.5px}
+  footer .links{display:flex;gap:22px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+  footer a{color:#cfd9e4}
+  footer a:hover{color:var(--gold)}
+  .sm{font-size:12px;color:#6b7887}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><i></i>澄海·征伐</a>
+  <div class="navlinks">
+    <a href="#play">玩法</a>
+    <a href="#engine">对称引擎</a>
+    <a href="#history">版本</a>
+    <a href="PRD.md">PRD</a>
+    <a class="cta" href="play.html">立即开战 →</a>
+  </div>
+</div></nav>
+
+<header id="top"><div class="axis"></div><div class="wrap">
+  <div class="badge">◆ @@PRODUCT@@ · 引擎 @@ENGINE@@ · @@BUILD_DATE@@</div>
+  <h1>澄海·征伐</h1>
+  <div class="en-title">Crusade Corridors Conquer</div>
+  <p class="lede">三路推塔 × 英雄制 × 自走棋羁绊。单文件 HTML5，<b>左右完全镜像对称</b>的
+  确定性引擎——44 条恒等闸与 91 条非对称矩阵，把“两边一模一样”写成可复现的硬指标。</p>
+  <div class="actions">
+    <a class="btn primary" href="play.html">立即开战</a>
+    <a class="btn ghost" href="PRD.md">读 PRD 与白皮书</a>
+  </div>
+  <div class="shot">
+    <img src="shots/v14.72.png" alt="v14.72 实机截图：羁绊面板悬停显示法术行加成">
+    <div class="cap">v14.72 实机 · 左侧羁绊面板悬停「法术行」显示：法攻速 +6%，法师首击必暴 2×</div>
+  </div>
+</div></header>
+
+<section id="why"><div class="wrap">
+  <h2>三个不寻常的地方</h2>
+  <p class="sub">不是又一个“左右各摆一排兵”的对称 demo，而是把对称性当工程验收来做。</p>
+  <div class="grid3">
+    <div class="card">
+      <div class="tag">ENGINE</div>
+      <h3>零帧偏差引擎</h3>
+      <p>同一套阵容左右互换，六字段（胜负 / 时长 / 撞顶 / 塔差 / 双方基地血）必须<b>逐位相同</b>。44 条恒等闸是必要条件，不是宣传语。</p>
+    </div>
+    <div class="card">
+      <div class="tag">ECONOMY</div>
+      <h3>自走棋式羁绊经济</h3>
+      <p>4 族（近战 / 远程 / 法术 / 攻城）× 2/3 件套，逐档 +6%~+12%，总额 30% 硬截断。堆一族必败，多族 + 厚前排才有胜率。</p>
+    </div>
+    <div class="card">
+      <div class="tag">CONTROL</div>
+      <h3>补刀与打龙的微操</h3>
+      <p>斩杀刻度可预判、补刀/反补一次一键；AI 全程不索敌河道巨兽——打龙是留给玩家的策略点，打死则<b>双方同额</b>攻速 +30%。</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="play"><div class="wrap">
+  <h2>怎么玩</h2>
+  <p class="sub">三条路各推三塔到基地；经济、羁绊、微操三条线同时跑。</p>
+  <div class="grid4">
+    <div class="card"><div class="tag">01 经济</div><h3>5 金/秒起手</h3><p>击杀拿 10% 造价，破塔 120/160/200 分档，利息按回合结算，连胜连败各自记账（平局归零）。</p></div>
+    <div class="card"><div class="tag">02 阵容</div><h3>16 兵种四条线</h3><p>近战 / 远程 / 法术 / 攻城，每条线 3 个进阶；英雄用祭坛招募，等级与召唤费递增。</p></div>
+    <div class="card"><div class="tag">03 微操</div><h3>补刀刻度</h3><p>L1 可斩杀目标描刻度线；L2 补刀/反补一键出手，反补每波上限 2 次。</p></div>
+    <div class="card"><div class="tag">04 巨兽</div><h3>300s 河道巨兽</h3><p>900 血、零攻击、零收益的中立实体。谁打死都行，死后双方同获攻速 +30%（6 秒）。</p></div>
+  </div>
+  <details><summary>数值批五机制（v14.72，逐档接过 44 闸）</summary>
+    <div class="body">
+      <table>
+        <tr><th>机制</th><th>参数</th><th>接入点</th></tr>
+        <tr><td>脱战移速</td><td>脱战 3s 后 ×1.20</td><td>统一 <code>moveSpeed</code> 漏斗，读帧初受击时刻</td></tr>
+        <tr><td>疲劳</td><td>600s 起，每 30s，基础 80 点环境伤害</td><td>直接扣血，不吃护甲/克制；标定反推得 80（40 需 1230s，超 cap 杀不死僵持）</td></tr>
+        <tr><td>近战反伤</td><td>近战 3 件套 15% 真实伤害</td><td>受击入池 → 帧末按镜像键排序逐条触发（不再“每帧每源只反一次”）</td></tr>
+        <tr><td>法师首击</td><td>法术 3 件套首击 2×</td><td>只在“已进入伤害分支”处打标，读帧初标记，不会白耗在前摇</td></tr>
+        <tr><td>巨兽</td><td>300s 出生 · 900 血 · 落点 (3780,1080)</td><td><code>_pending</code> 手打 + 零收益 + 不改 AI 索敌</td></tr>
+      </table>
+    </div>
+  </details>
+</div></section>
+
+<section id="engine"><div class="wrap">
+  <h2>对称引擎</h2>
+  <p class="sub">“看起来对称”和“逐位相同”之间，隔着 13 类真实破缺。</p>
+  <div class="stats">
+    <div class="stat"><b>44/44</b><span>恒等闸精确双杀</span></div>
+    <div class="stat"><b>91</b><span>非对称矩阵 · 零平局</span></div>
+    <div class="stat"><b>0</b><span>镜像破缺 / 中期失败</span></div>
+    <div class="stat"><b>0.00</b><span>六字段偏差</span></div>
+  </div>
+
+  <div class="grid3" style="margin-top:26px">
+    <div class="card"><div class="tag">NECESSARY</div><h3>44 条恒等闸</h3><p>同阵容左右互换，六字段逐位比对；任意一条不绿，对称性即不成立。判据含 <code>--miridcheck</code> 一票否决：越界立刻中止并报出首个破缺帧。</p></div>
+    <div class="card"><div class="tag">DISCRIMINATION</div><h3>91 条非对称矩阵</h3><p>14 套阵容全交叉 <code>C(14,2)=91</code>，单方向跑满：零平局、均值 345s、45 条在 300s 内打完。证明“镜像”不是“双方都不动”。</p></div>
+    <div class="card"><div class="tag">FORENSICS</div><h3>破缺取证</h3><p>每类破缺都留了指纹、探针和修法：1 ULP 镜像距离、入选序当次序键、冲批丢整批、分数比较缺 ε、活值污染、收益先到先得……</p></div>
+  </div>
+
+  <details open><summary>13 类破缺（全部实锤过的真因）</summary>
+    <div class="body">
+      <table>
+        <tr><th>#</th><th>破缺</th><th>症状</th><th>修法</th></tr>
+        <tr><td>1</td><td>镜像距离 1 ULP</td><td><code>paladin#3 dhp 46.8</code></td><td>距离比较走镜像不变量 + ε</td></tr>
+        <tr><td>2</td><td>入选序当次序键</td><td>R1 / R4 首差</td><td>改内容哈希，零坐标</td></tr>
+        <tr><td>3</td><td>冲批深度不足</td><td>77.8s 整批延后</td><td>深度 2 → 8，排序键对齐主批</td></tr>
+        <tr><td>4</td><td>分数比较缺 ε</td><td>812.8s 取靶翻转</td><td>加 1e-9 ε</td></tr>
+        <tr><td>5</td><td>易伤读活值</td><td>纯血差 <code>-2.188</code></td><td>读帧初快照</td></tr>
+        <tr><td>6</td><td>威胁扫描读活数组</td><td>位置差 &lt;141s</td><td>读帧初名单 <code>roster0F</code>（5 处）</td></tr>
+        <tr><td>7</td><td>斩杀回血批内顺序</td><td>R1@764 <code>dhp -130.081</code></td><td>回血后置到帧末</td></tr>
+        <tr><td>8</td><td>击杀归属先到先得</td><td>R5@372.8 经济分叉</td><td>归属批末定</td></tr>
+        <tr><td>9</td><td>收益单边结算</td><td>塔破奖金 / 回城费</td><td>贡献均分 + 帧末入账</td></tr>
+        <tr><td>10</td><td>哈希键带坐标</td><td>R11@412 突袭劈叉</td><td>换零坐标种子键</td></tr>
+        <tr><td>11</td><td>状态覆盖写</td><td>眩晕仍可闪避</td><td>统一取 max + 帧初快照</td></tr>
+        <tr><td>12</td><td>出生帧可变名单</td><td>seed 76/77 翻车</td><td><code>_pending</code> + 统一目标入口</td></tr>
+        <tr><td>13</td><td>结构性成员数</td><td>巨兽进场 <code>990→961.5s</code></td><td><b>不修</b>：对称未破，属可接受的轨迹变化</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <details><summary>七条铁律（写代码前先背下来）</summary>
+    <div class="body">
+      <ol class="laws">
+        <li><b>帧初冻结，帧内只读 0F。</b>任何“帧内写、同帧再读”的属性都是破缺源。</li>
+        <li><b>键不许带坐标。</b>镜像不变身份只用 side / type / lane / 槽位。</li>
+        <li><b>结算批末定，不做先到先得。</b>击杀归属、塔破奖金、回城费、反补归属——四处踩过同一个坑。</li>
+        <li><b>比较器必须全序 + 镜像不变 tie-break</b>，且要带 ε，不能依赖精确相等。</li>
+        <li><b>出生帧双向保护</b>：新单位本帧不可选中，帧末统一解除。</li>
+        <li><b>遍历与伤害批方向逐帧交替，同帧应结尽结</b>，否则单侧会多算一次。</li>
+        <li><b>“不可选中”不是解法，是逃避。</b>宁可接受“可打但不被 AI 索敌”的结构性扰动。</li>
+      </ol>
+    </div>
+  </details>
+</div></section>
+
+<section id="history"><div class="wrap">
+  <h2>从 0.1s 的裂缝到 @@PRODUCT@@</h2>
+  <p class="sub">2026-11-30 起，两周内 30+ 个微版本，全部围绕同一件事：让两侧真的相等。</p>
+  <div class="tl">
+    <div class="item"><span class="v">v14.73a · next</span><span class="d">2026-12-16</span><p>工程底盘：play.html 拆成 38 个模块 + 零依赖构建，重建产物与 v14.72f 逐字节相同；补 assets/norm 18 张、WebAudio 合成音效与静音开关；44 恒等闸 / 91 矩阵进仓可复现，CI 每次构建自动跑冒烟闸。</p></div>
+    <div class="item"><span class="v">v14.65a → v14.65w</span><span class="d">2026-11-30 ~ 12-01</span><p>对称性一刀大清洗：结算顺序无关化、选靶全序比较器、位移全收进提交队列、整帧伤害收集窗口。</p></div>
+    <div class="item"><span class="v">v14.66 → v14.67f</span><span class="d">2026-12-01</span><p>状态队列 v1.x：护盾 / 眩晕 / 冰封覆盖写入改成取 max，随机流按阵营派生，读取侧归零。</p></div>
+    <div class="item"><span class="v">v14.67i · v14.67k</span><span class="d">2026-12-02 ~ 12-03</span><p>出生帧双向保护；镜像身份键去坐标（39.5 万对比较 0 差异）；恒等闸与 84 格矩阵预注册。</p></div>
+    <div class="item"><span class="v">v14.68r → v14.68x</span><span class="d">2026-12-04 ~ 12-05</span><p>1 ULP 镜像距离、入选序键、冲批深度、ε、活值污染全部收网；44/44 首次全绿。</p></div>
+    <div class="item"><span class="v">v14.69a → v14.69d</span><span class="d">2026-12-05</span><p>S1 经济层落地；收益归属三处收口，44/44 零 diff，S1 基线冻结。</p></div>
+    <div class="item"><span class="v">v14.69g → v14.69k</span><span class="d">2026-12-06</span><p>羁绊 2/3 件套实装（30% 硬截断）；91 条矩阵首跑；补刀辅助、帧动画、手感四刀、顶层血条。</p></div>
+    <div class="item"><span class="v">v14.70 · v14.71</span><span class="d">2026-12-06 ~ 12-07</span><p>S1 UI 三面板与底栏；44 闸全绿（29 双杀 / 15 僵持 / 0 破缺）。</p></div>
+    <div class="item"><span class="v">v14.72</span><span class="d">2026-12-08</span><p>五机制一档一闸：脱战移速、疲劳、反伤、法师首击、河道巨兽。四档合并主干后与骨架态逐位零漂移。</p></div>
+    <div class="item"><span class="v">v14.72b · @@PRODUCT@@</span><span class="d">2026-12-08</span><p>巨兽击杀奖励（双方同额 +30% / 6s）；合成用例 56/56 同额、到期归零；44/44 且与上一版逐条时长 0 差异。</p></div>
+    <div class="item"><span class="v">v14.72f</span><span class="d">2026-12-09</span><p>帧动画第四刀：召唤物上帧动画。石魔像与白骨兵四动作全量生成，帧动画覆盖 8 个单位。本轮改用纯绿幕抠像——品红键会把魔像胸口的紫晶和紫色眼光一并吃掉（实测帧内出现 28px 透明孔洞），换绿幕后紫晶完整保留。岩灰/骨白中性条带，敌方仍由渲染层 multiply 红染负责。2/2 过七门验收，判定层 r1/r8 六字段与冻结基线逐位相同。</p></div>
+    <div class="item"><span class="v">v14.72e</span><span class="d">2026-12-09</span><p>帧动画第三刀：全场数量最多的小兵上了帧动画。只做一套中性素材，敌我区分交给渲染层的 multiply 红染（只作用于单位本身，不碰血条与补刀白条），兵线里的小兵终于有了迈步、挥剑和前扑。6/6 过七门验收，判定层零 diff。</p></div>
+    <div class="item"><span class="v">v14.72d</span><span class="d">2026-12-09</span><p>兵种帧动画第二刀：刀盾手、弓手四动作全量落地，帧动画覆盖 5 个单位。同一单位跨动作被画成三个不同角色，改用「立绘 + 已定稿 idle 条带」双参考锁身份；刀盾手死亡格自带黄色感叹号特效，重生成清除。5/5 过七门验收，判定层零 diff。</p></div>
+    <div class="item"><span class="v">v14.72c</span><span class="d">2026-12-08</span><p>兵种帧动画第一刀：冰巫师五个动作重生成解禁；发现格斗家旧帧集是刀盾造型、与立绘不是同一角色，整单位换成拳师，走路"沉肩"消失。3/3 过七门验收，判定层零 diff。</p></div>
+  </div>
+  <p class="sm" style="margin-top:22px">完整台账见仓库内《对称收敛-直写清单》§32–§90 与 PRD 附录 A。</p>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="links">
+    <a href="play.html">立即开战</a>
+    <a href="PRD.md">PRD / 白皮书</a>
+    <a href="https://github.com/shywilliam-dotcom/W3C-fight">源码仓库</a>
+  </div>
+  <div class="sm">澄海·征伐 Crusade Corridors Conquer · @@PRODUCT@@ · 引擎 @@ENGINE@@ · 单文件 HTML5 · 建议横屏 / 桌面浏览器游玩</div>
+</div></footer>
+
+</body>
+</html>

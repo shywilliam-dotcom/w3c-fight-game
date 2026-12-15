@@ -1,0 +1,61 @@
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #3a3a5e; }
+  body {
+    color: #eee;
+    font-family: 'Microsoft YaHei', sans-serif;
+    width: 100vw; height: 100vh;
+  }
+  #game-container {
+    width: 100vw; height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  /* 统一横屏：不随设备方向旋转/交换，始终横屏布局，玩家横握游玩 */
+  #rotate-hint { display: none; position: fixed; top: 0; left: 0; z-index: 9999; }
+  #game-container { background: #0f0f23; }
+  #hud {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #2a3a5e; padding: 6px 12px;
+    border: 1px solid #0f3460; box-sizing: border-box; flex-shrink: 0;
+  }
+  #gold-display { color: #ffd700; font-weight: bold; font-size: 16px; }
+  canvas {
+    background: #0f0f23; border: none;
+    cursor: pointer; display: block;
+    width: 100%; height: 100%;
+  }
+  #control-panel { display: none; }
+    border: 1px solid #0f3460;
+    display: flex; gap: 6px; align-items: center; flex-wrap: wrap; box-sizing: border-box; flex-shrink: 0;
+  }
+  .btn {
+    padding: 14px 20px; border: none; border-radius: 8px; cursor: pointer;
+    font-size: 18px; font-weight: bold; transition: transform 0.1s;
+  }
+  .btn:hover { transform: scale(1.05); }
+  .btn-melee { background: #4CAF50; color: #fff; }
+  .btn-archer { background: #FF9800; color: #fff; }
+  .btn-mage { background: #9C27B0; color: #fff; }
+  .btn-cannon { background: #F44336; color: #fff; }
+  .btn-selected { outline: 3px solid #fff; }
+  .btn-speed { background: #607D8B; color: #fff; }
+  .btn-restart { background: #e94560; color: #fff; }
+  #info { margin-left: auto; font-size: 13px; color: #aaa; }
+  #game-over {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    background: rgba(0,0,0,0.95); border: 2px solid #e94560; border-radius: 12px;
+    padding: 40px; text-align: center; display: none; z-index: 200;
+  }
+  #game-over h2 { font-size: 36px; margin-bottom: 15px; }
+
+  /* v14.73a 音效开关（DOM 覆盖层，不参与画布布局） */
+  #audio-btn {
+    position: fixed; right: 12px; top: 10px; z-index: 120;
+    width: 38px; height: 38px; padding: 0;
+    border-radius: 10px; border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(0,0,0,0.45); color: #F0C75E;
+    font-size: 18px; line-height: 36px; text-align: center; cursor: pointer;
+    transition: transform .1s, background .2s;
+  }
+  #audio-btn:hover { transform: scale(1.06); background: rgba(0,0,0,0.65); }
+  #audio-btn:active { transform: scale(0.96); }
