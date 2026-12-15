@@ -6,7 +6,7 @@
 
 ## 这个分支是什么
 
-`next` 是工程可复现分支，`main` 的旧产物与旧历史完全未动。
+`next` 是工程可复现分支，`main` 的旧产物与旧历史完全未动。根目录的 `play.html` / `index.html` / `tower-defense-demo.html` 保留为 v14.72f 冻结快照；**新产物在 `dist/`**，由 `src/` 构建生成。
 
 基线判定：`w3c-fight-game/main` 的 `play.html` 与 `W3C-fight/sym-s1` 的 `index.html` **字节相同**（md5 `a030c8be089dd8a385d9d7a8abc03cca`，v14.72f，1,137,486 字节），引擎仓 `main` 停在 v14.64，已落后。因此最近实际在用的基线是 **v14.72f（sym-s1）+ Pages 产物（w3c-fight-game/main）**，不是引擎仓 main。
 
@@ -44,7 +44,7 @@ npm run gate:identity  # 44 条：A=B，六字段逐位比对 + MIRID 一票否�
 npm run gate:matrix    # 91 条：14 套阵容两两对打（4 并发约 30 分钟）
 ```
 
-结果写入 `tools/gates/results/identity.{json,md}` 与 `matrix.{json,md}`；冻结基线在 `tools/gates/baseline/`（v14.72f）。改动判定层后如轨迹确实该变，先跑出差异，再显式更新基线，不允许静默放行。
+最近一次：**44/44 PASS（与 v14.72f 基线 0 diff）**；**91 条零平局、均值 328.7s、43 条 ≤300s**。结果写入 `tools/gates/results/identity.{json,md}` 与 `matrix.{json,md}`；冻结基线在 `tools/gates/baseline/`（v14.72f，旧 §70 汇总已归档）。改动判定层后如轨迹确实该变，先跑出差异，再显式更新基线，不允许静默放行。
 
 ## 版本规则
 
