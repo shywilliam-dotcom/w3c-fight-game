@@ -44,6 +44,7 @@ for (const f of ['PRD.md', '对称收敛-直写清单.md', 'README.md']) {
   if (existsSync(join(ROOT, f))) cpSync(join(ROOT, f), join(outDir, f));
 }
 if (existsSync(join(ROOT, 'shots'))) cpSync(join(ROOT, 'shots'), join(outDir, 'shots'), { recursive: true });
+if (existsSync(join(ROOT, 'docs'))) cpSync(join(ROOT, 'docs'), join(outDir, 'docs'), { recursive: true });
 
 const sha = b => createHash('sha256').update(b).digest('hex').slice(0, 16);
 console.log(JSON.stringify({
