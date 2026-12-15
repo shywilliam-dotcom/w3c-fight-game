@@ -1,0 +1,16 @@
+[
+["rocket","rocket","crossbow","crossbow","ranger","ranger","musketeer","musketeer","siege","ice","fire","paladin"],
+["fighter","fighter","barbarian","barbarian","barbarian","paladin","paladin","fighter","barbarian","fighter","paladin","fighter"],
+["rocket","rocket","rocket","siege","siege","tesla","tesla","fire","fire","ice","paladin","paladin"],
+["musketeer","musketeer","musketeer","ranger","ranger","crossbow","crossbow","arcane","arcane","paladin","fighter","ice"],
+["paladin","paladin","paladin","fighter","fighter","fighter","barbarian","barbarian","barbarian","musketeer","ranger","ice"],
+["rocket","rocket","crossbow","crossbow","ranger","ranger","fire","fire","ice","ice","musketeer","arcane"],
+["ice","ice","ice","tesla","tesla","tesla","paladin","paladin","fire","rocket","rocket","crossbow"],
+["barbarian","barbarian","barbarian","fighter","fighter","ranger","ranger","musketeer","musketeer","arcane","siege","rocket"],
+["paladin","paladin","barbarian","fighter","musketeer","musketeer","ranger","crossbow","arcane","ice","fire","rocket"],
+["fire","fire","fire","arcane","arcane","arcane","tesla","tesla","rocket","ice","paladin","paladin"],
+["crossbow","crossbow","ice","ice","tesla","tesla","rocket","rocket","ranger","paladin","paladin","fire"],
+["barbarian","barbarian","fighter","fighter","rocket","rocket","siege","paladin","paladin","tesla","arcane","ice"],
+["rocket","rocket","crossbow","crossbow","ranger","ranger","musketeer","musketeer","fire","ice","tesla","siege"],
+["arcane","arcane","musketeer","musketeer","musketeer","crossbow","crossbow","ranger","paladin","fighter","fighter","ice"]
+]

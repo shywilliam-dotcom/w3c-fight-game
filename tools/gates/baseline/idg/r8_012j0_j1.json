@@ -1,0 +1,89 @@
+{
+ "html": "/home/user/Doubao/chats/38444220314495490/index.html",
+ "n": 1,
+ "cap": 1150,
+ "rows": [
+  {
+   "invalid": false,
+   "markBad": 0,
+   "seed": 1,
+   "winner": "draw",
+   "margin": 0,
+   "duration": 603.9,
+   "frames": 6039,
+   "capHit": false,
+   "byWipe": false,
+   "wipeT": null,
+   "towersDown": {
+    "my": 6,
+    "enemy": 6
+   },
+   "baseHp": {
+    "my": 0,
+    "enemy": 0
+   },
+   "alive": {
+    "my": 10,
+    "enemy": 10
+   },
+   "hp0": 26528,
+   "compA": [
+    "paladin",
+    "paladin",
+    "barbarian",
+    "fighter",
+    "musketeer",
+    "musketeer",
+    "ranger",
+    "crossbow",
+    "arcane",
+    "ice",
+    "fire",
+    "rocket"
+   ],
+   "compB": [
+    "paladin",
+    "paladin",
+    "barbarian",
+    "fighter",
+    "musketeer",
+    "musketeer",
+    "ranger",
+    "crossbow",
+    "arcane",
+    "ice",
+    "fire",
+    "rocket"
+   ],
+   "swap": false,
+   "compA0": [
+    "paladin",
+    "paladin",
+    "barbarian",
+    "fighter",
+    "musketeer",
+    "musketeer",
+    "ranger",
+    "crossbow",
+    "arcane",
+    "ice",
+    "fire",
+    "rocket"
+   ],
+   "compB0": [
+    "paladin",
+    "paladin",
+    "barbarian",
+    "fighter",
+    "musketeer",
+    "musketeer",
+    "ranger",
+    "crossbow",
+    "arcane",
+    "ice",
+    "fire",
+    "rocket"
+   ]
+  }
+ ]
+}

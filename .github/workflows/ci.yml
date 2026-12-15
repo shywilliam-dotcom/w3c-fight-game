@@ -1,0 +1,45 @@
+name: ci
+
+on:
+  push:
+    branches: [next]
+  pull_request:
+    branches: [next]
+  workflow_dispatch:
+
+jobs:
+  build-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build
+        run: node tools/build.mjs
+      - name: Self-check（版本 / 素材 / 外链 / 音效 / 构建可复现）
+        run: node tools/check.mjs
+      - name: Identity gate smoke（R0 × 3 场景）
+        run: node tools/gates/identity.mjs --workers=2 --filter=r0_
+
+  gates-full:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build
+        run: node tools/build.mjs
+      - name: 44 identity gates
+        run: node tools/gates/identity.mjs --workers=3
+      - name: 91 matrix
+        run: node tools/gates/matrix.mjs --workers=3
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-results
+          path: tools/gates/results/

@@ -1,0 +1,89 @@
+{
+ "html": "/home/user/Doubao/chats/38444220314495490/index.html",
+ "n": 1,
+ "cap": 1150,
+ "rows": [
+  {
+   "invalid": false,
+   "markBad": 0,
+   "seed": 1,
+   "winner": "draw",
+   "margin": 0,
+   "duration": 372.4,
+   "frames": 3724,
+   "capHit": false,
+   "byWipe": false,
+   "wipeT": null,
+   "towersDown": {
+    "my": 5,
+    "enemy": 5
+   },
+   "baseHp": {
+    "my": 0,
+    "enemy": 0
+   },
+   "alive": {
+    "my": 8,
+    "enemy": 8
+   },
+   "hp0": 22164,
+   "compA": [
+    "rocket",
+    "rocket",
+    "crossbow",
+    "crossbow",
+    "ranger",
+    "ranger",
+    "musketeer",
+    "musketeer",
+    "fire",
+    "ice",
+    "tesla",
+    "siege"
+   ],
+   "compB": [
+    "rocket",
+    "rocket",
+    "crossbow",
+    "crossbow",
+    "ranger",
+    "ranger",
+    "musketeer",
+    "musketeer",
+    "fire",
+    "ice",
+    "tesla",
+    "siege"
+   ],
+   "swap": false,
+   "compA0": [
+    "rocket",
+    "rocket",
+    "crossbow",
+    "crossbow",
+    "ranger",
+    "ranger",
+    "musketeer",
+    "musketeer",
+    "fire",
+    "ice",
+    "tesla",
+    "siege"
+   ],
+   "compB0": [
+    "rocket",
+    "rocket",
+    "crossbow",
+    "crossbow",
+    "ranger",
+    "ranger",
+    "musketeer",
+    "musketeer",
+    "fire",
+    "ice",
+    "tesla",
+    "siege"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "html": "/home/user/Doubao/chats/38444220314495490/index.html",
+ "n": 1,
+ "cap": 1150,
+ "rows": [
+  {
+   "invalid": false,
+   "markBad": 0,
+   "seed": 1,
+   "winner": "draw",
+   "margin": 0,
+   "duration": 582.7,
+   "frames": 5827,
+   "capHit": false,
+   "byWipe": false,
+   "wipeT": null,
+   "towersDown": {
+    "my": 4,
+    "enemy": 4
+   },
+   "baseHp": {
+    "my": 0,
+    "enemy": 0
+   },
+   "alive": {
+    "my": 8,
+    "enemy": 8
+   },
+   "hp0": 29834,
+   "compA": [
+    "barbarian",
+    "barbarian",
+    "barbarian",
+    "fighter",
+    "fighter",
+    "ranger",
+    "ranger",
+    "musketeer",
+    "musketeer",
+    "arcane",
+    "siege",
+    "rocket"
+   ],
+   "compB": [
+    "barbarian",
+    "barbarian",
+    "barbarian",
+    "fighter",
+    "fighter",
+    "ranger",
+    "ranger",
+    "musketeer",
+    "musketeer",
+    "arcane",
+    "siege",
+    "rocket"
+   ],
+   "swap": false,
+   "compA0": [
+    "barbarian",
+    "barbarian",
+    "barbarian",
+    "fighter",
+    "fighter",
+    "ranger",
+    "ranger",
+    "musketeer",
+    "musketeer",
+    "arcane",
+    "siege",
+    "rocket"
+   ],
+   "compB0": [
+    "barbarian",
+    "barbarian",
+    "barbarian",
+    "fighter",
+    "fighter",
+    "ranger",
+    "ranger",
+    "musketeer",
+    "musketeer",
+    "arcane",
+    "siege",
+    "rocket"
+   ]
+  }
+ ]
+}

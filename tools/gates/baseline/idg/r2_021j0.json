@@ -1,0 +1,89 @@
+{
+ "html": "/home/user/Doubao/chats/38444220314495490/index.html",
+ "n": 1,
+ "cap": 1150,
+ "rows": [
+  {
+   "invalid": false,
+   "markBad": 0,
+   "seed": 1,
+   "winner": "draw",
+   "margin": 0,
+   "duration": 181.2,
+   "frames": 1812,
+   "capHit": false,
+   "byWipe": false,
+   "wipeT": null,
+   "towersDown": {
+    "my": 5,
+    "enemy": 5
+   },
+   "baseHp": {
+    "my": 0,
+    "enemy": 0
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 9
+   },
+   "hp0": 29688,
+   "compA": [
+    "rocket",
+    "rocket",
+    "rocket",
+    "siege",
+    "siege",
+    "tesla",
+    "tesla",
+    "fire",
+    "fire",
+    "ice",
+    "paladin",
+    "paladin"
+   ],
+   "compB": [
+    "rocket",
+    "rocket",
+    "rocket",
+    "siege",
+    "siege",
+    "tesla",
+    "tesla",
+    "fire",
+    "fire",
+    "ice",
+    "paladin",
+    "paladin"
+   ],
+   "swap": false,
+   "compA0": [
+    "rocket",
+    "rocket",
+    "rocket",
+    "siege",
+    "siege",
+    "tesla",
+    "tesla",
+    "fire",
+    "fire",
+    "ice",
+    "paladin",
+    "paladin"
+   ],
+   "compB0": [
+    "rocket",
+    "rocket",
+    "rocket",
+    "siege",
+    "siege",
+    "tesla",
+    "tesla",
+    "fire",
+    "fire",
+    "ice",
+    "paladin",
+    "paladin"
+   ]
+  }
+ ]
+}
