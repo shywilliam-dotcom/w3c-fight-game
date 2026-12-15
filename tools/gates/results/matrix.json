@@ -1,0 +1,828 @@
+{
+ "game": "dist/play.html",
+ "draws": 0,
+ "avg": 328.70109890109893,
+ "under300": 43,
+ "diffs": 0,
+ "rows": [
+  {
+   "a": 0,
+   "b": 1,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 395,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 0,
+   "b": 2,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 306.1,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 0,
+   "b": 3,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 413.3,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 0,
+   "b": 4,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 295.8,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 0,
+   "b": 5,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 307,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 0,
+   "b": 6,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 255.1,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 0,
+   "b": 7,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 320.5,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 0,
+   "b": 8,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 142.9,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 0,
+   "b": 9,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 306.1,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 0,
+   "b": 10,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 142.9,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 0,
+   "b": 11,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 341.1,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 0,
+   "b": 12,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 124.6,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 0,
+   "b": 13,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 173.3,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 1,
+   "b": 2,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 324,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 1,
+   "b": 3,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 311.8,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 1,
+   "b": 4,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 995.4,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 1,
+   "b": 5,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 492.6,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 1,
+   "b": 6,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 488.6,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 1,
+   "b": 7,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 504.4,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 1,
+   "b": 8,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 600,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 1,
+   "b": 9,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 331,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 1,
+   "b": 10,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 112.3,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 1,
+   "b": 11,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 398.3,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 1,
+   "b": 12,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 426.1,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 1,
+   "b": 13,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 647.3,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 2,
+   "b": 3,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 247.1,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 2,
+   "b": 4,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 147.9,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 2,
+   "b": 5,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 143.4,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 2,
+   "b": 6,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 153.6,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 2,
+   "b": 7,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 259.5,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 2,
+   "b": 8,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 214.3,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 2,
+   "b": 9,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 234.7,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 2,
+   "b": 10,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 172.7,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 2,
+   "b": 11,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 173,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 2,
+   "b": 12,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 244.5,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 2,
+   "b": 13,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 249.3,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 3,
+   "b": 4,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 406.3,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 3,
+   "b": 5,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 246,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 3,
+   "b": 6,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 415.3,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 3,
+   "b": 7,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 243.6,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 3,
+   "b": 8,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 166.8,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 3,
+   "b": 9,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 305.9,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 3,
+   "b": 10,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 204.1,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 3,
+   "b": 11,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 266,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 3,
+   "b": 12,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 290.2,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 3,
+   "b": 13,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 794.4,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 4,
+   "b": 5,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 323.8,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 4,
+   "b": 6,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 350.2,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 4,
+   "b": 7,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 631.3,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 4,
+   "b": 8,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 544.6,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 4,
+   "b": 9,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 377.5,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 4,
+   "b": 10,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 266.4,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 4,
+   "b": 11,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 478.2,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 4,
+   "b": 12,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 197.2,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 4,
+   "b": 13,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 562,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 5,
+   "b": 6,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 383.7,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 5,
+   "b": 7,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 307.5,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 5,
+   "b": 8,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 167.2,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 5,
+   "b": 9,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 251,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 5,
+   "b": 10,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 279.7,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 5,
+   "b": 11,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 172.8,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 5,
+   "b": 12,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 234.7,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 5,
+   "b": 13,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 334.3,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 6,
+   "b": 7,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 543.4,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 6,
+   "b": 8,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 380.6,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 6,
+   "b": 9,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 230.7,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 6,
+   "b": 10,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 163.8,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 6,
+   "b": 11,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 244.9,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 6,
+   "b": 12,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 279.5,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 6,
+   "b": 13,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 424.6,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 7,
+   "b": 8,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 600,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 7,
+   "b": 9,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 424.4,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 7,
+   "b": 10,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 356.4,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 7,
+   "b": 11,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 195.7,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 7,
+   "b": 12,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 323.3,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 7,
+   "b": 13,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 176.9,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 8,
+   "b": 9,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 222,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 8,
+   "b": 10,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 40.9,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 8,
+   "b": 11,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 433.8,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 8,
+   "b": 12,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 600,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 8,
+   "b": 13,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 157,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 9,
+   "b": 10,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 363.7,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 9,
+   "b": 11,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 357.1,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 9,
+   "b": 12,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 410.6,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 9,
+   "b": 13,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 605.9,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 10,
+   "b": 11,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 257.5,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 10,
+   "b": 12,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 277.5,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 10,
+   "b": 13,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 428.6,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 11,
+   "b": 12,
+   "grade": "MAJOR",
+   "winner": "enemy",
+   "duration": 339.7,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 11,
+   "b": 13,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 173.5,
+   "diff": [],
+   "hasBase": true
+  },
+  {
+   "a": 12,
+   "b": 13,
+   "grade": "MAJOR",
+   "winner": "my",
+   "duration": 303.6,
+   "diff": [],
+   "hasBase": true
+  }
+ ]
+}

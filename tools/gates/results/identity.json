@@ -1,0 +1,2032 @@
+{
+ "game": "dist/play.html",
+ "counts": {
+  "PASS": 44
+ },
+ "rows": [
+  {
+   "name": "r0_012j0",
+   "k": 0,
+   "scene": "012j0",
+   "fd": [
+    "0,1,2",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 502.8,
+    "capHit": false,
+    "towersDown": {
+     "my": 9,
+     "enemy": 9
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 502.8,
+    "capHit": false,
+    "towersDown": {
+     "my": 9,
+     "enemy": 9
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r0_021j0",
+   "k": 0,
+   "scene": "021j0",
+   "fd": [
+    "0,2,1",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 750,
+    "capHit": false,
+    "towersDown": {
+     "my": 10,
+     "enemy": 10
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 750,
+    "capHit": false,
+    "towersDown": {
+     "my": 10,
+     "enemy": 10
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r0_021j50",
+   "k": 0,
+   "scene": "021j50",
+   "fd": [
+    "0,2,1",
+    50
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 347.9,
+    "capHit": false,
+    "towersDown": {
+     "my": 8,
+     "enemy": 8
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 8,
+     "enemy": 8
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 347.9,
+    "capHit": false,
+    "towersDown": {
+     "my": 8,
+     "enemy": 8
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 8,
+     "enemy": 8
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r1_012j0",
+   "k": 1,
+   "scene": "012j0",
+   "fd": [
+    "0,1,2",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 11,
+     "enemy": 11
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 11,
+     "enemy": 11
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r1_021j0",
+   "k": 1,
+   "scene": "021j0",
+   "fd": [
+    "0,2,1",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 11,
+     "enemy": 11
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 11,
+     "enemy": 11
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r1_021j50",
+   "k": 1,
+   "scene": "021j50",
+   "fd": [
+    "0,2,1",
+    50
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r2_012j0",
+   "k": 2,
+   "scene": "012j0",
+   "fd": [
+    "0,1,2",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 448.4,
+    "capHit": false,
+    "towersDown": {
+     "my": 9,
+     "enemy": 9
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 12,
+     "enemy": 12
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 448.4,
+    "capHit": false,
+    "towersDown": {
+     "my": 9,
+     "enemy": 9
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 12,
+     "enemy": 12
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r2_021j0",
+   "k": 2,
+   "scene": "021j0",
+   "fd": [
+    "0,2,1",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 181.2,
+    "capHit": false,
+    "towersDown": {
+     "my": 5,
+     "enemy": 5
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 181.2,
+    "capHit": false,
+    "towersDown": {
+     "my": 5,
+     "enemy": 5
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r2_021j50",
+   "k": 2,
+   "scene": "021j50",
+   "fd": [
+    "0,2,1",
+    50
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 287.1,
+    "capHit": false,
+    "towersDown": {
+     "my": 8,
+     "enemy": 8
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 287.1,
+    "capHit": false,
+    "towersDown": {
+     "my": 8,
+     "enemy": 8
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r3_012j0",
+   "k": 3,
+   "scene": "012j0",
+   "fd": [
+    "0,1,2",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 11,
+     "enemy": 11
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 11,
+     "enemy": 11
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r3_021j0",
+   "k": 3,
+   "scene": "021j0",
+   "fd": [
+    "0,2,1",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r3_021j50",
+   "k": 3,
+   "scene": "021j50",
+   "fd": [
+    "0,2,1",
+    50
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 11,
+     "enemy": 11
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 11,
+     "enemy": 11
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r4_012j0",
+   "k": 4,
+   "scene": "012j0",
+   "fd": [
+    "0,1,2",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r4_021j0",
+   "k": 4,
+   "scene": "021j0",
+   "fd": [
+    "0,2,1",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 11,
+     "enemy": 11
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 11,
+     "enemy": 11
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r4_021j50",
+   "k": 4,
+   "scene": "021j50",
+   "fd": [
+    "0,2,1",
+    50
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 12,
+     "enemy": 12
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 12,
+     "enemy": 12
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r5_012j0",
+   "k": 5,
+   "scene": "012j0",
+   "fd": [
+    "0,1,2",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 413.5,
+    "capHit": false,
+    "towersDown": {
+     "my": 9,
+     "enemy": 9
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 11,
+     "enemy": 11
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 413.5,
+    "capHit": false,
+    "towersDown": {
+     "my": 9,
+     "enemy": 9
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 11,
+     "enemy": 11
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r5_021j0",
+   "k": 5,
+   "scene": "021j0",
+   "fd": [
+    "0,2,1",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 582.5,
+    "capHit": false,
+    "towersDown": {
+     "my": 9,
+     "enemy": 9
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 7,
+     "enemy": 7
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 582.5,
+    "capHit": false,
+    "towersDown": {
+     "my": 9,
+     "enemy": 9
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 7,
+     "enemy": 7
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r5_021j50",
+   "k": 5,
+   "scene": "021j50",
+   "fd": [
+    "0,2,1",
+    50
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 600,
+    "capHit": false,
+    "towersDown": {
+     "my": 8,
+     "enemy": 8
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 600,
+    "capHit": false,
+    "towersDown": {
+     "my": 8,
+     "enemy": 8
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r6_012j0",
+   "k": 6,
+   "scene": "012j0",
+   "fd": [
+    "0,1,2",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 213.7,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 213.7,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r6_021j0",
+   "k": 6,
+   "scene": "021j0",
+   "fd": [
+    "0,2,1",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 564.5,
+    "capHit": false,
+    "towersDown": {
+     "my": 8,
+     "enemy": 8
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 8,
+     "enemy": 8
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 564.5,
+    "capHit": false,
+    "towersDown": {
+     "my": 8,
+     "enemy": 8
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 8,
+     "enemy": 8
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r6_021j50",
+   "k": 6,
+   "scene": "021j50",
+   "fd": [
+    "0,2,1",
+    50
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 352.4,
+    "capHit": false,
+    "towersDown": {
+     "my": 6,
+     "enemy": 6
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 8,
+     "enemy": 8
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 352.4,
+    "capHit": false,
+    "towersDown": {
+     "my": 6,
+     "enemy": 6
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 8,
+     "enemy": 8
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r7_012j0",
+   "k": 7,
+   "scene": "012j0",
+   "fd": [
+    "0,1,2",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 582.7,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 8,
+     "enemy": 8
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 582.7,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 8,
+     "enemy": 8
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r7_021j0",
+   "k": 7,
+   "scene": "021j0",
+   "fd": [
+    "0,2,1",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 591.8,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 12,
+     "enemy": 12
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 591.8,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 12,
+     "enemy": 12
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r7_021j50",
+   "k": 7,
+   "scene": "021j50",
+   "fd": [
+    "0,2,1",
+    50
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 750,
+    "capHit": false,
+    "towersDown": {
+     "my": 5,
+     "enemy": 5
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 750,
+    "capHit": false,
+    "towersDown": {
+     "my": 5,
+     "enemy": 5
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r8_012j0",
+   "k": 8,
+   "scene": "012j0",
+   "fd": [
+    "0,1,2",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 961.5,
+    "capHit": false,
+    "towersDown": {
+     "my": 8,
+     "enemy": 8
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 961.5,
+    "capHit": false,
+    "towersDown": {
+     "my": 8,
+     "enemy": 8
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r8_012j0_j1",
+   "k": 8,
+   "scene": "012j0_j1",
+   "fd": [
+    "0,1,2",
+    1
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 603.9,
+    "capHit": false,
+    "towersDown": {
+     "my": 6,
+     "enemy": 6
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 603.9,
+    "capHit": false,
+    "towersDown": {
+     "my": 6,
+     "enemy": 6
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r8_012j0_lm021",
+   "k": 8,
+   "scene": "012j0_lm021",
+   "fd": [
+    "0,2,1",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 596.3,
+    "capHit": false,
+    "towersDown": {
+     "my": 5,
+     "enemy": 5
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 11,
+     "enemy": 11
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 596.3,
+    "capHit": false,
+    "towersDown": {
+     "my": 5,
+     "enemy": 5
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 11,
+     "enemy": 11
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r8_021j0",
+   "k": 8,
+   "scene": "021j0",
+   "fd": [
+    "0,2,1",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 596.3,
+    "capHit": false,
+    "towersDown": {
+     "my": 5,
+     "enemy": 5
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 11,
+     "enemy": 11
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 596.3,
+    "capHit": false,
+    "towersDown": {
+     "my": 5,
+     "enemy": 5
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 11,
+     "enemy": 11
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r8_021j50",
+   "k": 8,
+   "scene": "021j50",
+   "fd": [
+    "0,2,1",
+    50
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 494.8,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 7,
+     "enemy": 7
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 494.8,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 7,
+     "enemy": 7
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r9_012j0",
+   "k": 9,
+   "scene": "012j0",
+   "fd": [
+    "0,1,2",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 750,
+    "capHit": false,
+    "towersDown": {
+     "my": 5,
+     "enemy": 5
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 8,
+     "enemy": 8
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 750,
+    "capHit": false,
+    "towersDown": {
+     "my": 5,
+     "enemy": 5
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 8,
+     "enemy": 8
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r9_021j0",
+   "k": 9,
+   "scene": "021j0",
+   "fd": [
+    "0,2,1",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 750,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 750,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r9_021j50",
+   "k": 9,
+   "scene": "021j50",
+   "fd": [
+    "0,2,1",
+    50
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 688.2,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 688.2,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r10_012j0",
+   "k": 10,
+   "scene": "012j0",
+   "fd": [
+    "0,1,2",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 259.4,
+    "capHit": false,
+    "towersDown": {
+     "my": 6,
+     "enemy": 6
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 8,
+     "enemy": 8
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 259.4,
+    "capHit": false,
+    "towersDown": {
+     "my": 6,
+     "enemy": 6
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 8,
+     "enemy": 8
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r10_021j0",
+   "k": 10,
+   "scene": "021j0",
+   "fd": [
+    "0,2,1",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 386.6,
+    "capHit": false,
+    "towersDown": {
+     "my": 5,
+     "enemy": 5
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 386.6,
+    "capHit": false,
+    "towersDown": {
+     "my": 5,
+     "enemy": 5
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r10_021j50",
+   "k": 10,
+   "scene": "021j50",
+   "fd": [
+    "0,2,1",
+    50
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 504.4,
+    "capHit": false,
+    "towersDown": {
+     "my": 7,
+     "enemy": 7
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 6,
+     "enemy": 6
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 504.4,
+    "capHit": false,
+    "towersDown": {
+     "my": 7,
+     "enemy": 7
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 6,
+     "enemy": 6
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r11_012j0",
+   "k": 11,
+   "scene": "012j0",
+   "fd": [
+    "0,1,2",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 220.1,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 220.1,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r11_021j0",
+   "k": 11,
+   "scene": "021j0",
+   "fd": [
+    "0,2,1",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 600,
+    "capHit": false,
+    "towersDown": {
+     "my": 8,
+     "enemy": 8
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 8,
+     "enemy": 8
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 600,
+    "capHit": false,
+    "towersDown": {
+     "my": 8,
+     "enemy": 8
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 8,
+     "enemy": 8
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r11_021j50",
+   "k": 11,
+   "scene": "021j50",
+   "fd": [
+    "0,2,1",
+    50
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 307.1,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 307.1,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 9,
+     "enemy": 9
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r12_012j0",
+   "k": 12,
+   "scene": "012j0",
+   "fd": [
+    "0,1,2",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 491.8,
+    "capHit": false,
+    "towersDown": {
+     "my": 9,
+     "enemy": 9
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 7,
+     "enemy": 7
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 491.8,
+    "capHit": false,
+    "towersDown": {
+     "my": 9,
+     "enemy": 9
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 7,
+     "enemy": 7
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r12_021j0",
+   "k": 12,
+   "scene": "021j0",
+   "fd": [
+    "0,2,1",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 358.1,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 7,
+     "enemy": 7
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 358.1,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 7,
+     "enemy": 7
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r12_021j50",
+   "k": 12,
+   "scene": "021j50",
+   "fd": [
+    "0,2,1",
+    50
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 372.4,
+    "capHit": false,
+    "towersDown": {
+     "my": 5,
+     "enemy": 5
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 8,
+     "enemy": 8
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 372.4,
+    "capHit": false,
+    "towersDown": {
+     "my": 5,
+     "enemy": 5
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 8,
+     "enemy": 8
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r13_012j0",
+   "k": 13,
+   "scene": "012j0",
+   "fd": [
+    "0,1,2",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r13_021j0",
+   "k": 13,
+   "scene": "021j0",
+   "fd": [
+    "0,2,1",
+    0
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "diffs": []
+  },
+  {
+   "name": "r13_021j50",
+   "k": 13,
+   "scene": "021j50",
+   "fd": [
+    "0,2,1",
+    50
+   ],
+   "midN": 0,
+   "grade": "PASS",
+   "row": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "base": {
+    "winner": "draw",
+    "duration": 1050,
+    "capHit": false,
+    "towersDown": {
+     "my": 4,
+     "enemy": 4
+    },
+    "baseHp": {
+     "my": 0,
+     "enemy": 0
+    },
+    "alive": {
+     "my": 10,
+     "enemy": 10
+    }
+   },
+   "diffs": []
+  }
+ ]
+}

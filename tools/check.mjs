@@ -71,7 +71,8 @@ try {
 const baseDir = join(ROOT, 'tools/gates/baseline/idg');
 const cases = existsSync(baseDir) ? readdirSync(baseDir).filter(f => /^r\d+_.*\.json$/.test(f)) : [];
 ok(cases.length === 44, '44 条恒等闸基线齐全', `${cases.length}`);
-ok(existsSync(join(ROOT, 'tools/gates/baseline/mx_summary.json')), '91 矩阵基线齐全');
+const mx = existsSync(join(ROOT, 'tools/gates/baseline/mx_summary.json')) ? JSON.parse(readFileSync(join(ROOT, 'tools/gates/baseline/mx_summary.json'), 'utf8')) : null;
+ok(mx && mx.pairs === 91 && Object.keys(mx.rows || {}).length === 91, '91 矩阵基线齐全', mx ? `${Object.keys(mx.rows || {}).length} 行` : '缺文件');
 
 console.log(notes.join('\n'));
 if (fails.length) {

@@ -1,337 +1,66 @@
 {
- "game": "index.html",
+ "game": "play.html (v14.72f)",
  "cap": 1150,
  "pairs": 91,
- "table": [
-  [
-   "—",
-   "W",
-   "L",
-   "W",
-   "L",
-   "L",
-   "W",
-   "W",
-   "W",
-   "W",
-   "L",
-   "L",
-   "W",
-   "W"
-  ],
-  [
-   "L",
-   "—",
-   "L",
-   "W",
-   "L",
-   "L",
-   "L",
-   "L",
-   "W",
-   "L",
-   "L",
-   "L",
-   "L",
-   "W"
-  ],
-  [
-   "W",
-   "W",
-   "—",
-   "W",
-   "W",
-   "W",
-   "L",
-   "W",
-   "W",
-   "W",
-   "W",
-   "L",
-   "L",
-   "W"
-  ],
-  [
-   "L",
-   "L",
-   "L",
-   "—",
-   "L",
-   "L",
-   "L",
-   "L",
-   "L",
-   "L",
-   "L",
-   "L",
-   "L",
-   "W"
-  ],
-  [
-   "W",
-   "W",
-   "L",
-   "W",
-   "—",
-   "L",
-   "L",
-   "W",
-   "L",
-   "W",
-   "L",
-   "L",
-   "L",
-   "W"
-  ],
-  [
-   "W",
-   "W",
-   "L",
-   "W",
-   "W",
-   "—",
-   "L",
-   "W",
-   "W",
-   "W",
-   "L",
-   "L",
-   "W",
-   "W"
-  ],
-  [
-   "L",
-   "W",
-   "W",
-   "W",
-   "W",
-   "W",
-   "—",
-   "W",
-   "W",
-   "W",
-   "W",
-   "L",
-   "L",
-   "W"
-  ],
-  [
-   "L",
-   "W",
-   "L",
-   "W",
-   "L",
-   "L",
-   "L",
-   "—",
-   "L",
-   "W",
-   "W",
-   "L",
-   "L",
-   "W"
-  ],
-  [
-   "L",
-   "L",
-   "L",
-   "W",
-   "W",
-   "L",
-   "L",
-   "W",
-   "—",
-   "W",
-   "W",
-   "W",
-   "L",
-   "W"
-  ],
-  [
-   "L",
-   "W",
-   "L",
-   "W",
-   "L",
-   "L",
-   "L",
-   "L",
-   "L",
-   "—",
-   "L",
-   "L",
-   "L",
-   "W"
-  ],
-  [
-   "W",
-   "W",
-   "L",
-   "W",
-   "W",
-   "W",
-   "L",
-   "L",
-   "L",
-   "W",
-   "—",
-   "W",
-   "L",
-   "W"
-  ],
-  [
-   "W",
-   "W",
-   "W",
-   "W",
-   "W",
-   "W",
-   "W",
-   "W",
-   "L",
-   "W",
-   "L",
-   "—",
-   "W",
-   "W"
-  ],
-  [
-   "L",
-   "W",
-   "W",
-   "W",
-   "W",
-   "L",
-   "W",
-   "W",
-   "W",
-   "W",
-   "W",
-   "L",
-   "—",
-   "W"
-  ],
-  [
-   "L",
-   "L",
-   "L",
-   "L",
-   "L",
-   "L",
-   "L",
-   "L",
-   "L",
-   "L",
-   "L",
-   "L",
-   "L",
-   "—"
-  ]
- ],
- "score": {
-  "0": {
-   "W": 8,
-   "L": 5,
-   "D": 0
-  },
-  "1": {
-   "W": 3,
-   "L": 10,
-   "D": 0
-  },
-  "2": {
-   "W": 10,
-   "L": 3,
-   "D": 0
-  },
-  "3": {
-   "W": 1,
-   "L": 12,
-   "D": 0
-  },
-  "4": {
-   "W": 6,
-   "L": 7,
-   "D": 0
-  },
-  "5": {
-   "W": 9,
-   "L": 4,
-   "D": 0
-  },
-  "6": {
-   "W": 10,
-   "L": 3,
-   "D": 0
-  },
-  "7": {
-   "W": 5,
-   "L": 8,
-   "D": 0
-  },
-  "8": {
-   "W": 7,
-   "L": 6,
-   "D": 0
-  },
-  "9": {
-   "W": 3,
-   "L": 10,
-   "D": 0
-  },
-  "10": {
-   "W": 8,
-   "L": 5,
-   "D": 0
-  },
-  "11": {
-   "W": 11,
-   "L": 2,
-   "D": 0
-  },
-  "12": {
-   "W": 10,
-   "L": 3,
-   "D": 0
-  },
-  "13": {
-   "W": 0,
-   "L": 13,
-   "D": 0
-  }
- },
+ "note": "v14.73a 重冻结：由根目录 v14.72f play.html 跑满 91 条；旧 §70 汇总已归档为 mx_summary_v1467_stale.json",
  "rows": {
   "0_1": {
-   "winner": "my",
-   "duration": 422.5,
+   "winner": "enemy",
+   "duration": 395,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
-    "my": 2132,
-    "enemy": 0
+    "my": 0,
+    "enemy": 598
    },
    "towersDown": {
+    "my": 10,
+    "enemy": 4
+   },
+   "alive": {
     "my": 9,
-    "enemy": 9
+    "enemy": 11
    }
   },
   "0_2": {
    "winner": "enemy",
-   "duration": 210.5,
+   "duration": 306.1,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
     "my": 0,
-    "enemy": 598
+    "enemy": 2600
    },
    "towersDown": {
+    "my": 9,
+    "enemy": 4
+   },
+   "alive": {
     "my": 10,
-    "enemy": 6
+    "enemy": 7
    }
   },
   "0_3": {
    "winner": "my",
-   "duration": 400,
+   "duration": 413.3,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 2600,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 3,
+    "enemy": 10
+   },
+   "alive": {
+    "my": 11,
+    "enemy": 10
+   }
+  },
+  "0_4": {
+   "winner": "my",
+   "duration": 295.8,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
@@ -340,12 +69,16 @@
    },
    "towersDown": {
     "my": 6,
-    "enemy": 10
+    "enemy": 4
+   },
+   "alive": {
+    "my": 10,
+    "enemy": 11
    }
   },
-  "0_4": {
+  "0_5": {
    "winner": "enemy",
-   "duration": 563.5,
+   "duration": 307,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
@@ -353,69 +86,53 @@
     "enemy": 598
    },
    "towersDown": {
-    "my": 10,
+    "my": 8,
+    "enemy": 6
+   },
+   "alive": {
+    "my": 9,
     "enemy": 8
    }
   },
-  "0_5": {
+  "0_6": {
    "winner": "enemy",
-   "duration": 241.5,
+   "duration": 255.1,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
     "my": 0,
-    "enemy": 1282
+    "enemy": 547
    },
    "towersDown": {
-    "my": 10,
+    "my": 9,
     "enemy": 5
-   }
-  },
-  "0_6": {
-   "winner": "my",
-   "duration": 254.4,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 2600,
-    "enemy": 0
    },
-   "towersDown": {
-    "my": 4,
-    "enemy": 7
+   "alive": {
+    "my": 8,
+    "enemy": 12
    }
   },
   "0_7": {
    "winner": "my",
-   "duration": 334.2,
+   "duration": 320.5,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
-    "my": 1333,
+    "my": 1231,
     "enemy": 0
    },
    "towersDown": {
-    "my": 6,
-    "enemy": 7
+    "my": 8,
+    "enemy": 10
+   },
+   "alive": {
+    "my": 8,
+    "enemy": 10
    }
   },
   "0_8": {
    "winner": "my",
-   "duration": 204.1,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 1966,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 3,
-    "enemy": 4
-   }
-  },
-  "0_9": {
-   "winner": "my",
-   "duration": 162.4,
+   "duration": 142.9,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
@@ -423,41 +140,35 @@
     "enemy": 0
    },
    "towersDown": {
-    "my": 3,
-    "enemy": 10
+    "my": 6,
+    "enemy": 9
+   },
+   "alive": {
+    "my": 12,
+    "enemy": 9
+   }
+  },
+  "0_9": {
+   "winner": "my",
+   "duration": 306.1,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 2600,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 5,
+    "enemy": 8
+   },
+   "alive": {
+    "my": 12,
+    "enemy": 8
    }
   },
   "0_10": {
-   "winner": "enemy",
-   "duration": 331.4,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 1231
-   },
-   "towersDown": {
-    "my": 8,
-    "enemy": 6
-   }
-  },
-  "0_11": {
-   "winner": "enemy",
-   "duration": 345.3,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 1231
-   },
-   "towersDown": {
-    "my": 10,
-    "enemy": 6
-   }
-  },
-  "0_12": {
    "winner": "my",
-   "duration": 204.1,
+   "duration": 142.9,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
@@ -467,132 +178,208 @@
    "towersDown": {
     "my": 3,
     "enemy": 4
-   }
-  },
-  "0_13": {
-   "winner": "my",
-   "duration": 234.7,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 2600,
-    "enemy": 0
    },
-   "towersDown": {
-    "my": 4,
-    "enemy": 5
+   "alive": {
+    "my": 12,
+    "enemy": 8
    }
   },
-  "1_2": {
+  "0_11": {
    "winner": "enemy",
-   "duration": 319.3,
+   "duration": 341.1,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
     "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 8,
-    "enemy": 5
-   }
-  },
-  "1_3": {
-   "winner": "my",
-   "duration": 572.5,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 2600,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 4,
-    "enemy": 10
-   }
-  },
-  "1_4": {
-   "winner": "enemy",
-   "duration": 794.6,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 10,
-    "enemy": 3
-   }
-  },
-  "1_5": {
-   "winner": "enemy",
-   "duration": 831,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 10,
-    "enemy": 9
-   }
-  },
-  "1_6": {
-   "winner": "enemy",
-   "duration": 348.3,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 7,
-    "enemy": 5
-   }
-  },
-  "1_7": {
-   "winner": "enemy",
-   "duration": 448.1,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
+    "enemy": 1916
    },
    "towersDown": {
     "my": 10,
     "enemy": 7
+   },
+   "alive": {
+    "my": 7,
+    "enemy": 9
    }
   },
-  "1_8": {
+  "0_12": {
    "winner": "my",
-   "duration": 340.4,
+   "duration": 124.6,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
-    "my": 66,
+    "my": 2600,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 4,
+    "enemy": 4
+   },
+   "alive": {
+    "my": 10,
+    "enemy": 11
+   }
+  },
+  "0_13": {
+   "winner": "my",
+   "duration": 173.3,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 2600,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 3,
+    "enemy": 6
+   },
+   "alive": {
+    "my": 12,
+    "enemy": 10
+   }
+  },
+  "1_2": {
+   "winner": "my",
+   "duration": 324,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 547,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 9,
+    "enemy": 10
+   },
+   "alive": {
+    "my": 12,
+    "enemy": 11
+   }
+  },
+  "1_3": {
+   "winner": "my",
+   "duration": 311.8,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 2600,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 5,
+    "enemy": 10
+   },
+   "alive": {
+    "my": 10,
+    "enemy": 6
+   }
+  },
+  "1_4": {
+   "winner": "enemy",
+   "duration": 995.4,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 362
+   },
+   "towersDown": {
+    "my": 10,
+    "enemy": 8
+   },
+   "alive": {
+    "my": 12,
+    "enemy": 8
+   }
+  },
+  "1_5": {
+   "winner": "my",
+   "duration": 492.6,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 598,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 9,
+    "enemy": 10
+   },
+   "alive": {
+    "my": 11,
+    "enemy": 10
+   }
+  },
+  "1_6": {
+   "winner": "my",
+   "duration": 488.6,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 1231,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 7,
+    "enemy": 10
+   },
+   "alive": {
+    "my": 8,
+    "enemy": 4
+   }
+  },
+  "1_7": {
+   "winner": "enemy",
+   "duration": 504.4,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 2600
+   },
+   "towersDown": {
+    "my": 10,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 12,
+    "enemy": 11
+   }
+  },
+  "1_8": {
+   "winner": "enemy",
+   "duration": 600,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 2520
+   },
+   "towersDown": {
+    "my": 9,
+    "enemy": 8
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 10
+   }
+  },
+  "1_9": {
+   "winner": "my",
+   "duration": 331,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 1916,
     "enemy": 0
    },
    "towersDown": {
     "my": 6,
     "enemy": 9
-   }
-  },
-  "1_9": {
-   "winner": "enemy",
-   "duration": 205.9,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
    },
-   "towersDown": {
-    "my": 5,
-    "enemy": 5
+   "alive": {
+    "my": 11,
+    "enemy": 4
    }
   },
   "1_10": {
@@ -605,699 +392,35 @@
     "enemy": 2600
    },
    "towersDown": {
-    "my": 4,
+    "my": 5,
     "enemy": 2
+   },
+   "alive": {
+    "my": 8,
+    "enemy": 12
    }
   },
   "1_11": {
    "winner": "enemy",
-   "duration": 282.8,
+   "duration": 398.3,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
     "my": 0,
-    "enemy": 2600
+    "enemy": 142
    },
    "towersDown": {
     "my": 10,
-    "enemy": 5
+    "enemy": 9
+   },
+   "alive": {
+    "my": 8,
+    "enemy": 9
    }
   },
   "1_12": {
-   "winner": "enemy",
-   "duration": 157.8,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 9,
-    "enemy": 6
-   }
-  },
-  "1_13": {
    "winner": "my",
-   "duration": 456.1,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 2600,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 5,
-    "enemy": 10
-   }
-  },
-  "2_3": {
-   "winner": "my",
-   "duration": 112.3,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 2600,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 3,
-    "enemy": 5
-   }
-  },
-  "2_4": {
-   "winner": "my",
-   "duration": 241.4,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 2600,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 6,
-    "enemy": 4
-   }
-  },
-  "2_5": {
-   "winner": "my",
-   "duration": 184.2,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 2600,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 3,
-    "enemy": 7
-   }
-  },
-  "2_6": {
-   "winner": "enemy",
-   "duration": 187.2,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 5,
-    "enemy": 3
-   }
-  },
-  "2_7": {
-   "winner": "my",
-   "duration": 197.6,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 2600,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 7,
-    "enemy": 9
-   }
-  },
-  "2_8": {
-   "winner": "my",
-   "duration": 239,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 2600,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 7,
-    "enemy": 5
-   }
-  },
-  "2_9": {
-   "winner": "my",
-   "duration": 316.3,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 1231,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 5,
-    "enemy": 10
-   }
-  },
-  "2_10": {
-   "winner": "my",
-   "duration": 314.5,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 1231,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 4,
-    "enemy": 9
-   }
-  },
-  "2_11": {
-   "winner": "enemy",
-   "duration": 194.4,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 547
-   },
-   "towersDown": {
-    "my": 6,
-    "enemy": 3
-   }
-  },
-  "2_12": {
-   "winner": "enemy",
-   "duration": 163.3,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 7,
-    "enemy": 7
-   }
-  },
-  "2_13": {
-   "winner": "my",
-   "duration": 216.8,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 2600,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 6,
-    "enemy": 5
-   }
-  },
-  "3_4": {
-   "winner": "enemy",
-   "duration": 767.9,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 10,
-    "enemy": 4
-   }
-  },
-  "3_5": {
-   "winner": "enemy",
-   "duration": 421,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 10,
-    "enemy": 6
-   }
-  },
-  "3_6": {
-   "winner": "enemy",
-   "duration": 365.5,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 7,
-    "enemy": 5
-   }
-  },
-  "3_7": {
-   "winner": "enemy",
-   "duration": 225,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 9,
-    "enemy": 7
-   }
-  },
-  "3_8": {
-   "winner": "enemy",
-   "duration": 207,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 8,
-    "enemy": 4
-   }
-  },
-  "3_9": {
-   "winner": "enemy",
-   "duration": 1019,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 10,
-    "enemy": 9
-   }
-  },
-  "3_10": {
-   "winner": "enemy",
-   "duration": 168.1,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 4,
-    "enemy": 5
-   }
-  },
-  "3_11": {
-   "winner": "enemy",
-   "duration": 166.2,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 10,
-    "enemy": 3
-   }
-  },
-  "3_12": {
-   "winner": "enemy",
-   "duration": 451.7,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 10,
-    "enemy": 4
-   }
-  },
-  "3_13": {
-   "winner": "my",
-   "duration": 1150,
-   "capHit": true,
-   "byWipe": false,
-   "baseHp": {
-    "my": 2600,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 5,
-    "enemy": 6
-   }
-  },
-  "4_5": {
-   "winner": "enemy",
-   "duration": 531,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 8,
-    "enemy": 6
-   }
-  },
-  "4_6": {
-   "winner": "enemy",
-   "duration": 234.4,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 4,
-    "enemy": 5
-   }
-  },
-  "4_7": {
-   "winner": "my",
-   "duration": 315.6,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 1916,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 5,
-    "enemy": 9
-   }
-  },
-  "4_8": {
-   "winner": "enemy",
-   "duration": 851.3,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 9,
-    "enemy": 9
-   }
-  },
-  "4_9": {
-   "winner": "my",
-   "duration": 445.5,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 1916,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 3,
-    "enemy": 10
-   }
-  },
-  "4_10": {
-   "winner": "enemy",
-   "duration": 257,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 4,
-    "enemy": 4
-   }
-  },
-  "4_11": {
-   "winner": "enemy",
-   "duration": 414.6,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 6,
-    "enemy": 4
-   }
-  },
-  "4_12": {
-   "winner": "enemy",
-   "duration": 394.1,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 2600
-   },
-   "towersDown": {
-    "my": 8,
-    "enemy": 8
-   }
-  },
-  "4_13": {
-   "winner": "my",
-   "duration": 464.5,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 2600,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 3,
-    "enemy": 10
-   }
-  },
-  "5_6": {
-   "winner": "enemy",
-   "duration": 328.3,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 699
-   },
-   "towersDown": {
-    "my": 8,
-    "enemy": 8
-   }
-  },
-  "5_7": {
-   "winner": "my",
-   "duration": 510.2,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 1231,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 8,
-    "enemy": 8
-   }
-  },
-  "5_8": {
-   "winner": "my",
-   "duration": 289.9,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 1966,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 7,
-    "enemy": 9
-   }
-  },
-  "5_9": {
-   "winner": "my",
-   "duration": 216.2,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 1231,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 4,
-    "enemy": 9
-   }
-  },
-  "5_10": {
-   "winner": "enemy",
-   "duration": 345,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 699
-   },
-   "towersDown": {
-    "my": 9,
-    "enemy": 6
-   }
-  },
-  "5_11": {
-   "winner": "enemy",
-   "duration": 193.9,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 1333
-   },
-   "towersDown": {
-    "my": 6,
-    "enemy": 5
-   }
-  },
-  "5_12": {
-   "winner": "my",
-   "duration": 356,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 1916,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 5,
-    "enemy": 10
-   }
-  },
-  "5_13": {
-   "winner": "my",
-   "duration": 248,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 2600,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 6,
-    "enemy": 8
-   }
-  },
-  "6_7": {
-   "winner": "my",
-   "duration": 152.2,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 1916,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 2,
-    "enemy": 4
-   }
-  },
-  "6_8": {
-   "winner": "my",
-   "duration": 341.4,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 2600,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 7,
-    "enemy": 9
-   }
-  },
-  "6_9": {
-   "winner": "my",
-   "duration": 299.3,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 1916,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 5,
-    "enemy": 7
-   }
-  },
-  "6_10": {
-   "winner": "my",
-   "duration": 142.9,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 2600,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 3,
-    "enemy": 3
-   }
-  },
-  "6_11": {
-   "winner": "enemy",
-   "duration": 252.5,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 1916
-   },
-   "towersDown": {
-    "my": 10,
-    "enemy": 4
-   }
-  },
-  "6_12": {
-   "winner": "enemy",
-   "duration": 427.8,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 1231
-   },
-   "towersDown": {
-    "my": 7,
-    "enemy": 7
-   }
-  },
-  "6_13": {
-   "winner": "my",
-   "duration": 347.6,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 2600,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 4,
-    "enemy": 6
-   }
-  },
-  "7_8": {
-   "winner": "enemy",
-   "duration": 572.4,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 1916
-   },
-   "towersDown": {
-    "my": 9,
-    "enemy": 8
-   }
-  },
-  "7_9": {
-   "winner": "my",
-   "duration": 404.6,
+   "duration": 426.1,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
@@ -1305,97 +428,107 @@
     "enemy": 0
    },
    "towersDown": {
-    "my": 5,
-    "enemy": 8
+    "my": 7,
+    "enemy": 10
+   },
+   "alive": {
+    "my": 12,
+    "enemy": 3
    }
   },
-  "7_10": {
+  "1_13": {
    "winner": "my",
-   "duration": 211.1,
+   "duration": 647.3,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
-    "my": 2600,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 6,
-    "enemy": 9
-   }
-  },
-  "7_11": {
-   "winner": "enemy",
-   "duration": 158.6,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 1916
-   },
-   "towersDown": {
-    "my": 9,
-    "enemy": 6
-   }
-  },
-  "7_12": {
-   "winner": "enemy",
-   "duration": 353.4,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 1916
-   },
-   "towersDown": {
-    "my": 10,
-    "enemy": 6
-   }
-  },
-  "7_13": {
-   "winner": "my",
-   "duration": 200.5,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 2600,
-    "enemy": 0
-   },
-   "towersDown": {
-    "my": 5,
-    "enemy": 8
-   }
-  },
-  "8_9": {
-   "winner": "my",
-   "duration": 711,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 547,
+    "my": 2432,
     "enemy": 0
    },
    "towersDown": {
     "my": 5,
     "enemy": 10
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 7
    }
   },
-  "8_10": {
+  "2_3": {
    "winner": "my",
-   "duration": 269.3,
+   "duration": 247.1,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
-    "my": 547,
+    "my": 2600,
     "enemy": 0
    },
    "towersDown": {
-    "my": 4,
+    "my": 5,
+    "enemy": 6
+   },
+   "alive": {
+    "my": 12,
     "enemy": 9
    }
   },
-  "8_11": {
+  "2_4": {
    "winner": "my",
-   "duration": 291.9,
+   "duration": 147.9,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 2600,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 3,
+    "enemy": 4
+   },
+   "alive": {
+    "my": 10,
+    "enemy": 8
+   }
+  },
+  "2_5": {
+   "winner": "my",
+   "duration": 143.4,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 1966,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 3,
+    "enemy": 4
+   },
+   "alive": {
+    "my": 10,
+    "enemy": 8
+   }
+  },
+  "2_6": {
+   "winner": "enemy",
+   "duration": 153.6,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 1916
+   },
+   "towersDown": {
+    "my": 5,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 11,
+    "enemy": 11
+   }
+  },
+  "2_7": {
+   "winner": "my",
+   "duration": 259.5,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
@@ -1403,27 +536,107 @@
     "enemy": 0
    },
    "towersDown": {
-    "my": 8,
-    "enemy": 4
+    "my": 7,
+    "enemy": 6
+   },
+   "alive": {
+    "my": 10,
+    "enemy": 10
    }
   },
-  "8_12": {
-   "winner": "enemy",
-   "duration": 276.5,
+  "2_8": {
+   "winner": "my",
+   "duration": 214.3,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
-    "my": 0,
-    "enemy": 1333
+    "my": 1333,
+    "enemy": 0
    },
    "towersDown": {
-    "my": 6,
-    "enemy": 4
+    "my": 4,
+    "enemy": 6
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 10
    }
   },
-  "8_13": {
+  "2_9": {
    "winner": "my",
-   "duration": 227.7,
+   "duration": 234.7,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 1231,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 4,
+    "enemy": 7
+   },
+   "alive": {
+    "my": 10,
+    "enemy": 9
+   }
+  },
+  "2_10": {
+   "winner": "my",
+   "duration": 172.7,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 1916,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 3,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 6,
+    "enemy": 11
+   }
+  },
+  "2_11": {
+   "winner": "my",
+   "duration": 173,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 66,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 3,
+    "enemy": 6
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 12
+   }
+  },
+  "2_12": {
+   "winner": "my",
+   "duration": 244.5,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 1916,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 4,
+    "enemy": 9
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 7
+   }
+  },
+  "2_13": {
+   "winner": "my",
+   "duration": 249.3,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
@@ -1432,26 +645,16 @@
    },
    "towersDown": {
     "my": 6,
-    "enemy": 8
-   }
-  },
-  "9_10": {
-   "winner": "enemy",
-   "duration": 345,
-   "capHit": false,
-   "byWipe": false,
-   "baseHp": {
-    "my": 0,
-    "enemy": 1916
+    "enemy": 6
    },
-   "towersDown": {
-    "my": 7,
-    "enemy": 5
+   "alive": {
+    "my": 11,
+    "enemy": 9
    }
   },
-  "9_11": {
+  "3_4": {
    "winner": "enemy",
-   "duration": 203,
+   "duration": 406.3,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
@@ -1461,39 +664,87 @@
    "towersDown": {
     "my": 10,
     "enemy": 3
+   },
+   "alive": {
+    "my": 8,
+    "enemy": 11
    }
   },
-  "9_12": {
+  "3_5": {
    "winner": "enemy",
-   "duration": 132.7,
+   "duration": 246,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
     "my": 0,
-    "enemy": 1916
+    "enemy": 2600
    },
    "towersDown": {
-    "my": 4,
-    "enemy": 3
+    "my": 7,
+    "enemy": 4
+   },
+   "alive": {
+    "my": 11,
+    "enemy": 12
    }
   },
-  "9_13": {
-   "winner": "my",
-   "duration": 763.6,
+  "3_6": {
+   "winner": "enemy",
+   "duration": 415.3,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
-    "my": 2600,
-    "enemy": 0
+    "my": 0,
+    "enemy": 2600
    },
    "towersDown": {
-    "my": 4,
-    "enemy": 9
+    "my": 10,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 12,
+    "enemy": 12
    }
   },
-  "10_11": {
+  "3_7": {
+   "winner": "enemy",
+   "duration": 243.6,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 2600
+   },
+   "towersDown": {
+    "my": 10,
+    "enemy": 3
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 11
+   }
+  },
+  "3_8": {
+   "winner": "enemy",
+   "duration": 166.8,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 2327
+   },
+   "towersDown": {
+    "my": 8,
+    "enemy": 7
+   },
+   "alive": {
+    "my": 10,
+    "enemy": 10
+   }
+  },
+  "3_9": {
    "winner": "my",
-   "duration": 169.5,
+   "duration": 305.9,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
@@ -1501,27 +752,233 @@
     "enemy": 0
    },
    "towersDown": {
-    "my": 5,
-    "enemy": 5
+    "my": 6,
+    "enemy": 9
+   },
+   "alive": {
+    "my": 8,
+    "enemy": 12
    }
   },
-  "10_12": {
+  "3_10": {
    "winner": "enemy",
-   "duration": 191.1,
+   "duration": 204.1,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
     "my": 0,
-    "enemy": 1231
+    "enemy": 2600
+   },
+   "towersDown": {
+    "my": 7,
+    "enemy": 4
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 8
+   }
+  },
+  "3_11": {
+   "winner": "enemy",
+   "duration": 266,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 2600
+   },
+   "towersDown": {
+    "my": 10,
+    "enemy": 3
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 12
+   }
+  },
+  "3_12": {
+   "winner": "enemy",
+   "duration": 290.2,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 2600
+   },
+   "towersDown": {
+    "my": 10,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 12
+   }
+  },
+  "3_13": {
+   "winner": "enemy",
+   "duration": 794.4,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 1841
+   },
+   "towersDown": {
+    "my": 10,
+    "enemy": 9
+   },
+   "alive": {
+    "my": 11,
+    "enemy": 10
+   }
+  },
+  "4_5": {
+   "winner": "enemy",
+   "duration": 323.8,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 2600
+   },
+   "towersDown": {
+    "my": 7,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 10,
+    "enemy": 11
+   }
+  },
+  "4_6": {
+   "winner": "my",
+   "duration": 350.2,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 547,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 5,
+    "enemy": 10
+   },
+   "alive": {
+    "my": 12,
+    "enemy": 9
+   }
+  },
+  "4_7": {
+   "winner": "my",
+   "duration": 631.3,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 1063,
+    "enemy": 0
    },
    "towersDown": {
     "my": 6,
-    "enemy": 5
+    "enemy": 10
+   },
+   "alive": {
+    "my": 10,
+    "enemy": 11
    }
   },
-  "10_13": {
+  "4_8": {
    "winner": "my",
-   "duration": 320,
+   "duration": 544.6,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 66,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 7,
+    "enemy": 10
+   },
+   "alive": {
+    "my": 11,
+    "enemy": 11
+   }
+  },
+  "4_9": {
+   "winner": "my",
+   "duration": 377.5,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 1916,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 3,
+    "enemy": 10
+   },
+   "alive": {
+    "my": 12,
+    "enemy": 4
+   }
+  },
+  "4_10": {
+   "winner": "enemy",
+   "duration": 266.4,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 2600
+   },
+   "towersDown": {
+    "my": 4,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 12,
+    "enemy": 9
+   }
+  },
+  "4_11": {
+   "winner": "enemy",
+   "duration": 478.2,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 2600
+   },
+   "towersDown": {
+    "my": 10,
+    "enemy": 9
+   },
+   "alive": {
+    "my": 11,
+    "enemy": 9
+   }
+  },
+  "4_12": {
+   "winner": "enemy",
+   "duration": 197.2,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 2600
+   },
+   "towersDown": {
+    "my": 5,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 10,
+    "enemy": 11
+   }
+  },
+  "4_13": {
+   "winner": "my",
+   "duration": 562,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
@@ -1530,12 +987,34 @@
    },
    "towersDown": {
     "my": 5,
-    "enemy": 8
+    "enemy": 10
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 9
    }
   },
-  "11_12": {
+  "5_6": {
+   "winner": "enemy",
+   "duration": 383.7,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 1966
+   },
+   "towersDown": {
+    "my": 9,
+    "enemy": 8
+   },
+   "alive": {
+    "my": 12,
+    "enemy": 11
+   }
+  },
+  "5_7": {
    "winner": "my",
-   "duration": 431,
+   "duration": 307.5,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
@@ -1544,12 +1023,106 @@
    },
    "towersDown": {
     "my": 7,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 11
+   }
+  },
+  "5_8": {
+   "winner": "my",
+   "duration": 167.2,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 1966,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 3,
+    "enemy": 9
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 7
+   }
+  },
+  "5_9": {
+   "winner": "my",
+   "duration": 251,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 2600,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 4,
+    "enemy": 10
+   },
+   "alive": {
+    "my": 11,
+    "enemy": 6
+   }
+  },
+  "5_10": {
+   "winner": "enemy",
+   "duration": 279.7,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 699
+   },
+   "towersDown": {
+    "my": 8,
+    "enemy": 6
+   },
+   "alive": {
+    "my": 10,
+    "enemy": 10
+   }
+  },
+  "5_11": {
+   "winner": "enemy",
+   "duration": 172.8,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 1966
+   },
+   "towersDown": {
+    "my": 6,
+    "enemy": 7
+   },
+   "alive": {
+    "my": 11,
+    "enemy": 7
+   }
+  },
+  "5_12": {
+   "winner": "enemy",
+   "duration": 234.7,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 699
+   },
+   "towersDown": {
+    "my": 7,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 12,
     "enemy": 8
    }
   },
-  "11_13": {
+  "5_13": {
    "winner": "my",
-   "duration": 373.8,
+   "duration": 334.3,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
@@ -1559,11 +1132,321 @@
    "towersDown": {
     "my": 3,
     "enemy": 10
+   },
+   "alive": {
+    "my": 11,
+    "enemy": 6
    }
   },
-  "12_13": {
+  "6_7": {
    "winner": "my",
-   "duration": 350.5,
+   "duration": 543.4,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 1231,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 7,
+    "enemy": 8
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 10
+   }
+  },
+  "6_8": {
+   "winner": "my",
+   "duration": 380.6,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 1333,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 7,
+    "enemy": 7
+   },
+   "alive": {
+    "my": 8,
+    "enemy": 10
+   }
+  },
+  "6_9": {
+   "winner": "my",
+   "duration": 230.7,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 1916,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 4,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 11,
+    "enemy": 2
+   }
+  },
+  "6_10": {
+   "winner": "my",
+   "duration": 163.8,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 1231,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 3,
+    "enemy": 4
+   },
+   "alive": {
+    "my": 11,
+    "enemy": 7
+   }
+  },
+  "6_11": {
+   "winner": "enemy",
+   "duration": 244.9,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 2600
+   },
+   "towersDown": {
+    "my": 9,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 7,
+    "enemy": 11
+   }
+  },
+  "6_12": {
+   "winner": "enemy",
+   "duration": 279.5,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 1231
+   },
+   "towersDown": {
+    "my": 6,
+    "enemy": 7
+   },
+   "alive": {
+    "my": 12,
+    "enemy": 9
+   }
+  },
+  "6_13": {
+   "winner": "my",
+   "duration": 424.6,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 2600,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 5,
+    "enemy": 7
+   },
+   "alive": {
+    "my": 8,
+    "enemy": 10
+   }
+  },
+  "7_8": {
+   "winner": "my",
+   "duration": 600,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 619,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 8,
+    "enemy": 10
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 10
+   }
+  },
+  "7_9": {
+   "winner": "my",
+   "duration": 424.4,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 2600,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 4,
+    "enemy": 10
+   },
+   "alive": {
+    "my": 10,
+    "enemy": 6
+   }
+  },
+  "7_10": {
+   "winner": "enemy",
+   "duration": 356.4,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 1282
+   },
+   "towersDown": {
+    "my": 9,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 11,
+    "enemy": 12
+   }
+  },
+  "7_11": {
+   "winner": "enemy",
+   "duration": 195.7,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 1916
+   },
+   "towersDown": {
+    "my": 8,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 6,
+    "enemy": 11
+   }
+  },
+  "7_12": {
+   "winner": "enemy",
+   "duration": 323.3,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 547
+   },
+   "towersDown": {
+    "my": 8,
+    "enemy": 7
+   },
+   "alive": {
+    "my": 5,
+    "enemy": 11
+   }
+  },
+  "7_13": {
+   "winner": "my",
+   "duration": 176.9,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 2600,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 4,
+    "enemy": 9
+   },
+   "alive": {
+    "my": 12,
+    "enemy": 8
+   }
+  },
+  "8_9": {
+   "winner": "my",
+   "duration": 222,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 1916,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 3,
+    "enemy": 9
+   },
+   "alive": {
+    "my": 11,
+    "enemy": 5
+   }
+  },
+  "8_10": {
+   "winner": "enemy",
+   "duration": 40.9,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 2600
+   },
+   "towersDown": {
+    "my": 1,
+    "enemy": 0
+   },
+   "alive": {
+    "my": 12,
+    "enemy": 12
+   }
+  },
+  "8_11": {
+   "winner": "enemy",
+   "duration": 433.8,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 1333
+   },
+   "towersDown": {
+    "my": 9,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 12
+   }
+  },
+  "8_12": {
+   "winner": "my",
+   "duration": 600,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 1151,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 9,
+    "enemy": 10
+   },
+   "alive": {
+    "my": 11,
+    "enemy": 5
+   }
+  },
+  "8_13": {
+   "winner": "my",
+   "duration": 157,
    "capHit": false,
    "byWipe": false,
    "baseHp": {
@@ -1572,7 +1455,191 @@
    },
    "towersDown": {
     "my": 6,
+    "enemy": 8
+   },
+   "alive": {
+    "my": 12,
     "enemy": 10
+   }
+  },
+  "9_10": {
+   "winner": "enemy",
+   "duration": 363.7,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 1916
+   },
+   "towersDown": {
+    "my": 10,
+    "enemy": 4
+   },
+   "alive": {
+    "my": 5,
+    "enemy": 12
+   }
+  },
+  "9_11": {
+   "winner": "enemy",
+   "duration": 357.1,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 2600
+   },
+   "towersDown": {
+    "my": 10,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 8,
+    "enemy": 11
+   }
+  },
+  "9_12": {
+   "winner": "enemy",
+   "duration": 410.6,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 547
+   },
+   "towersDown": {
+    "my": 10,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 4,
+    "enemy": 12
+   }
+  },
+  "9_13": {
+   "winner": "my",
+   "duration": 605.9,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 2520,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 4,
+    "enemy": 10
+   },
+   "alive": {
+    "my": 12,
+    "enemy": 11
+   }
+  },
+  "10_11": {
+   "winner": "enemy",
+   "duration": 257.5,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 1231
+   },
+   "towersDown": {
+    "my": 9,
+    "enemy": 6
+   },
+   "alive": {
+    "my": 4,
+    "enemy": 10
+   }
+  },
+  "10_12": {
+   "winner": "enemy",
+   "duration": 277.5,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 547
+   },
+   "towersDown": {
+    "my": 8,
+    "enemy": 5
+   },
+   "alive": {
+    "my": 10,
+    "enemy": 11
+   }
+  },
+  "10_13": {
+   "winner": "my",
+   "duration": 428.6,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 2600,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 4,
+    "enemy": 10
+   },
+   "alive": {
+    "my": 11,
+    "enemy": 8
+   }
+  },
+  "11_12": {
+   "winner": "enemy",
+   "duration": 339.7,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 0,
+    "enemy": 1231
+   },
+   "towersDown": {
+    "my": 9,
+    "enemy": 8
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 9
+   }
+  },
+  "11_13": {
+   "winner": "my",
+   "duration": 173.5,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 2600,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 3,
+    "enemy": 6
+   },
+   "alive": {
+    "my": 10,
+    "enemy": 4
+   }
+  },
+  "12_13": {
+   "winner": "my",
+   "duration": 303.6,
+   "capHit": false,
+   "byWipe": false,
+   "baseHp": {
+    "my": 2600,
+    "enemy": 0
+   },
+   "towersDown": {
+    "my": 5,
+    "enemy": 7
+   },
+   "alive": {
+    "my": 10,
+    "enemy": 12
    }
   }
  }

@@ -51,7 +51,7 @@ const rows = await pool(cases, workers, async (c) => {
   return { ...c, midN, grade: grade(r, midN), row: r ? fields(r) : null, base: fields(b), diffs };
 });
 
-const bad = rows.filter(r => r.grade !== 'PASS' && r.grade !== 'PASS-stall' || r.diffs.length);
+const bad = rows.filter(r => (r.grade !== 'PASS' && r.grade !== 'PASS-stall') || (r.diffs || []).length);
 const counts = rows.reduce((m, r) => (m[r.grade] = (m[r.grade] || 0) + 1, m), {});
 
 const md = [
