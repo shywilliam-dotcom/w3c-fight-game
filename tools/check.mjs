@@ -3,7 +3,7 @@
 import { readFileSync, existsSync, statSync, readdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { join, dirname } from 'node:path';
+import { join, dirname, relative } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
@@ -26,6 +26,25 @@ ok(index.includes(V.product) && index.includes(V.engine), '版本统一：展示
 ok(index.split('</html>').length - 1 === 1, '展示页只有一份 </html>（旧版重复尾巴已清）', `实际 ${index.split('</html>').length - 1} 份`);
 const readme = existsSync(join(ROOT, 'README.md')) ? readFileSync(join(ROOT, 'README.md'), 'utf8') : '';
 ok(readme.includes(V.engine) && readme.includes(V.product), '版本统一：README = version.json');
+
+// 1.5 文档单一源：docs/ 与 dist/docs/ 文件集合 + 字节一致
+const walk = (dir, base = dir, out = []) => {
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) walk(p, base, out);
+    else out.push(relative(base, p).split('\\').join('/'));
+  }
+  return out;
+};
+const docsDir = join(ROOT, 'docs'), distDocs = join(ROOT, 'dist/docs');
+const srcDocs = existsSync(docsDir) ? walk(docsDir).sort() : [];
+const outDocs = existsSync(distDocs) ? walk(distDocs).sort() : [];
+ok(srcDocs.length > 0, 'docs 源存在', docsDir);
+ok(JSON.stringify(srcDocs) === JSON.stringify(outDocs), 'docs ↔ dist/docs 文件集合一致',
+  `源 ${srcDocs.length} / 产物 ${outDocs.length}；缺 ${srcDocs.filter(f => !outDocs.includes(f)).join(',') || '无'}；多 ${outDocs.filter(f => !srcDocs.includes(f)).join(',') || '无'}`);
+for (const f of srcDocs.filter(f => outDocs.includes(f))) {
+  ok(sha(join(docsDir, f)) === sha(join(distDocs, f)), `docs 同步：${f}`);
+}
 
 // 2. 资源完整性（norm 18 张 + anim 8 单位）
 const typeBlock = readFileSync(join(ROOT, 'src/js/sections/09-state.js'), 'utf8').match(/const typeToSprite = \{([\s\S]*?)\};/);

@@ -1,0 +1,110 @@
+{
+ "ice": {
+  "fam": "A",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/ice.png"
+ },
+ "arcane": {
+  "fam": "A",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/arcane.png"
+ },
+ "darkfire": {
+  "fam": "A",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/darkfire.png"
+ },
+ "mage": {
+  "fam": "A",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/mage.png"
+ },
+ "paladin": {
+  "fam": "A",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/paladin.png"
+ },
+ "barbarian": {
+  "fam": "A",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/barbarian.png"
+ },
+ "fighter": {
+  "fam": "A",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/fighter.png"
+ },
+ "melee": {
+  "fam": "B",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/melee.png"
+ },
+ "archer": {
+  "fam": "B",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/archer.png"
+ },
+ "musketeer": {
+  "fam": "B",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/musketeer.png"
+ },
+ "ranger": {
+  "fam": "B",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/ranger.png"
+ },
+ "crossbow": {
+  "fam": "B",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/crossbow.png"
+ },
+ "cannon": {
+  "fam": "B",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/cannon.png"
+ },
+ "siege": {
+  "fam": "B",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/siege.png"
+ },
+ "rocket": {
+  "fam": "B",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/rocket.png"
+ },
+ "tesla": {
+  "fam": "B",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/tesla.png"
+ },
+ "skeleton": {
+  "fam": "B",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/skeleton.png"
+ },
+ "golem": {
+  "fam": "B",
+  "canvas": "112x112",
+  "target_h": 96,
+  "out": "assets/norm/golem.png"
+ }
+}

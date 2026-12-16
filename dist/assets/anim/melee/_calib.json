@@ -1,0 +1,33 @@
+{
+ "idleBodyLen": [
+  567,
+  568,
+  567,
+  568
+ ],
+ "idleRawPalDelta": 0.9,
+ "scaleCorr": 1.0,
+ "walkBodyLen": [
+  597,
+  607,
+  602,
+  600,
+  599,
+  602
+ ],
+ "walkRawPalDelta": 1.4,
+ "attackBodyLen": [
+  540,
+  520,
+  600,
+  535
+ ],
+ "attackRawPalDelta": 3.6,
+ "deathBodyLen": [
+  465,
+  576,
+  568,
+  770
+ ],
+ "deathRawPalDelta": 2.7
+}
