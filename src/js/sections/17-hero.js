@@ -98,7 +98,7 @@ function spawnHero(altar, slotIdx) {
   u._ref = (game._uRef = (game._uRef || 0) + 1);
   u._slotInfo = (game.altars.indexOf(altar)) + ':' + slotIdx + ':' + slot.unitType;
   u._slotKey = slotIdx; // 镜像一致：两侧第 k 个祭坛槽位同号
-  console.error('USLOT_CREATE', +game.time.toFixed(1), u.side + '#' + slot.unitType, 'ref=' + u._ref,
+  if (DEBUG || game._slotTrace) console.error('USLOT_CREATE', +game.time.toFixed(1), u.side + '#' + slot.unitType, 'ref=' + u._ref,
     'slotInfo=' + u._slotInfo, 'lv=' + lv, 'x=' + Math.round(u.x));
   if(DEBUG) dlog('spawn', 'hero ' + u.name + ' type=' + u.type + ' side=' + u.side + ' lv=' + lv + ' heroId=' + heroId);
   pushCombatLog(`⚔ ${u.name}（${def.name} Lv.${lv}）登场！`, u.side);
