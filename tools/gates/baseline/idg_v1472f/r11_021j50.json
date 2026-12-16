@@ -1,0 +1,89 @@
+{
+ "html": "/home/user/Doubao/chats/38444220314495490/index.html",
+ "n": 1,
+ "cap": 1150,
+ "rows": [
+  {
+   "invalid": false,
+   "markBad": 0,
+   "seed": 1,
+   "winner": "draw",
+   "margin": 0,
+   "duration": 307.1,
+   "frames": 3071,
+   "capHit": false,
+   "byWipe": false,
+   "wipeT": null,
+   "towersDown": {
+    "my": 4,
+    "enemy": 4
+   },
+   "baseHp": {
+    "my": 0,
+    "enemy": 0
+   },
+   "alive": {
+    "my": 9,
+    "enemy": 9
+   },
+   "hp0": 33840,
+   "compA": [
+    "barbarian",
+    "barbarian",
+    "fighter",
+    "fighter",
+    "rocket",
+    "rocket",
+    "siege",
+    "paladin",
+    "paladin",
+    "tesla",
+    "arcane",
+    "ice"
+   ],
+   "compB": [
+    "barbarian",
+    "barbarian",
+    "fighter",
+    "fighter",
+    "rocket",
+    "rocket",
+    "siege",
+    "paladin",
+    "paladin",
+    "tesla",
+    "arcane",
+    "ice"
+   ],
+   "swap": false,
+   "compA0": [
+    "barbarian",
+    "barbarian",
+    "fighter",
+    "fighter",
+    "rocket",
+    "rocket",
+    "siege",
+    "paladin",
+    "paladin",
+    "tesla",
+    "arcane",
+    "ice"
+   ],
+   "compB0": [
+    "barbarian",
+    "barbarian",
+    "fighter",
+    "fighter",
+    "rocket",
+    "rocket",
+    "siege",
+    "paladin",
+    "paladin",
+    "tesla",
+    "arcane",
+    "ice"
+   ]
+  }
+ ]
+}

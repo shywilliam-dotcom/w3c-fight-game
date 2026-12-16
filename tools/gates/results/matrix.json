@@ -1,7 +1,7 @@
 {
  "game": "dist/play.html",
  "draws": 0,
- "avg": 328.70109890109893,
+ "avg": 329.5285714285714,
  "under300": 43,
  "diffs": 0,
  "rows": [
@@ -10,7 +10,7 @@
    "b": 1,
    "grade": "MAJOR",
    "winner": "enemy",
-   "duration": 395,
+   "duration": 331,
    "diff": [],
    "hasBase": true
   },
@@ -19,7 +19,7 @@
    "b": 2,
    "grade": "MAJOR",
    "winner": "enemy",
-   "duration": 306.1,
+   "duration": 262.6,
    "diff": [],
    "hasBase": true
   },
@@ -28,7 +28,7 @@
    "b": 3,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 413.3,
+   "duration": 366.4,
    "diff": [],
    "hasBase": true
   },
@@ -54,8 +54,8 @@
    "a": 0,
    "b": 6,
    "grade": "MAJOR",
-   "winner": "enemy",
-   "duration": 255.1,
+   "winner": "my",
+   "duration": 401.8,
    "diff": [],
    "hasBase": true
   },
@@ -64,7 +64,7 @@
    "b": 7,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 320.5,
+   "duration": 309.3,
    "diff": [],
    "hasBase": true
   },
@@ -81,8 +81,8 @@
    "a": 0,
    "b": 9,
    "grade": "MAJOR",
-   "winner": "my",
-   "duration": 306.1,
+   "winner": "enemy",
+   "duration": 366.3,
    "diff": [],
    "hasBase": true
   },
@@ -90,8 +90,8 @@
    "a": 0,
    "b": 10,
    "grade": "MAJOR",
-   "winner": "my",
-   "duration": 142.9,
+   "winner": "enemy",
+   "duration": 160.5,
    "diff": [],
    "hasBase": true
   },
@@ -99,8 +99,8 @@
    "a": 0,
    "b": 11,
    "grade": "MAJOR",
-   "winner": "enemy",
-   "duration": 341.1,
+   "winner": "my",
+   "duration": 176.1,
    "diff": [],
    "hasBase": true
   },
@@ -126,8 +126,8 @@
    "a": 1,
    "b": 2,
    "grade": "MAJOR",
-   "winner": "my",
-   "duration": 324,
+   "winner": "enemy",
+   "duration": 288.5,
    "diff": [],
    "hasBase": true
   },
@@ -136,7 +136,7 @@
    "b": 3,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 311.8,
+   "duration": 305.9,
    "diff": [],
    "hasBase": true
   },
@@ -144,8 +144,8 @@
    "a": 1,
    "b": 4,
    "grade": "MAJOR",
-   "winner": "enemy",
-   "duration": 995.4,
+   "winner": "my",
+   "duration": 524.6,
    "diff": [],
    "hasBase": true
   },
@@ -153,8 +153,8 @@
    "a": 1,
    "b": 5,
    "grade": "MAJOR",
-   "winner": "my",
-   "duration": 492.6,
+   "winner": "enemy",
+   "duration": 395.9,
    "diff": [],
    "hasBase": true
   },
@@ -180,8 +180,8 @@
    "a": 1,
    "b": 8,
    "grade": "MAJOR",
-   "winner": "enemy",
-   "duration": 600,
+   "winner": "my",
+   "duration": 459.2,
    "diff": [],
    "hasBase": true
   },
@@ -207,8 +207,8 @@
    "a": 1,
    "b": 11,
    "grade": "MAJOR",
-   "winner": "enemy",
-   "duration": 398.3,
+   "winner": "my",
+   "duration": 434.7,
    "diff": [],
    "hasBase": true
   },
@@ -216,8 +216,8 @@
    "a": 1,
    "b": 12,
    "grade": "MAJOR",
-   "winner": "my",
-   "duration": 426.1,
+   "winner": "enemy",
+   "duration": 349.2,
    "diff": [],
    "hasBase": true
   },
@@ -226,7 +226,7 @@
    "b": 13,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 647.3,
+   "duration": 584.5,
    "diff": [],
    "hasBase": true
   },
@@ -244,7 +244,7 @@
    "b": 4,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 147.9,
+   "duration": 112.3,
    "diff": [],
    "hasBase": true
   },
@@ -253,7 +253,7 @@
    "b": 5,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 143.4,
+   "duration": 301.6,
    "diff": [],
    "hasBase": true
   },
@@ -271,16 +271,16 @@
    "b": 7,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 259.5,
+   "duration": 213.7,
    "diff": [],
    "hasBase": true
   },
   {
    "a": 2,
    "b": 8,
-   "grade": "MAJOR",
+   "grade": "MINOR",
    "winner": "my",
-   "duration": 214.3,
+   "duration": 435.4,
    "diff": [],
    "hasBase": true
   },
@@ -288,8 +288,8 @@
    "a": 2,
    "b": 9,
    "grade": "MAJOR",
-   "winner": "my",
-   "duration": 234.7,
+   "winner": "enemy",
+   "duration": 264.2,
    "diff": [],
    "hasBase": true
   },
@@ -298,16 +298,16 @@
    "b": 10,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 172.7,
+   "duration": 176.7,
    "diff": [],
    "hasBase": true
   },
   {
    "a": 2,
    "b": 11,
-   "grade": "MAJOR",
+   "grade": "MINOR",
    "winner": "my",
-   "duration": 173,
+   "duration": 219.5,
    "diff": [],
    "hasBase": true
   },
@@ -316,7 +316,7 @@
    "b": 12,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 244.5,
+   "duration": 289.9,
    "diff": [],
    "hasBase": true
   },
@@ -352,7 +352,7 @@
    "b": 6,
    "grade": "MAJOR",
    "winner": "enemy",
-   "duration": 415.3,
+   "duration": 307.4,
    "diff": [],
    "hasBase": true
   },
@@ -361,7 +361,7 @@
    "b": 7,
    "grade": "MAJOR",
    "winner": "enemy",
-   "duration": 243.6,
+   "duration": 617.4,
    "diff": [],
    "hasBase": true
   },
@@ -379,7 +379,7 @@
    "b": 9,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 305.9,
+   "duration": 734.8,
    "diff": [],
    "hasBase": true
   },
@@ -388,7 +388,7 @@
    "b": 10,
    "grade": "MAJOR",
    "winner": "enemy",
-   "duration": 204.1,
+   "duration": 559.3,
    "diff": [],
    "hasBase": true
   },
@@ -397,7 +397,7 @@
    "b": 11,
    "grade": "MAJOR",
    "winner": "enemy",
-   "duration": 266,
+   "duration": 351.2,
    "diff": [],
    "hasBase": true
   },
@@ -413,9 +413,9 @@
   {
    "a": 3,
    "b": 13,
-   "grade": "MAJOR",
+   "grade": "MINOR",
    "winner": "enemy",
-   "duration": 794.4,
+   "duration": 1034.3,
    "diff": [],
    "hasBase": true
   },
@@ -423,8 +423,8 @@
    "a": 4,
    "b": 5,
    "grade": "MAJOR",
-   "winner": "enemy",
-   "duration": 323.8,
+   "winner": "my",
+   "duration": 494.9,
    "diff": [],
    "hasBase": true
   },
@@ -432,8 +432,8 @@
    "a": 4,
    "b": 6,
    "grade": "MAJOR",
-   "winner": "my",
-   "duration": 350.2,
+   "winner": "enemy",
+   "duration": 276,
    "diff": [],
    "hasBase": true
   },
@@ -442,7 +442,7 @@
    "b": 7,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 631.3,
+   "duration": 518.2,
    "diff": [],
    "hasBase": true
   },
@@ -460,7 +460,7 @@
    "b": 9,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 377.5,
+   "duration": 377.3,
    "diff": [],
    "hasBase": true
   },
@@ -478,7 +478,7 @@
    "b": 11,
    "grade": "MAJOR",
    "winner": "enemy",
-   "duration": 478.2,
+   "duration": 341.9,
    "diff": [],
    "hasBase": true
   },
@@ -496,7 +496,7 @@
    "b": 13,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 562,
+   "duration": 631.6,
    "diff": [],
    "hasBase": true
   },
@@ -532,7 +532,7 @@
    "b": 9,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 251,
+   "duration": 197.8,
    "diff": [],
    "hasBase": true
   },
@@ -540,8 +540,8 @@
    "a": 5,
    "b": 10,
    "grade": "MAJOR",
-   "winner": "enemy",
-   "duration": 279.7,
+   "winner": "my",
+   "duration": 225.9,
    "diff": [],
    "hasBase": true
   },
@@ -549,8 +549,8 @@
    "a": 5,
    "b": 11,
    "grade": "MAJOR",
-   "winner": "enemy",
-   "duration": 172.8,
+   "winner": "my",
+   "duration": 272,
    "diff": [],
    "hasBase": true
   },
@@ -559,7 +559,7 @@
    "b": 12,
    "grade": "MAJOR",
    "winner": "enemy",
-   "duration": 234.7,
+   "duration": 235.2,
    "diff": [],
    "hasBase": true
   },
@@ -568,7 +568,7 @@
    "b": 13,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 334.3,
+   "duration": 322.8,
    "diff": [],
    "hasBase": true
   },
@@ -577,7 +577,7 @@
    "b": 7,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 543.4,
+   "duration": 320.1,
    "diff": [],
    "hasBase": true
   },
@@ -585,8 +585,8 @@
    "a": 6,
    "b": 8,
    "grade": "MAJOR",
-   "winner": "my",
-   "duration": 380.6,
+   "winner": "enemy",
+   "duration": 260.1,
    "diff": [],
    "hasBase": true
   },
@@ -604,7 +604,7 @@
    "b": 10,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 163.8,
+   "duration": 228.5,
    "diff": [],
    "hasBase": true
   },
@@ -613,7 +613,7 @@
    "b": 11,
    "grade": "MAJOR",
    "winner": "enemy",
-   "duration": 244.9,
+   "duration": 279,
    "diff": [],
    "hasBase": true
   },
@@ -631,7 +631,7 @@
    "b": 13,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 424.6,
+   "duration": 298.5,
    "diff": [],
    "hasBase": true
   },
@@ -694,7 +694,7 @@
    "b": 9,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 222,
+   "duration": 228.6,
    "diff": [],
    "hasBase": true
   },
@@ -721,7 +721,7 @@
    "b": 12,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 600,
+   "duration": 606.3,
    "diff": [],
    "hasBase": true
   },
@@ -739,7 +739,7 @@
    "b": 10,
    "grade": "MAJOR",
    "winner": "enemy",
-   "duration": 363.7,
+   "duration": 229.4,
    "diff": [],
    "hasBase": true
   },
@@ -748,7 +748,7 @@
    "b": 11,
    "grade": "MAJOR",
    "winner": "enemy",
-   "duration": 357.1,
+   "duration": 328.7,
    "diff": [],
    "hasBase": true
   },
@@ -766,7 +766,7 @@
    "b": 13,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 605.9,
+   "duration": 447.5,
    "diff": [],
    "hasBase": true
   },
@@ -775,7 +775,7 @@
    "b": 11,
    "grade": "MAJOR",
    "winner": "enemy",
-   "duration": 257.5,
+   "duration": 373.1,
    "diff": [],
    "hasBase": true
   },
@@ -784,7 +784,7 @@
    "b": 12,
    "grade": "MAJOR",
    "winner": "enemy",
-   "duration": 277.5,
+   "duration": 214.8,
    "diff": [],
    "hasBase": true
   },
@@ -793,7 +793,7 @@
    "b": 13,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 428.6,
+   "duration": 238.9,
    "diff": [],
    "hasBase": true
   },
@@ -802,7 +802,7 @@
    "b": 12,
    "grade": "MAJOR",
    "winner": "enemy",
-   "duration": 339.7,
+   "duration": 307.7,
    "diff": [],
    "hasBase": true
   },
@@ -811,7 +811,7 @@
    "b": 13,
    "grade": "MAJOR",
    "winner": "my",
-   "duration": 173.5,
+   "duration": 359.5,
    "diff": [],
    "hasBase": true
   },

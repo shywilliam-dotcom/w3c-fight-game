@@ -752,36 +752,36 @@
    "grade": "PASS",
    "row": {
     "winner": "draw",
-    "duration": 582.5,
+    "duration": 600,
     "capHit": false,
     "towersDown": {
-     "my": 9,
-     "enemy": 9
+     "my": 10,
+     "enemy": 10
     },
     "baseHp": {
      "my": 0,
      "enemy": 0
     },
     "alive": {
-     "my": 7,
-     "enemy": 7
+     "my": 8,
+     "enemy": 8
     }
    },
    "base": {
     "winner": "draw",
-    "duration": 582.5,
+    "duration": 600,
     "capHit": false,
     "towersDown": {
-     "my": 9,
-     "enemy": 9
+     "my": 10,
+     "enemy": 10
     },
     "baseHp": {
      "my": 0,
      "enemy": 0
     },
     "alive": {
-     "my": 7,
-     "enemy": 7
+     "my": 8,
+     "enemy": 8
     }
    },
    "diffs": []

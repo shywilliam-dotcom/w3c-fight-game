@@ -1,0 +1,89 @@
+{
+ "html": "/home/user/Doubao/chats/38444220314495490/index.html",
+ "n": 1,
+ "cap": 1150,
+ "rows": [
+  {
+   "invalid": false,
+   "markBad": 0,
+   "seed": 1,
+   "winner": "draw",
+   "margin": 0,
+   "duration": 1050,
+   "frames": 10500,
+   "capHit": false,
+   "byWipe": false,
+   "wipeT": null,
+   "towersDown": {
+    "my": 4,
+    "enemy": 4
+   },
+   "baseHp": {
+    "my": 0,
+    "enemy": 0
+   },
+   "alive": {
+    "my": 12,
+    "enemy": 12
+   },
+   "hp0": 35320,
+   "compA": [
+    "paladin",
+    "paladin",
+    "paladin",
+    "fighter",
+    "fighter",
+    "fighter",
+    "barbarian",
+    "barbarian",
+    "barbarian",
+    "musketeer",
+    "ranger",
+    "ice"
+   ],
+   "compB": [
+    "paladin",
+    "paladin",
+    "paladin",
+    "fighter",
+    "fighter",
+    "fighter",
+    "barbarian",
+    "barbarian",
+    "barbarian",
+    "musketeer",
+    "ranger",
+    "ice"
+   ],
+   "swap": false,
+   "compA0": [
+    "paladin",
+    "paladin",
+    "paladin",
+    "fighter",
+    "fighter",
+    "fighter",
+    "barbarian",
+    "barbarian",
+    "barbarian",
+    "musketeer",
+    "ranger",
+    "ice"
+   ],
+   "compB0": [
+    "paladin",
+    "paladin",
+    "paladin",
+    "fighter",
+    "fighter",
+    "fighter",
+    "barbarian",
+    "barbarian",
+    "barbarian",
+    "musketeer",
+    "ranger",
+    "ice"
+   ]
+  }
+ ]
+}
