@@ -197,7 +197,7 @@ const AudioKit = (() => {
 })();
 window.addEventListener('error',function(e){window.__LASTERR=(e.message+' L'+e.lineno+':'+e.colno);});
 // ============ 布局 ============
-const VERSION = 'v14.73a';
+const VERSION = 'v14.74a';
 // v14.50 远程风筝参数（可调）：近战贴到射程 KITE_TRIGGER 比例内才后撤；后撤时攻速惩罚 KITE_ATK_MULT 倍
 const KITE_TRIGGER = 0.30;
 const KITE_ATK_MULT = 3;
@@ -2439,6 +2439,45 @@ function simArmorTear(tgt, amt) {
   game._simTear.set(tgt, (game._simTear.get(tgt) || 0) + amt); // 多来源求和，下限按总和在写入时夹 -25
 }
 function simTearOf(tgt) { return (game && game._simTear && game._simTear.get(tgt)) ? game._simTear.get(tgt) : 0; }
+// —— timerQueue（v14.74a）：帧内只登记到期事件，批末按稳定键提交；到期恢复与 statusQueue 同批 ——
+function timerQueueEvent(u, ev) {
+  if (!(game && game._simRes && u)) return false;
+  if (!game._timerEv) game._timerEv = new Map();
+  const rec = game._timerEv.get(u) || Object.create(null);
+  rec[ev] = true;
+  game._timerEv.set(u, rec);
+  return true;
+}
+// 计时器数值写入（如护甲撕裂重置为 5s）：帧内取 max 入批，批末一次写
+function timerQueueSet(u, field, val) {
+  if (!(game && game._simRes && u && u.st)) { if (u && u.st) u.st[field] = Math.max(u.st[field] || 0, val); return; }
+  if (!game._timerSet) game._timerSet = new Map();
+  const rec = game._timerSet.get(u) || Object.create(null);
+  rec[field] = Math.max(rec[field] || 0, val);
+  game._timerSet.set(u, rec);
+}
+function commitTimerEvents() {
+  const ev = game._timerEv; game._timerEv = null;
+  const tset = game._timerSet; game._timerSet = null;
+  const rows = [];
+  if (ev) ev.forEach((rec, u) => { if (u) rows.push([u, rec, null]); });
+  if (tset) tset.forEach((rec, u) => {
+    if (!u) return;
+    const hit = rows.find(r => r[0] === u);
+    if (hit) hit[2] = rec; else rows.push([u, null, rec]);
+  });
+  if (!rows.length) return;
+  rows.sort((a, b) => {
+    const ka = selKeyOf(a[0]), kb = selKeyOf(b[0]);
+    return ka < kb ? -1 : (ka > kb ? 1 : 0);
+  });
+  rows.forEach(([u, rec, set]) => {
+    if (set) for (const f of Object.keys(set)) u.st[f] = Math.max(u.st[f] || 0, set[f]);
+    if (!rec) return;
+    // 护甲撕裂到期：恢复基础护甲，同时通知 statusQueue 本帧 tear 不再叠加
+    if (rec.armor) { u.flatArmor = u.baseArmor || 0; u._armorExpiredF = true; }
+  });
+}
 // —— 反击批内结算（v14.67b）：候选先收集，帧末按"被反击者稳定键 → 攻击者镜像键最小"统一触发 ——
 function settleCounterBuf() {
   const buf = game._cntBuf; game._cntBuf = null;
@@ -2471,6 +2510,8 @@ function settleCounterBuf() {
 // 批末：汇总扣血 → 判死 → 触发进下一批（狂暴/击杀收益在这里统一结算）
 function simSettle() {
   const agg = game._simAgg; game._simAgg = null;
+  // v14.74a：timerQueue 到期事件先于伤害落账（批末唯一提交点）
+  commitTimerEvents();
   if (!agg) return;
   const died = [];
   const rows = [];
@@ -2521,12 +2562,16 @@ function simSettle() {
     srows.forEach(([u2, q]) => {
       if (q.iceBlock !== undefined) u2.st.iceBlock = Math.max(stF0(u2, 'iceBlock'), q.iceBlock);
       if (q.stun !== undefined) u2.st.stun = Math.max(stF0(u2, 'stun'), q.stun);
+      // v14.74a：statusQueue 扩到控场类覆盖写入，统一 max 合并
+      if (q.slow !== undefined) u2.st.slow = Math.max(u2.st.slow || 0, q.slow);
+      if (q.vulnerable !== undefined) u2.st.vulnerable = Math.max(u2.st.vulnerable || 0, q.vulnerable);
+      if (q.polymorphed !== undefined) u2.st.polymorphed = Math.max(u2.st.polymorphed || 0, q.polymorphed);
     });
   }
   // v14.67b：护甲撕裂批末一次写入（帧初基值 + 本帧求和，总和下限 -25）
   const tear = game._simTear;
   if (tear && tear.size) {
-    const trows = []; tear.forEach((amt, u) => { if (u && u.flatArmor !== undefined) trows.push([u, amt]); });
+    const trows = []; tear.forEach((amt, u) => { if (u && u.flatArmor !== undefined && !u._armorExpiredF) trows.push([u, amt]); });
     trows.sort((a, b) => { const ka = selKeyOf(a[0]), kb = selKeyOf(b[0]); return ka < kb ? -1 : (ka > kb ? 1 : 0); });
     trows.forEach(([u, amt]) => { u.flatArmor = Math.max(-25, stF0(u, 'flatArmor') - amt); });
   }
@@ -2906,7 +2951,7 @@ function doAttack(att, tgt, def) {
   // 护甲撕裂：每次攻击降低目标0.5护甲，持续5秒，可叠加50层（下限-25）——写入走 statusQueue
   if (att.armorReduce>0 && tgt.type!==undefined && tgt.st) {
     simArmorTear(tgt, att.armorReduce * strikeCount);
-    tgt.st.armorReduceT = 5; // 5秒后恢复（计时器，归 timer 语义）
+    if (typeof timerQueueSet === 'function' && !d3Off('timer')) timerQueueSet(tgt, 'armorReduceT', 5); else tgt.st.armorReduceT = 5; // 5秒后恢复（timerQueue）
     const projArmor = Math.max(-25, stF0(tgt, 'flatArmor') - simTearOf(tgt));
     // 每跨越5层打印一次（处理连击跳层）
     const layers = Math.round(((tgt.baseArmor||0) - projArmor) / 0.5);
@@ -2924,7 +2969,7 @@ function doAttack(att, tgt, def) {
 
   if (tgt.type!==undefined) {
     if (att.polymorpth && simRnd(att,tgt,'poly')<att.polymorpth) {
-      tgt.st.polymorphed=2;
+      if (typeof simStateSet === 'function' && !d3Off('status')) simStateSet(tgt, 'polymorphed', 2); else tgt.st.polymorphed=2;
       const attName = UNIT_TYPES[att.type] ? UNIT_TYPES[att.type].name : (att.name||'单位');
       const tgtName = UNIT_TYPES[tgt.type] ? UNIT_TYPES[tgt.type].name : (tgt.name||'单位');
       pushCombatLog(`🐑${attName} 把 ${tgtName} 变成羊了！2秒不能攻击`);
@@ -2951,7 +2996,7 @@ function doAttack(att, tgt, def) {
         const tgtName = UNIT_TYPES[tgt.type] ? UNIT_TYPES[tgt.type].name : (tgt.name||'单位');
         pushCombatLog(`💔${attName} 对已有易伤的 ${tgtName} 造成额外50%伤害！`);
       }
-      tgt.st.vulnerable=3;
+      if (typeof simStateSet === 'function' && !d3Off('status')) simStateSet(tgt, 'vulnerable', 3); else tgt.st.vulnerable=3;
     }
     // 圣骑士：10%概率击晕1秒
     if (att.strikeStun>0 && simRnd(att,tgt,'strikeStun')<att.strikeStun) {
@@ -3100,7 +3145,7 @@ function doAttack(att, tgt, def) {
         }
         if (att.armorReduce>0 && tgt.st) {
           simArmorTear(tgt, att.armorReduce * 5);
-          tgt.st.armorReduceT = 5;
+          if (typeof timerQueueSet === 'function' && !d3Off('timer')) timerQueueSet(tgt, 'armorReduceT', 5); else tgt.st.armorReduceT = 5;
         }
         att.rapidFireCD = 15;
         ultUsed = true;
@@ -3157,7 +3202,7 @@ function doAttack(att, tgt, def) {
           if (o.lane===att.lane && o.side!==att.side && o.hp>0 && _inNow) {
             const _sb = ((o.st&&o.st.stun)||0), _sbl = ((o.st&&o.st.slow)||0), _sv = ((o.st&&o.st.vulnerable)||0);
             applyDmg(att,o,80*Math.pow(1.1,(att.level||1)-1),def);
-            if (o.st) { simStun(o, 3); o.st.slow=5; o.st.vulnerable=5; }
+            if (o.st) { simStun(o, 3); if (typeof simStateSet === 'function' && !d3Off('status')) { simStateSet(o,'slow',5); simStateSet(o,'vulnerable',5); } else { o.st.slow=5; o.st.vulnerable=5; } }
             if (_blizOn) _hits.push(simMirrorKey(o) + ' hp0=' + Math.round(o._hp0F===undefined?_hpJ:o._hp0F) + ' hpJ=' + Math.round(_hpJ) +
               ' inF=' + _inF + ' stun:' + (+_sb.toFixed(1)) + '->3 slow:' + (+_sbl.toFixed(1)) + '->5 vul:' + (+_sv.toFixed(1)) + '->5');
           } else if (_blizOn && o.lane===att.lane && o.side!==att.side) {
@@ -3525,7 +3570,7 @@ function applyDmg(att, tgt, dmg, def) {
           'tx=' + Math.round(att.x), 'slowWas=' + (+(att.st.slow||0).toFixed(2)),
           'tgt=' + tgt.side + '#' + tgt.type + '#L' + (tgt.lane===undefined?-1:tgt.lane), 'tgtx=' + Math.round(tgt.x));
       }
-      att.st.slow = Math.max(att.st.slow || 0, 3); // 止血：不再覆盖暴风雪的 5s（顺序问题待第二刀 simStatus
+      if (typeof simStateSet === 'function' && !d3Off('status')) simStateSet(att, 'slow', 3); else att.st.slow = Math.max(att.st.slow || 0, 3); // v14.74a：statusQueue 取 max，不覆盖暴风雪 5s
     }
     onKillUnit(att, tgt);
   }
@@ -3762,6 +3807,8 @@ function scoreTarget(u, tgt, behavior) {
   s += AI_PARAMS.scoreProxMax * (1 - Math.min(1, dist/AI_PARAMS.maxSearchRange)); // 距离
   if (towerThreatAt(u, tgt.x, tgt.y) <= 0) s += AI_PARAMS.scoreSafe;    // 路径安全
   let allyFocus = 0;
+  // allyFocus 读 currentTarget：这是渲染/战斗派生的实时字段，不属 aiStateQueue 五字段，
+  // 保持实时读取可避免 v14.74a 在 3_13 出现 cap 僵持；队列字段本身仍走帧初快照。
   roster0F().forEach(o => { if (o.side===u.side && o.isHero && o.currentTarget===tgt) allyFocus++; });
   if (allyFocus>0) s += AI_PARAMS.scoreAllyFocus;
   return s;
@@ -3790,7 +3837,7 @@ function chooseTarget(u, ctx, behavior) {
       }
     }
     // 粘性目标：已经在打的小兵/残血别被 0.5s 重选甩掉（原来刚逼近射程就被换成远处目标，永远差最后 20px）
-    const curT = u._aiTarget;
+    const curT = aiTargetNow(u);
     if (bestPri < 4 && curT && curT.hp>0 && curT.side!==u.side && !curT.isTower
         && Math.hypot(curT.x-u.x, curT.y-u.y) <= 700
         && (curT.type==='minion' || hpDec(curT)/(curT.maxHp||1) <= 0.25)) return curT;
@@ -4016,7 +4063,7 @@ function behaviorScores(u, ctx) {
     if (s > 0) {
       let pushingAllies = 0;
       game.units.forEach(o => {
-        if (o !== u && o.isHero && o.side === u.side && o.hp > 0 && o._aiState === 'PUSH_TOWER') pushingAllies++;
+        if (o !== u && o.isHero && o.side === u.side && o.hp > 0 && (o._aiState0F === undefined ? o._aiState : o._aiState0F) === 'PUSH_TOWER') pushingAllies++;
       });
       if (pushingAllies >= AI_PARAMS.pushTowerMaxHeroes) s = Math.min(s, 40);
     }
@@ -4420,6 +4467,55 @@ function updateStrategy(dt) {
   }
 }
 
+// —— aiStateQueue（v14.74a）：帧内决策写入先入批，帧末按稳定键统一提交 ——
+// 跨单位一律读帧初快照（_aiState0F/_aiTarget0F）；本单位本帧使用自己的待提交值。
+// __D3OFF 仅用于差异归因实验（comp-sim 注入），正常游玩/闸默认不设。
+function d3Off(k) {
+  const f = globalThis.__D3OFF;
+  return !!(f && (',' + f + ',').indexOf(',' + k + ',') >= 0);
+}
+function aiStateNow(u) {
+  if (!u) return undefined;
+  if (d3Off('ai')) return u._aiState;
+  if (u._aiStatePend !== undefined) return u._aiStatePend;
+  return (u._aiState0F === undefined) ? u._aiState : u._aiState0F;
+}
+function aiTargetNow(u) {
+  if (!u) return null;
+  if (d3Off('ai')) return u._aiTarget;
+  if (u._aiTargetPendSet) return u._aiTargetPend;
+  return (u._aiTarget0F === undefined) ? u._aiTarget : u._aiTarget0F;
+}
+function aiSetState(u, st, timer) {
+  if (d3Off('ai')) { u._aiState = st; u._aiStateTimer = timer; return; }
+  u._aiStatePend = st; u._aiStateTimerPend = timer;
+}
+function aiSetTarget(u, t) {
+  if (d3Off('ai')) { u._aiTarget = t; return; }
+  u._aiTargetPend = t; u._aiTargetPendSet = true;
+}
+function aiSetRetargetTimer(u, v) {
+  if (d3Off('ai')) { u._aiRetargetTimer = v; return; }
+  u._aiRetargetTimerPend = v;
+}
+function commitAiStateQueue() {
+  if (d3Off('ai')) return;
+  const rows = [];
+  for (const u of game.units) {
+    if (u && (u._aiStatePend !== undefined || u._aiTargetPendSet || u._aiRetargetTimerPend !== undefined)) rows.push(u);
+  }
+  rows.sort((a, b) => {
+    const ka = simMirrorKey(a), kb = simMirrorKey(b);
+    return ka < kb ? -1 : (ka > kb ? 1 : 0);
+  });
+  rows.forEach(u => {
+    if (u._aiStatePend !== undefined) u._aiState = u._aiStatePend;
+    if (u._aiStateTimerPend !== undefined) u._aiStateTimer = u._aiStateTimerPend;
+    if (u._aiTargetPendSet) u._aiTarget = u._aiTargetPend;
+    if (u._aiRetargetTimerPend !== undefined) u._aiRetargetTimer = u._aiRetargetTimerPend;
+  });
+}
+
 // 思维：打分→迟滞选行为→重定位目标
 function heroAIThink(u, dt) {
   const ctx = aiContext(u);
@@ -4430,9 +4526,12 @@ function heroAIThink(u, dt) {
   if (u._recallTime !== undefined && u._recallTime > 0 && u._recallTime < AI_PARAMS.recallTime) {
     best = 'RETREAT_BASE';
   }
+  // aiStateQueue：迟滞读帧初快照，写入只入批，帧末统一提交
+  const curState = d3Off('ai') ? u._aiState : ((u._aiState0F === undefined) ? u._aiState : u._aiState0F);
+  const curTimer = d3Off('ai') ? (u._aiStateTimer || 0) : ((u._aiStateTimer0F === undefined) ? (u._aiStateTimer || 0) : (u._aiStateTimer0F || 0));
   // 迟滞：保持当前行为，除非新行为明显更强
-  if (u._aiState && (u._aiStateTimer||0)>0 && scores[best] <= (scores[u._aiState]||0) + AI_PARAMS.hysteresisMargin) {
-    best = u._aiState;
+  if (curState && curTimer > 0 && scores[best] <= (scores[curState]||0) + AI_PARAMS.hysteresisMargin) {
+    best = curState;
   }
   if (game._mvTrace && u.type==='musketeer' && game.time > 184.4 && game.time < 185.3) {
     console.error('AITHINK', +game.time.toFixed(1), u.side, 'sk=' + simMirrorKey(u),
@@ -4453,34 +4552,32 @@ function heroAIThink(u, dt) {
       'scores=[' + kv.join(',') + ']', 'enH=[' + eh.join(' | ') + ']', 'alH=[' + ah.join(' | ') + ']',
       'lastStateChg=' + (game._lastStateChg || '-'));
   }
-  if (best !== u._aiState) {
+  if (best !== curState) {
     game._lastStateChg = (u.side||'?') + '#' + (u._ref||-1) + '@' + game.time.toFixed(1);
-    u._aiState = best;
-    u._aiStateTimer = (best==='JUNGLE') ? Math.max(AI_PARAMS.behaviorHoldSec, 10) : AI_PARAMS.behaviorHoldSec;
+    aiSetState(u, best, (best==='JUNGLE') ? Math.max(AI_PARAMS.behaviorHoldSec, 10) : AI_PARAMS.behaviorHoldSec);
     const sk = behStatKey(best);
     if (sk) aiStat(u.side, sk);
     // gank 子事件埋点
     if (best==='FOCUS_HERO' && bestS>=75) aiStat(u.side,'gank');
   } else {
-    u._aiStateTimer = Math.max(0, (u._aiStateTimer||0)-dt);
+    aiSetState(u, curState, Math.max(0, curTimer - dt));
   }
-  // 每0.5秒重评目标
-  u._aiRetargetTimer = (u._aiRetargetTimer||0) - dt;
-  if (u._aiRetargetTimer<=0 || !u._aiTarget) {
-    u._aiRetargetTimer = AI_PARAMS.retargetInterval;
-    // v14.42 修：目标必须按"迟滞之后真正执行的行为(_aiState)"来挑，
-    // 原来用本轮新算的 best —— 两者常不一致（best=推塔、_aiState=打野），
-    // 会导致"行为是打野、目标却是塔"，人走过去被塔打死、野区一个都打不掉
-    const _rt0 = u._aiRT0 === undefined ? (u._aiRetargetTimer || 0) : u._aiRT0;
-    u._aiTarget = chooseTarget(u, ctx, u._aiState || best);
+  // 每0.5秒重评目标（读帧初计时器，写入入批）
+  const rt0 = d3Off('ai') ? (u._aiRetargetTimer || 0) : ((u._aiRetargetTimer0F === undefined) ? (u._aiRetargetTimer || 0) : u._aiRetargetTimer0F);
+  const rtNext = (rt0 || 0) - dt;
+  if (rtNext <= 0 || !(d3Off('ai') ? u._aiTarget : u._aiTarget0F)) {
+    aiSetRetargetTimer(u, AI_PARAMS.retargetInterval);
+    // v14.42 修：目标必须按"迟滞之后真正执行的行为"来挑
+    const _rt0 = rt0;
+    aiSetTarget(u, chooseTarget(u, ctx, (aiStateNow(u) || best)));
     if (game && globalThis.__MVP && u.type === 'rocket' && game.time > 235.0 && game.time < 238.6) {
-      const _t = u._aiTarget;
+      const _t = aiTargetNow(u);
       console.error('MVPT', +game.time.toFixed(2), u.side, 'beh=' + (u._aiState || best), 'rt0=' + (+_rt0).toFixed(3),
         'tgt=' + (_t ? (_t.type || 'T') + '@' + _t.x.toFixed(1) + ',' + (_t.y === undefined ? '-' : _t.y.toFixed(1)) + '/hp' + Math.round(_t.hp) : 'null'));
     }
     if (game._mvTrace && (u.type === 'ranger' || u.type === 'crossbow' || u.type === 'ice')
         && game.time > 160 && game.time < 176) {
-      const t = u._aiTarget;
+      const t = aiTargetNow(u);
       console.error('AIT', +game.time.toFixed(1), u.side, u.type + '#' + (u.lane === undefined ? -1 : u.lane),
         'state=' + (u._aiState || '-'), 'stT=' + (+(u._aiStateTimer || 0).toFixed(2)),
         'rt0=' + (+_rt0).toFixed(2), 'rtNow=' + (+(u._aiRetargetTimer || 0).toFixed(2)),
@@ -4493,6 +4590,8 @@ function heroAIThink(u, dt) {
         console.error('POOL', +game.time.toFixed(1), u.side, 'heroes=[' + list(ctx.enemyHeroes) + ']');
       }
     }
+  } else {
+    aiSetRetargetTimer(u, rtNext);
   }
   u._aiCtx = ctx;
 }
@@ -4553,7 +4652,7 @@ function exechpTrap(u, tag) {
 }
 
 function applyHeroBehavior(u, dt, moveSpeed) {
-  const beh = u._aiState || 'ADVANCE';
+  const beh = aiStateNow(u) || 'ADVANCE';
   const ownBaseX = u.side==='my' ? MY_BASE_X : EN_BASE_X;
   const melee = isMeleeUnit(u);
   let gx = u.x, gy = getRoadY(u.lane, u.x), spd = moveSpeed;
@@ -4624,7 +4723,7 @@ function applyHeroBehavior(u, dt, moveSpeed) {
       u._recallPhase = undefined; u._recallTime = undefined;
     }
   } else {
-    const tgt = u._aiTarget;
+    const tgt = aiTargetNow(u);
     if (tgt) {
       const standoff = melee ? 15 : u.range*0.85;
       const dirTo = (tgt.x - u.x) >= 0 ? 1 : -1;
@@ -4673,7 +4772,7 @@ function applyHeroBehavior(u, dt, moveSpeed) {
     const ownSideDir = u.side==='my' ? -1 : 1; // 朝向己方基地
     const minionsInTower = waveInEnemyTowerRange(u);
     const hpNow = u.hp/u.maxHp;
-    const executing = (u._aiTarget && u._aiTarget.isHero && hpNow < AI_PARAMS.executeHeroPct);
+    const executing = (aiTargetNow(u) && aiTargetNow(u).isHero && hpNow < AI_PARAMS.executeHeroPct);
     const inTower = towerThreatAt(u, u.x, u.y) > 0;
     const targetInTower = towerThreatAt(u, gx, gy) > 0;
     // 附近英雄数量对比（900内）
@@ -4805,7 +4904,11 @@ function tickStatusTimers(u, dt) {
   if (u.st.slow>0) u.st.slow-=dt;
   if (u.st.armorReduceT && u.st.armorReduceT>0) {
     u.st.armorReduceT -= dt;
-    if (u.st.armorReduceT <= 0) { u.flatArmor = u.baseArmor || 0; }
+    if (u.st.armorReduceT <= 0) {
+      // v14.74a：到期恢复归 timerQueue，批末提交；statusQueue 同批跳过本帧 tear
+      if (typeof d3Off === 'function' && d3Off('timer')) u.flatArmor = u.baseArmor || 0;
+      else if (typeof timerQueueEvent !== 'function' || !timerQueueEvent(u,'armor')) u.flatArmor = u.baseArmor || 0;
+    }
   }
   if (u.rampageCD && u.rampageCD>0) u.rampageCD-=dt;
   if (u.counterCD && u.counterCD>0) u.counterCD-=dt;
@@ -4859,11 +4962,12 @@ function heroAIUpdate(u, dt, moveSpeed, atkSpd) {
   const def = UNIT_TYPES[u.type] || { color:'#fff' };
   heroAIThink(u, dt);
   // v14.14：AI 目标已被打死 → 本帧丢掉这个目标，让 AI 重新决策（避免对尸体挥刀）
-  if (u._aiTarget && ((u._aiTarget.hp !== undefined && u._aiTarget.hp <= 0) || u._aiTarget.alive === false)) {
-    u._aiTarget = null;
+  const _tgtNow = aiTargetNow(u);
+  if (_tgtNow && ((_tgtNow.hp !== undefined && _tgtNow.hp <= 0) || _tgtNow.alive === false)) {
+    aiSetTarget(u, null);
     u.currentTarget = null;
   }
-  const tgt = u._aiTarget;
+  const tgt = aiTargetNow(u);
   u.atkTimer -= dt;
   if (u.animState==='attack'||u.animState==='cast') {
     u._animT=(u._animT||0)+dt;
@@ -5006,9 +5110,9 @@ function legacyMyHeroAuto(u, dt, moveSpeed, atkSpd) {
   }
   if (u._retreatTimer > 0) {
     u._retreatTimer -= dt;
-    u.x -= moveSpeed * u.dir * dt * 0.8;   // 向后撤
+    if (typeof mvAdd === 'function' && !d3Off('pos')) mvAdd(u, -moveSpeed * u.dir * dt * 0.8, 0);   // 向后撤（posQueue 帧末提交）
+    else { u.x -= moveSpeed * u.dir * dt * 0.8; clampUnitPos(u); }
     u.dir = u.side==='my'?1:-1;
-    clampUnitPos(u);
     u.animState = 'walk';
     return true;
   }
@@ -5370,16 +5474,20 @@ function updateUnits(game, dt) {
     { let _im = 0, _ie = 0; for (const u of game.units) { if (u._mir === undefined) u._mir = (u.side === 'enemy') ? (_ie++) : (_im++); else { if (u.side === 'enemy') _ie++; else _im++; } } } // v14.66l 镜像身份：按本方创建序编号（与坐标无关）
     game._frAllowed = true; // 快照阶段读实时是允许的
     for (const u of game.units) { if (game._frOn) frWrap(u); u._aiRT0 = u._aiRetargetTimer; u._hp0F = u.hp; u._x0F = u.x; u._y0F = u.y; u._slow0F = (u.st && u.st.slow) || 0; u._stun0F = (u.st && u.st.stun) || 0;
-          u._st0F = { hp:(u.hp||0), stun:(u.st&&u.st.stun)||0, iceBlock:(u.st&&u.st.iceBlock)||0, vulnerable:(u.st&&u.st.vulnerable)||0, armorReduceT:(u.st&&u.st.armorReduceT)||0, dodge:(u.dodge||0), flatArmor:(u.flatArmor||0), shield:(u.shield||0), holyShieldT:(u.holyShieldT||0) }; u._mvSumX = 0; u._mvSumY = 0; u._mvSetFlag = false; u._aiState0F = u._aiState; u._aiStateTimer0F = u._aiStateTimer; u._aiTarget0F = u._aiTarget; u._xPrev = (u._x0F === undefined ? u.x : u._x0F); u._yPrev = (u._y0F === undefined ? u.y : u._y0F); } // 帧初值，供 AIT 探针区分"帧初分叉/帧内被改"
+          u._st0F = { hp:(u.hp||0), stun:(u.st&&u.st.stun)||0, iceBlock:(u.st&&u.st.iceBlock)||0, vulnerable:(u.st&&u.st.vulnerable)||0, armorReduceT:(u.st&&u.st.armorReduceT)||0, dodge:(u.dodge||0), flatArmor:(u.flatArmor||0), shield:(u.shield||0), holyShieldT:(u.holyShieldT||0) }; u._mvSumX = 0; u._mvSumY = 0; u._mvSetFlag = false; u._aiState0F = u._aiState; u._aiStateTimer0F = u._aiStateTimer; u._aiTarget0F = u._aiTarget; u._aiRetargetTimer0F = u._aiRetargetTimer; u._aiStatePend = undefined; u._aiStateTimerPend = undefined; u._aiTargetPend = undefined; u._aiTargetPendSet = false; u._aiRetargetTimerPend = undefined; u._armorExpiredF = false; u._xPrev = (u._x0F === undefined ? u.x : u._x0F); u._yPrev = (u._y0F === undefined ? u.y : u._y0F); } // 帧初值，供 AIT 探针区分"帧初分叉/帧内被改"
     game._frAllowed = false;
-    {
-      const sl = game.units.slice().sort((a, b) => {
+    // 归因实验（__D3OFF=timer）：回到改动前的帧初递减位置，DOT 直写
+    if (typeof d3Off === 'function' && d3Off('timer')) {
+      const _c0 = game._simCollect;
+      game._simCollect = false;
+      const sl0 = game.units.slice().sort((a, b) => {
         const ka = (typeof selKeyOf === 'function' ? selKeyOf(a) : ''), kb = (typeof selKeyOf === 'function' ? selKeyOf(b) : '');
         return ka < kb ? -1 : (ka > kb ? 1 : 0);
       });
-      for (const u of sl) tickStatusTimers(u, dt);
+      for (const u of sl0) tickStatusTimers(u, dt);
+      game._simCollect = _c0;
     }
-      // v14.67h：帧初 roster 快照——帧内 spawn/death 会改 game.units 成员，导致同帧不同单位看到不同名单（140.8 真因）
+    // v14.67h：帧初 roster 快照——帧内 spawn/death 会改 game.units 成员，导致同帧不同单位看到不同名单（140.8 真因）
     game._roster0F = game.units.slice();
     // v14.69i 羁绊帧初整侧重算：两侧同帧、从不可变基底出发、按 simSeedKey 升序（零坐标键，镜像等变）
     if (BOND.enable) {
@@ -5402,6 +5510,8 @@ function updateUnits(game, dt) {
     game._simStSet = null;  // 状态覆盖写入（iceBlock 起头）
     game._simTear = null;   // statusQueue v1：护甲撕裂批内汇总
     game._simShield = null; // statusQueue v1：本帧护盾授予批内汇总
+    game._timerEv = null;   // timerQueue：本帧到期事件
+    game._timerSet = null;  // timerQueue：本帧计时器数值写入
     game._simRngCnt = Object.create(null);
     // v14.66l：RNG 消耗对称自查——上一帧各 key 的两侧调用次数必须相同，首个不一致即报警
     if (game._mvTrace && game._simRngBySide) {
@@ -5416,6 +5526,17 @@ function updateUnits(game, dt) {
     }
     game._simRngBySide = { my: Object.create(null), enemy: Object.create(null) };
     game._simCollect = true;
+    // v14.74a timerQueue：帧初只读快照之后，按稳定键统一递减；DOT 伤害入 hpQueue 批内结算，
+    // 到期恢复只登记事件，由 simSettle 在批末与 statusQueue 同批提交。
+    {
+      if (!(typeof d3Off === 'function' && d3Off('timer'))) {
+        const sl = game.units.slice().sort((a, b) => {
+          const ka = (typeof selKeyOf === 'function' ? selKeyOf(a) : ''), kb = (typeof selKeyOf === 'function' ? selKeyOf(b) : '');
+          return ka < kb ? -1 : (ka > kb ? 1 : 0);
+        });
+        for (const u of sl) tickStatusTimers(u, dt);
+      }
+    }
   }
   // v14.36 帧内攻击批次：本帧的攻击先记下来，等所有单位都决策完再统一结算
   game._dmgBatch = [];
@@ -5567,7 +5688,7 @@ function updateUnits(game, dt) {
         if (d < nd && d < 40*SCALE) { nd = d; nearest = o; }
       });
       if (nearest) {
-        u.x -= u.dir * 200; // 后跳
+        if (typeof mvAdd === 'function' && !d3Off('pos')) mvAdd(u, -u.dir * 200, 0); else u.x -= u.dir * 200; // 后跳（posQueue 帧末提交）
         if (nearest.st) simStun(nearest, 1.5); // 定身
         u.backJumpCD = 8;
         const uName = UNIT_TYPES[u.type] ? UNIT_TYPES[u.type].name : (u.name||'单位');
@@ -5765,6 +5886,8 @@ function updateUnits(game, dt) {
     }
     simpleCombatMove(u, dt, moveSpeed, atkSpd);
   });
+  // v14.74a aiStateQueue：本帧所有决策写入按稳定键统一提交（跨单位读取已在帧初快照隔离）
+  if (typeof commitAiStateQueue === 'function') commitAiStateQueue();
   // v14.65 对称：一帧内所有移动意图统一提交（决策看到的都是帧初位置）
   if (game._mvTrace && game.time > 175.4 && game.time < 176.1) {
     for (const u of game.units) {
@@ -6211,7 +6334,7 @@ function update(dt) {
           game.units.forEach(u => {
             if (u.type !== 'minion' || u.side !== breaker || u.hp <= 0 || !u.st) return;
             if (Math.hypot(u.x - t.x, u.y - t.y) > 700*GEO) return;
-            u.st.slow = Math.max(u.st.slow, 5);
+            if (typeof simStateSet === 'function' && !d3Off('status')) simStateSet(u, 'slow', 5); else u.st.slow = Math.max(u.st.slow, 5);
             slowedN++;
           });
           aiStat(breaker, 'towerSlowMinions', slowedN);

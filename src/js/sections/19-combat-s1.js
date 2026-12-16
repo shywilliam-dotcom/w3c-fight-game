@@ -345,6 +345,45 @@ function simArmorTear(tgt, amt) {
   game._simTear.set(tgt, (game._simTear.get(tgt) || 0) + amt); // 多来源求和，下限按总和在写入时夹 -25
 }
 function simTearOf(tgt) { return (game && game._simTear && game._simTear.get(tgt)) ? game._simTear.get(tgt) : 0; }
+// —— timerQueue（v14.74a）：帧内只登记到期事件，批末按稳定键提交；到期恢复与 statusQueue 同批 ——
+function timerQueueEvent(u, ev) {
+  if (!(game && game._simRes && u)) return false;
+  if (!game._timerEv) game._timerEv = new Map();
+  const rec = game._timerEv.get(u) || Object.create(null);
+  rec[ev] = true;
+  game._timerEv.set(u, rec);
+  return true;
+}
+// 计时器数值写入（如护甲撕裂重置为 5s）：帧内取 max 入批，批末一次写
+function timerQueueSet(u, field, val) {
+  if (!(game && game._simRes && u && u.st)) { if (u && u.st) u.st[field] = Math.max(u.st[field] || 0, val); return; }
+  if (!game._timerSet) game._timerSet = new Map();
+  const rec = game._timerSet.get(u) || Object.create(null);
+  rec[field] = Math.max(rec[field] || 0, val);
+  game._timerSet.set(u, rec);
+}
+function commitTimerEvents() {
+  const ev = game._timerEv; game._timerEv = null;
+  const tset = game._timerSet; game._timerSet = null;
+  const rows = [];
+  if (ev) ev.forEach((rec, u) => { if (u) rows.push([u, rec, null]); });
+  if (tset) tset.forEach((rec, u) => {
+    if (!u) return;
+    const hit = rows.find(r => r[0] === u);
+    if (hit) hit[2] = rec; else rows.push([u, null, rec]);
+  });
+  if (!rows.length) return;
+  rows.sort((a, b) => {
+    const ka = selKeyOf(a[0]), kb = selKeyOf(b[0]);
+    return ka < kb ? -1 : (ka > kb ? 1 : 0);
+  });
+  rows.forEach(([u, rec, set]) => {
+    if (set) for (const f of Object.keys(set)) u.st[f] = Math.max(u.st[f] || 0, set[f]);
+    if (!rec) return;
+    // 护甲撕裂到期：恢复基础护甲，同时通知 statusQueue 本帧 tear 不再叠加
+    if (rec.armor) { u.flatArmor = u.baseArmor || 0; u._armorExpiredF = true; }
+  });
+}
 // —— 反击批内结算（v14.67b）：候选先收集，帧末按"被反击者稳定键 → 攻击者镜像键最小"统一触发 ——
 function settleCounterBuf() {
   const buf = game._cntBuf; game._cntBuf = null;
@@ -377,6 +416,8 @@ function settleCounterBuf() {
 // 批末：汇总扣血 → 判死 → 触发进下一批（狂暴/击杀收益在这里统一结算）
 function simSettle() {
   const agg = game._simAgg; game._simAgg = null;
+  // v14.74a：timerQueue 到期事件先于伤害落账（批末唯一提交点）
+  commitTimerEvents();
   if (!agg) return;
   const died = [];
   const rows = [];
@@ -427,12 +468,16 @@ function simSettle() {
     srows.forEach(([u2, q]) => {
       if (q.iceBlock !== undefined) u2.st.iceBlock = Math.max(stF0(u2, 'iceBlock'), q.iceBlock);
       if (q.stun !== undefined) u2.st.stun = Math.max(stF0(u2, 'stun'), q.stun);
+      // v14.74a：statusQueue 扩到控场类覆盖写入，统一 max 合并
+      if (q.slow !== undefined) u2.st.slow = Math.max(u2.st.slow || 0, q.slow);
+      if (q.vulnerable !== undefined) u2.st.vulnerable = Math.max(u2.st.vulnerable || 0, q.vulnerable);
+      if (q.polymorphed !== undefined) u2.st.polymorphed = Math.max(u2.st.polymorphed || 0, q.polymorphed);
     });
   }
   // v14.67b：护甲撕裂批末一次写入（帧初基值 + 本帧求和，总和下限 -25）
   const tear = game._simTear;
   if (tear && tear.size) {
-    const trows = []; tear.forEach((amt, u) => { if (u && u.flatArmor !== undefined) trows.push([u, amt]); });
+    const trows = []; tear.forEach((amt, u) => { if (u && u.flatArmor !== undefined && !u._armorExpiredF) trows.push([u, amt]); });
     trows.sort((a, b) => { const ka = selKeyOf(a[0]), kb = selKeyOf(b[0]); return ka < kb ? -1 : (ka > kb ? 1 : 0); });
     trows.forEach(([u, amt]) => { u.flatArmor = Math.max(-25, stF0(u, 'flatArmor') - amt); });
   }

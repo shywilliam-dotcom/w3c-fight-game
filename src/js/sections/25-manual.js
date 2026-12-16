@@ -91,9 +91,9 @@ function legacyMyHeroAuto(u, dt, moveSpeed, atkSpd) {
   }
   if (u._retreatTimer > 0) {
     u._retreatTimer -= dt;
-    u.x -= moveSpeed * u.dir * dt * 0.8;   // 向后撤
+    if (typeof mvAdd === 'function' && !d3Off('pos')) mvAdd(u, -moveSpeed * u.dir * dt * 0.8, 0);   // 向后撤（posQueue 帧末提交）
+    else { u.x -= moveSpeed * u.dir * dt * 0.8; clampUnitPos(u); }
     u.dir = u.side==='my'?1:-1;
-    clampUnitPos(u);
     u.animState = 'walk';
     return true;
   }

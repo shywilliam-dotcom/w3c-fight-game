@@ -230,6 +230,55 @@ function updateStrategy(dt) {
   }
 }
 
+// —— aiStateQueue（v14.74a）：帧内决策写入先入批，帧末按稳定键统一提交 ——
+// 跨单位一律读帧初快照（_aiState0F/_aiTarget0F）；本单位本帧使用自己的待提交值。
+// __D3OFF 仅用于差异归因实验（comp-sim 注入），正常游玩/闸默认不设。
+function d3Off(k) {
+  const f = globalThis.__D3OFF;
+  return !!(f && (',' + f + ',').indexOf(',' + k + ',') >= 0);
+}
+function aiStateNow(u) {
+  if (!u) return undefined;
+  if (d3Off('ai')) return u._aiState;
+  if (u._aiStatePend !== undefined) return u._aiStatePend;
+  return (u._aiState0F === undefined) ? u._aiState : u._aiState0F;
+}
+function aiTargetNow(u) {
+  if (!u) return null;
+  if (d3Off('ai')) return u._aiTarget;
+  if (u._aiTargetPendSet) return u._aiTargetPend;
+  return (u._aiTarget0F === undefined) ? u._aiTarget : u._aiTarget0F;
+}
+function aiSetState(u, st, timer) {
+  if (d3Off('ai')) { u._aiState = st; u._aiStateTimer = timer; return; }
+  u._aiStatePend = st; u._aiStateTimerPend = timer;
+}
+function aiSetTarget(u, t) {
+  if (d3Off('ai')) { u._aiTarget = t; return; }
+  u._aiTargetPend = t; u._aiTargetPendSet = true;
+}
+function aiSetRetargetTimer(u, v) {
+  if (d3Off('ai')) { u._aiRetargetTimer = v; return; }
+  u._aiRetargetTimerPend = v;
+}
+function commitAiStateQueue() {
+  if (d3Off('ai')) return;
+  const rows = [];
+  for (const u of game.units) {
+    if (u && (u._aiStatePend !== undefined || u._aiTargetPendSet || u._aiRetargetTimerPend !== undefined)) rows.push(u);
+  }
+  rows.sort((a, b) => {
+    const ka = simMirrorKey(a), kb = simMirrorKey(b);
+    return ka < kb ? -1 : (ka > kb ? 1 : 0);
+  });
+  rows.forEach(u => {
+    if (u._aiStatePend !== undefined) u._aiState = u._aiStatePend;
+    if (u._aiStateTimerPend !== undefined) u._aiStateTimer = u._aiStateTimerPend;
+    if (u._aiTargetPendSet) u._aiTarget = u._aiTargetPend;
+    if (u._aiRetargetTimerPend !== undefined) u._aiRetargetTimer = u._aiRetargetTimerPend;
+  });
+}
+
 // 思维：打分→迟滞选行为→重定位目标
 function heroAIThink(u, dt) {
   const ctx = aiContext(u);
@@ -240,9 +289,12 @@ function heroAIThink(u, dt) {
   if (u._recallTime !== undefined && u._recallTime > 0 && u._recallTime < AI_PARAMS.recallTime) {
     best = 'RETREAT_BASE';
   }
+  // aiStateQueue：迟滞读帧初快照，写入只入批，帧末统一提交
+  const curState = d3Off('ai') ? u._aiState : ((u._aiState0F === undefined) ? u._aiState : u._aiState0F);
+  const curTimer = d3Off('ai') ? (u._aiStateTimer || 0) : ((u._aiStateTimer0F === undefined) ? (u._aiStateTimer || 0) : (u._aiStateTimer0F || 0));
   // 迟滞：保持当前行为，除非新行为明显更强
-  if (u._aiState && (u._aiStateTimer||0)>0 && scores[best] <= (scores[u._aiState]||0) + AI_PARAMS.hysteresisMargin) {
-    best = u._aiState;
+  if (curState && curTimer > 0 && scores[best] <= (scores[curState]||0) + AI_PARAMS.hysteresisMargin) {
+    best = curState;
   }
   if (game._mvTrace && u.type==='musketeer' && game.time > 184.4 && game.time < 185.3) {
     console.error('AITHINK', +game.time.toFixed(1), u.side, 'sk=' + simMirrorKey(u),
@@ -263,34 +315,32 @@ function heroAIThink(u, dt) {
       'scores=[' + kv.join(',') + ']', 'enH=[' + eh.join(' | ') + ']', 'alH=[' + ah.join(' | ') + ']',
       'lastStateChg=' + (game._lastStateChg || '-'));
   }
-  if (best !== u._aiState) {
+  if (best !== curState) {
     game._lastStateChg = (u.side||'?') + '#' + (u._ref||-1) + '@' + game.time.toFixed(1);
-    u._aiState = best;
-    u._aiStateTimer = (best==='JUNGLE') ? Math.max(AI_PARAMS.behaviorHoldSec, 10) : AI_PARAMS.behaviorHoldSec;
+    aiSetState(u, best, (best==='JUNGLE') ? Math.max(AI_PARAMS.behaviorHoldSec, 10) : AI_PARAMS.behaviorHoldSec);
     const sk = behStatKey(best);
     if (sk) aiStat(u.side, sk);
     // gank 子事件埋点
     if (best==='FOCUS_HERO' && bestS>=75) aiStat(u.side,'gank');
   } else {
-    u._aiStateTimer = Math.max(0, (u._aiStateTimer||0)-dt);
+    aiSetState(u, curState, Math.max(0, curTimer - dt));
   }
-  // 每0.5秒重评目标
-  u._aiRetargetTimer = (u._aiRetargetTimer||0) - dt;
-  if (u._aiRetargetTimer<=0 || !u._aiTarget) {
-    u._aiRetargetTimer = AI_PARAMS.retargetInterval;
-    // v14.42 修：目标必须按"迟滞之后真正执行的行为(_aiState)"来挑，
-    // 原来用本轮新算的 best —— 两者常不一致（best=推塔、_aiState=打野），
-    // 会导致"行为是打野、目标却是塔"，人走过去被塔打死、野区一个都打不掉
-    const _rt0 = u._aiRT0 === undefined ? (u._aiRetargetTimer || 0) : u._aiRT0;
-    u._aiTarget = chooseTarget(u, ctx, u._aiState || best);
+  // 每0.5秒重评目标（读帧初计时器，写入入批）
+  const rt0 = d3Off('ai') ? (u._aiRetargetTimer || 0) : ((u._aiRetargetTimer0F === undefined) ? (u._aiRetargetTimer || 0) : u._aiRetargetTimer0F);
+  const rtNext = (rt0 || 0) - dt;
+  if (rtNext <= 0 || !(d3Off('ai') ? u._aiTarget : u._aiTarget0F)) {
+    aiSetRetargetTimer(u, AI_PARAMS.retargetInterval);
+    // v14.42 修：目标必须按"迟滞之后真正执行的行为"来挑
+    const _rt0 = rt0;
+    aiSetTarget(u, chooseTarget(u, ctx, (aiStateNow(u) || best)));
     if (game && globalThis.__MVP && u.type === 'rocket' && game.time > 235.0 && game.time < 238.6) {
-      const _t = u._aiTarget;
+      const _t = aiTargetNow(u);
       console.error('MVPT', +game.time.toFixed(2), u.side, 'beh=' + (u._aiState || best), 'rt0=' + (+_rt0).toFixed(3),
         'tgt=' + (_t ? (_t.type || 'T') + '@' + _t.x.toFixed(1) + ',' + (_t.y === undefined ? '-' : _t.y.toFixed(1)) + '/hp' + Math.round(_t.hp) : 'null'));
     }
     if (game._mvTrace && (u.type === 'ranger' || u.type === 'crossbow' || u.type === 'ice')
         && game.time > 160 && game.time < 176) {
-      const t = u._aiTarget;
+      const t = aiTargetNow(u);
       console.error('AIT', +game.time.toFixed(1), u.side, u.type + '#' + (u.lane === undefined ? -1 : u.lane),
         'state=' + (u._aiState || '-'), 'stT=' + (+(u._aiStateTimer || 0).toFixed(2)),
         'rt0=' + (+_rt0).toFixed(2), 'rtNow=' + (+(u._aiRetargetTimer || 0).toFixed(2)),
@@ -303,6 +353,8 @@ function heroAIThink(u, dt) {
         console.error('POOL', +game.time.toFixed(1), u.side, 'heroes=[' + list(ctx.enemyHeroes) + ']');
       }
     }
+  } else {
+    aiSetRetargetTimer(u, rtNext);
   }
   u._aiCtx = ctx;
 }
@@ -363,7 +415,7 @@ function exechpTrap(u, tag) {
 }
 
 function applyHeroBehavior(u, dt, moveSpeed) {
-  const beh = u._aiState || 'ADVANCE';
+  const beh = aiStateNow(u) || 'ADVANCE';
   const ownBaseX = u.side==='my' ? MY_BASE_X : EN_BASE_X;
   const melee = isMeleeUnit(u);
   let gx = u.x, gy = getRoadY(u.lane, u.x), spd = moveSpeed;
@@ -434,7 +486,7 @@ function applyHeroBehavior(u, dt, moveSpeed) {
       u._recallPhase = undefined; u._recallTime = undefined;
     }
   } else {
-    const tgt = u._aiTarget;
+    const tgt = aiTargetNow(u);
     if (tgt) {
       const standoff = melee ? 15 : u.range*0.85;
       const dirTo = (tgt.x - u.x) >= 0 ? 1 : -1;
@@ -483,7 +535,7 @@ function applyHeroBehavior(u, dt, moveSpeed) {
     const ownSideDir = u.side==='my' ? -1 : 1; // 朝向己方基地
     const minionsInTower = waveInEnemyTowerRange(u);
     const hpNow = u.hp/u.maxHp;
-    const executing = (u._aiTarget && u._aiTarget.isHero && hpNow < AI_PARAMS.executeHeroPct);
+    const executing = (aiTargetNow(u) && aiTargetNow(u).isHero && hpNow < AI_PARAMS.executeHeroPct);
     const inTower = towerThreatAt(u, u.x, u.y) > 0;
     const targetInTower = towerThreatAt(u, gx, gy) > 0;
     // 附近英雄数量对比（900内）
@@ -615,7 +667,11 @@ function tickStatusTimers(u, dt) {
   if (u.st.slow>0) u.st.slow-=dt;
   if (u.st.armorReduceT && u.st.armorReduceT>0) {
     u.st.armorReduceT -= dt;
-    if (u.st.armorReduceT <= 0) { u.flatArmor = u.baseArmor || 0; }
+    if (u.st.armorReduceT <= 0) {
+      // v14.74a：到期恢复归 timerQueue，批末提交；statusQueue 同批跳过本帧 tear
+      if (typeof d3Off === 'function' && d3Off('timer')) u.flatArmor = u.baseArmor || 0;
+      else if (typeof timerQueueEvent !== 'function' || !timerQueueEvent(u,'armor')) u.flatArmor = u.baseArmor || 0;
+    }
   }
   if (u.rampageCD && u.rampageCD>0) u.rampageCD-=dt;
   if (u.counterCD && u.counterCD>0) u.counterCD-=dt;
@@ -669,11 +725,12 @@ function heroAIUpdate(u, dt, moveSpeed, atkSpd) {
   const def = UNIT_TYPES[u.type] || { color:'#fff' };
   heroAIThink(u, dt);
   // v14.14：AI 目标已被打死 → 本帧丢掉这个目标，让 AI 重新决策（避免对尸体挥刀）
-  if (u._aiTarget && ((u._aiTarget.hp !== undefined && u._aiTarget.hp <= 0) || u._aiTarget.alive === false)) {
-    u._aiTarget = null;
+  const _tgtNow = aiTargetNow(u);
+  if (_tgtNow && ((_tgtNow.hp !== undefined && _tgtNow.hp <= 0) || _tgtNow.alive === false)) {
+    aiSetTarget(u, null);
     u.currentTarget = null;
   }
-  const tgt = u._aiTarget;
+  const tgt = aiTargetNow(u);
   u.atkTimer -= dt;
   if (u.animState==='attack'||u.animState==='cast') {
     u._animT=(u._animT||0)+dt;

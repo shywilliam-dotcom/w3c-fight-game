@@ -5,16 +5,20 @@ function updateUnits(game, dt) {
     { let _im = 0, _ie = 0; for (const u of game.units) { if (u._mir === undefined) u._mir = (u.side === 'enemy') ? (_ie++) : (_im++); else { if (u.side === 'enemy') _ie++; else _im++; } } } // v14.66l 镜像身份：按本方创建序编号（与坐标无关）
     game._frAllowed = true; // 快照阶段读实时是允许的
     for (const u of game.units) { if (game._frOn) frWrap(u); u._aiRT0 = u._aiRetargetTimer; u._hp0F = u.hp; u._x0F = u.x; u._y0F = u.y; u._slow0F = (u.st && u.st.slow) || 0; u._stun0F = (u.st && u.st.stun) || 0;
-          u._st0F = { hp:(u.hp||0), stun:(u.st&&u.st.stun)||0, iceBlock:(u.st&&u.st.iceBlock)||0, vulnerable:(u.st&&u.st.vulnerable)||0, armorReduceT:(u.st&&u.st.armorReduceT)||0, dodge:(u.dodge||0), flatArmor:(u.flatArmor||0), shield:(u.shield||0), holyShieldT:(u.holyShieldT||0) }; u._mvSumX = 0; u._mvSumY = 0; u._mvSetFlag = false; u._aiState0F = u._aiState; u._aiStateTimer0F = u._aiStateTimer; u._aiTarget0F = u._aiTarget; u._xPrev = (u._x0F === undefined ? u.x : u._x0F); u._yPrev = (u._y0F === undefined ? u.y : u._y0F); } // 帧初值，供 AIT 探针区分"帧初分叉/帧内被改"
+          u._st0F = { hp:(u.hp||0), stun:(u.st&&u.st.stun)||0, iceBlock:(u.st&&u.st.iceBlock)||0, vulnerable:(u.st&&u.st.vulnerable)||0, armorReduceT:(u.st&&u.st.armorReduceT)||0, dodge:(u.dodge||0), flatArmor:(u.flatArmor||0), shield:(u.shield||0), holyShieldT:(u.holyShieldT||0) }; u._mvSumX = 0; u._mvSumY = 0; u._mvSetFlag = false; u._aiState0F = u._aiState; u._aiStateTimer0F = u._aiStateTimer; u._aiTarget0F = u._aiTarget; u._aiRetargetTimer0F = u._aiRetargetTimer; u._aiStatePend = undefined; u._aiStateTimerPend = undefined; u._aiTargetPend = undefined; u._aiTargetPendSet = false; u._aiRetargetTimerPend = undefined; u._armorExpiredF = false; u._xPrev = (u._x0F === undefined ? u.x : u._x0F); u._yPrev = (u._y0F === undefined ? u.y : u._y0F); } // 帧初值，供 AIT 探针区分"帧初分叉/帧内被改"
     game._frAllowed = false;
-    {
-      const sl = game.units.slice().sort((a, b) => {
+    // 归因实验（__D3OFF=timer）：回到改动前的帧初递减位置，DOT 直写
+    if (typeof d3Off === 'function' && d3Off('timer')) {
+      const _c0 = game._simCollect;
+      game._simCollect = false;
+      const sl0 = game.units.slice().sort((a, b) => {
         const ka = (typeof selKeyOf === 'function' ? selKeyOf(a) : ''), kb = (typeof selKeyOf === 'function' ? selKeyOf(b) : '');
         return ka < kb ? -1 : (ka > kb ? 1 : 0);
       });
-      for (const u of sl) tickStatusTimers(u, dt);
+      for (const u of sl0) tickStatusTimers(u, dt);
+      game._simCollect = _c0;
     }
-      // v14.67h：帧初 roster 快照——帧内 spawn/death 会改 game.units 成员，导致同帧不同单位看到不同名单（140.8 真因）
+    // v14.67h：帧初 roster 快照——帧内 spawn/death 会改 game.units 成员，导致同帧不同单位看到不同名单（140.8 真因）
     game._roster0F = game.units.slice();
     // v14.69i 羁绊帧初整侧重算：两侧同帧、从不可变基底出发、按 simSeedKey 升序（零坐标键，镜像等变）
     if (BOND.enable) {
@@ -37,6 +41,8 @@ function updateUnits(game, dt) {
     game._simStSet = null;  // 状态覆盖写入（iceBlock 起头）
     game._simTear = null;   // statusQueue v1：护甲撕裂批内汇总
     game._simShield = null; // statusQueue v1：本帧护盾授予批内汇总
+    game._timerEv = null;   // timerQueue：本帧到期事件
+    game._timerSet = null;  // timerQueue：本帧计时器数值写入
     game._simRngCnt = Object.create(null);
     // v14.66l：RNG 消耗对称自查——上一帧各 key 的两侧调用次数必须相同，首个不一致即报警
     if (game._mvTrace && game._simRngBySide) {
@@ -51,6 +57,17 @@ function updateUnits(game, dt) {
     }
     game._simRngBySide = { my: Object.create(null), enemy: Object.create(null) };
     game._simCollect = true;
+    // v14.74a timerQueue：帧初只读快照之后，按稳定键统一递减；DOT 伤害入 hpQueue 批内结算，
+    // 到期恢复只登记事件，由 simSettle 在批末与 statusQueue 同批提交。
+    {
+      if (!(typeof d3Off === 'function' && d3Off('timer'))) {
+        const sl = game.units.slice().sort((a, b) => {
+          const ka = (typeof selKeyOf === 'function' ? selKeyOf(a) : ''), kb = (typeof selKeyOf === 'function' ? selKeyOf(b) : '');
+          return ka < kb ? -1 : (ka > kb ? 1 : 0);
+        });
+        for (const u of sl) tickStatusTimers(u, dt);
+      }
+    }
   }
   // v14.36 帧内攻击批次：本帧的攻击先记下来，等所有单位都决策完再统一结算
   game._dmgBatch = [];
@@ -202,7 +219,7 @@ function updateUnits(game, dt) {
         if (d < nd && d < 40*SCALE) { nd = d; nearest = o; }
       });
       if (nearest) {
-        u.x -= u.dir * 200; // 后跳
+        if (typeof mvAdd === 'function' && !d3Off('pos')) mvAdd(u, -u.dir * 200, 0); else u.x -= u.dir * 200; // 后跳（posQueue 帧末提交）
         if (nearest.st) simStun(nearest, 1.5); // 定身
         u.backJumpCD = 8;
         const uName = UNIT_TYPES[u.type] ? UNIT_TYPES[u.type].name : (u.name||'单位');
@@ -400,6 +417,8 @@ function updateUnits(game, dt) {
     }
     simpleCombatMove(u, dt, moveSpeed, atkSpd);
   });
+  // v14.74a aiStateQueue：本帧所有决策写入按稳定键统一提交（跨单位读取已在帧初快照隔离）
+  if (typeof commitAiStateQueue === 'function') commitAiStateQueue();
   // v14.65 对称：一帧内所有移动意图统一提交（决策看到的都是帧初位置）
   if (game._mvTrace && game.time > 175.4 && game.time < 176.1) {
     for (const u of game.units) {
@@ -846,7 +865,7 @@ function update(dt) {
           game.units.forEach(u => {
             if (u.type !== 'minion' || u.side !== breaker || u.hp <= 0 || !u.st) return;
             if (Math.hypot(u.x - t.x, u.y - t.y) > 700*GEO) return;
-            u.st.slow = Math.max(u.st.slow, 5);
+            if (typeof simStateSet === 'function' && !d3Off('status')) simStateSet(u, 'slow', 5); else u.st.slow = Math.max(u.st.slow, 5);
             slowedN++;
           });
           aiStat(breaker, 'towerSlowMinions', slowedN);

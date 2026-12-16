@@ -1,6 +1,6 @@
 # 澄海·征伐 Crusade Corridors Conquer
 
-**产品 v1.0-Beta · 引擎 v14.73a · 2026-12-16**（唯一版本来源：[version.json](version.json)）
+**产品 v1.0-Beta · 引擎 v14.74a · 2026-12-16**（唯一版本来源：[version.json](version.json)）
 
 三路推塔 × 英雄制 × 自走棋羁绊，单文件 HTML5。左右镜像对称不是宣传语，而是 44 条恒等闸 + 91 条非对称矩阵的硬验收。
 
@@ -14,7 +14,7 @@
 
 ## 发布口径
 
-线上仍是 `main` 根目录的 v14.72f；`dist/` 是引擎 v14.73a 的发布候选，**未上线**。`next` 为同仓工程分支，切换 Pages 需 R-003 单独签署。`docs/*.md` 是唯一文档源，构建复制到 `dist/docs/` 并由 `npm run check` 校验逐字节一致。音频为未批准的新增功能。
+线上仍是 `main` 根目录的 v14.72f；`dist/` 是引擎 v14.74a 的发布候选，**未上线**。`next` 为同仓工程分支，切换 Pages 需 R-003 单独签署。`docs/*.md` 是唯一文档源，构建复制到 `dist/docs/` 并由 `npm run check` 校验逐字节一致。音频为未批准的新增功能。
 
 ## 目录
 

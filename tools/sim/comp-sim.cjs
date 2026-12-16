@@ -132,6 +132,7 @@ function runOne(compA, compB, seed) {
   if (process.env.APL) sb.__APL = true;
   if (process.env.BATCHD) sb.__BATCHD = process.env.BATCHD.split(',').map(Number);
   if (process.env.SSDIFF) sb.__SSDIFF = process.env.SSDIFF.split(',').map(Number);
+  if (process.env.D3OFF) sb.__D3OFF = String(process.env.D3OFF);
   // §53.3 / §55：uid「创建时刻按镜像不变量分配」（side:type#k，k=本侧该类型第 k 次创建）。
   // 旧法 lazy 编号按首次观测顺序递增 ⇒ AB(enemy) 与 BA(my) 同一部队 N 不同 ⇒ mirror-diff 静默跳过。
   const UID = new WeakMap(); const uidN = Object.create(null); const uidList = [];

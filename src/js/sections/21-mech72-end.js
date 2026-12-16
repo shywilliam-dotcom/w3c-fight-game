@@ -157,7 +157,7 @@ function doAttack(att, tgt, def) {
   // 护甲撕裂：每次攻击降低目标0.5护甲，持续5秒，可叠加50层（下限-25）——写入走 statusQueue
   if (att.armorReduce>0 && tgt.type!==undefined && tgt.st) {
     simArmorTear(tgt, att.armorReduce * strikeCount);
-    tgt.st.armorReduceT = 5; // 5秒后恢复（计时器，归 timer 语义）
+    if (typeof timerQueueSet === 'function' && !d3Off('timer')) timerQueueSet(tgt, 'armorReduceT', 5); else tgt.st.armorReduceT = 5; // 5秒后恢复（timerQueue）
     const projArmor = Math.max(-25, stF0(tgt, 'flatArmor') - simTearOf(tgt));
     // 每跨越5层打印一次（处理连击跳层）
     const layers = Math.round(((tgt.baseArmor||0) - projArmor) / 0.5);
@@ -175,7 +175,7 @@ function doAttack(att, tgt, def) {
 
   if (tgt.type!==undefined) {
     if (att.polymorpth && simRnd(att,tgt,'poly')<att.polymorpth) {
-      tgt.st.polymorphed=2;
+      if (typeof simStateSet === 'function' && !d3Off('status')) simStateSet(tgt, 'polymorphed', 2); else tgt.st.polymorphed=2;
       const attName = UNIT_TYPES[att.type] ? UNIT_TYPES[att.type].name : (att.name||'单位');
       const tgtName = UNIT_TYPES[tgt.type] ? UNIT_TYPES[tgt.type].name : (tgt.name||'单位');
       pushCombatLog(`🐑${attName} 把 ${tgtName} 变成羊了！2秒不能攻击`);
@@ -202,7 +202,7 @@ function doAttack(att, tgt, def) {
         const tgtName = UNIT_TYPES[tgt.type] ? UNIT_TYPES[tgt.type].name : (tgt.name||'单位');
         pushCombatLog(`💔${attName} 对已有易伤的 ${tgtName} 造成额外50%伤害！`);
       }
-      tgt.st.vulnerable=3;
+      if (typeof simStateSet === 'function' && !d3Off('status')) simStateSet(tgt, 'vulnerable', 3); else tgt.st.vulnerable=3;
     }
     // 圣骑士：10%概率击晕1秒
     if (att.strikeStun>0 && simRnd(att,tgt,'strikeStun')<att.strikeStun) {
@@ -351,7 +351,7 @@ function doAttack(att, tgt, def) {
         }
         if (att.armorReduce>0 && tgt.st) {
           simArmorTear(tgt, att.armorReduce * 5);
-          tgt.st.armorReduceT = 5;
+          if (typeof timerQueueSet === 'function' && !d3Off('timer')) timerQueueSet(tgt, 'armorReduceT', 5); else tgt.st.armorReduceT = 5;
         }
         att.rapidFireCD = 15;
         ultUsed = true;
@@ -408,7 +408,7 @@ function doAttack(att, tgt, def) {
           if (o.lane===att.lane && o.side!==att.side && o.hp>0 && _inNow) {
             const _sb = ((o.st&&o.st.stun)||0), _sbl = ((o.st&&o.st.slow)||0), _sv = ((o.st&&o.st.vulnerable)||0);
             applyDmg(att,o,80*Math.pow(1.1,(att.level||1)-1),def);
-            if (o.st) { simStun(o, 3); o.st.slow=5; o.st.vulnerable=5; }
+            if (o.st) { simStun(o, 3); if (typeof simStateSet === 'function' && !d3Off('status')) { simStateSet(o,'slow',5); simStateSet(o,'vulnerable',5); } else { o.st.slow=5; o.st.vulnerable=5; } }
             if (_blizOn) _hits.push(simMirrorKey(o) + ' hp0=' + Math.round(o._hp0F===undefined?_hpJ:o._hp0F) + ' hpJ=' + Math.round(_hpJ) +
               ' inF=' + _inF + ' stun:' + (+_sb.toFixed(1)) + '->3 slow:' + (+_sbl.toFixed(1)) + '->5 vul:' + (+_sv.toFixed(1)) + '->5');
           } else if (_blizOn && o.lane===att.lane && o.side!==att.side) {
@@ -776,7 +776,7 @@ function applyDmg(att, tgt, dmg, def) {
           'tx=' + Math.round(att.x), 'slowWas=' + (+(att.st.slow||0).toFixed(2)),
           'tgt=' + tgt.side + '#' + tgt.type + '#L' + (tgt.lane===undefined?-1:tgt.lane), 'tgtx=' + Math.round(tgt.x));
       }
-      att.st.slow = Math.max(att.st.slow || 0, 3); // 止血：不再覆盖暴风雪的 5s（顺序问题待第二刀 simStatus
+      if (typeof simStateSet === 'function' && !d3Off('status')) simStateSet(att, 'slow', 3); else att.st.slow = Math.max(att.st.slow || 0, 3); // v14.74a：statusQueue 取 max，不覆盖暴风雪 5s
     }
     onKillUnit(att, tgt);
   }
@@ -1013,6 +1013,8 @@ function scoreTarget(u, tgt, behavior) {
   s += AI_PARAMS.scoreProxMax * (1 - Math.min(1, dist/AI_PARAMS.maxSearchRange)); // 距离
   if (towerThreatAt(u, tgt.x, tgt.y) <= 0) s += AI_PARAMS.scoreSafe;    // 路径安全
   let allyFocus = 0;
+  // allyFocus 读 currentTarget：这是渲染/战斗派生的实时字段，不属 aiStateQueue 五字段，
+  // 保持实时读取可避免 v14.74a 在 3_13 出现 cap 僵持；队列字段本身仍走帧初快照。
   roster0F().forEach(o => { if (o.side===u.side && o.isHero && o.currentTarget===tgt) allyFocus++; });
   if (allyFocus>0) s += AI_PARAMS.scoreAllyFocus;
   return s;
@@ -1041,7 +1043,7 @@ function chooseTarget(u, ctx, behavior) {
       }
     }
     // 粘性目标：已经在打的小兵/残血别被 0.5s 重选甩掉（原来刚逼近射程就被换成远处目标，永远差最后 20px）
-    const curT = u._aiTarget;
+    const curT = aiTargetNow(u);
     if (bestPri < 4 && curT && curT.hp>0 && curT.side!==u.side && !curT.isTower
         && Math.hypot(curT.x-u.x, curT.y-u.y) <= 700
         && (curT.type==='minion' || hpDec(curT)/(curT.maxHp||1) <= 0.25)) return curT;
@@ -1267,7 +1269,7 @@ function behaviorScores(u, ctx) {
     if (s > 0) {
       let pushingAllies = 0;
       game.units.forEach(o => {
-        if (o !== u && o.isHero && o.side === u.side && o.hp > 0 && o._aiState === 'PUSH_TOWER') pushingAllies++;
+        if (o !== u && o.isHero && o.side === u.side && o.hp > 0 && (o._aiState0F === undefined ? o._aiState : o._aiState0F) === 'PUSH_TOWER') pushingAllies++;
       });
       if (pushingAllies >= AI_PARAMS.pushTowerMaxHeroes) s = Math.min(s, 40);
     }
