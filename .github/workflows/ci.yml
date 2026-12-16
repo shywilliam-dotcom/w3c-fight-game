@@ -18,8 +18,14 @@ jobs:
           node-version: '22'
       - name: Build
         run: node tools/build.mjs
-      - name: Self-check（版本 / 素材 / 外链 / 音效 / 构建可复现）
+      - name: Self-check（版本 / 素材 / 外链 / 音效 / 构建可复现 / docs 同步）
         run: node tools/check.mjs
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ccc-next-dist
+          path: dist/
+          if-no-files-found: error
       - name: Identity gate smoke（R0 × 3 场景）
         run: node tools/gates/identity.mjs --workers=2 --filter=r0_
 
