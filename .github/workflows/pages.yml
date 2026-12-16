@@ -1,0 +1,40 @@
+name: pages
+
+# 仅手动触发：R-007 要求 Pages 切换后也只允许 workflow_dispatch，禁止 push 自动部署。
+on:
+  workflow_dispatch:
+
+# 最小权限：checkout 只读、Pages 发布、OIDC 取 id-token。
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同一时间只允许一个 Pages 部署，不打断进行中的发布。
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build dist（零依赖可复现构建）
+        run: node tools/build.mjs
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload dist artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
